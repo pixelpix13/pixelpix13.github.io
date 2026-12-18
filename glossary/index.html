@@ -1,0 +1,928 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Stack Guru — private interview study site"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>Glossary · Stack Guru</title><script>
+      (function () {
+        var saved = localStorage.getItem('sg-theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BszMqjIo.css"><style>@layer components{.find{border-radius:var(--r-sm);border:1px solid var(--border-strong);background:var(--surface);align-items:center;gap:4px;min-width:0;height:40px;padding:0 4px 0 10px;transition:border-color .14s,box-shadow .14s;display:flex;position:relative}.find:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.find-icon{color:var(--muted);flex:none;display:inline-grid}.find-input{background:0 0;flex:1;min-width:0;height:100%;padding:0 4px;font-size:14px;box-shadow:none!important;border:0!important}.find-input::-webkit-search-cancel-button{cursor:pointer}.find-count{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:4px;font-size:12px}.find-count:empty{display:none}.find-nav{border-left:1px solid var(--border);padding-left:2px;display:inline-flex}.find-btn{width:30px;height:30px;color:var(--text);cursor:pointer;background:0 0;border:0;border-radius:6px;place-items:center;display:inline-grid}.find-btn:disabled{color:var(--muted);opacity:.5;cursor:default}@media (hover:hover) and (pointer:fine){.find-btn:hover:not(:disabled){background:var(--surface-2)}}@media (pointer:coarse){.find{height:44px}.find-btn{width:40px;height:40px}}}
+</style></head><body class="flex min-h-screen flex-col"><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] btn">Skip to content</a><header class="site-header"><div class="wrap"><a href="/" class="logo" aria-label="Stack Guru home"><span class="logo-mark" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg>
+</span><span>Stack Guru</span></a><nav aria-label="Main" class="nav-links"><a href="/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg>
+Home</a><a href="/tracks/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+Tracks</a><a href="/labs/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>
+Labs</a><a href="/review/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+</svg>
+Review</a><a href="/dashboard/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />
+</svg>
+Progress</a><a href="/glossary/" class="nav-link" aria-current="page">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+  <path d="m8 13 4-7 4 7" />
+  <path d="M9.1 11h5.7" />
+</svg>
+Glossary</a><a href="/playground/sql/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg>
+SQL</a></nav><div class="ml-auto flex items-center gap-1.5"><button type="button" class="search-trigger" data-open-search aria-label="Search the site" aria-keyshortcuts="Control+K">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<span class="hidden pr-6 sm:inline lg:pr-10">Search…</span><kbd class="hidden sm:inline-flex" data-kbd-mod>Ctrl K</kbd></button><a href="/settings/" class="icon-btn" aria-label="Settings" title="Settings">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+</a><button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch between light and dark theme" title="Light or dark"><span class="dark:hidden">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+</span><span class="hidden dark:inline">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+</span></button><button id="menu-toggle" type="button" class="icon-btn min-[900px]:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span data-when="closed">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</span><span data-when="open" hidden>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span></button></div></div></header><div id="mobile-menu" class="sheet" hidden><nav aria-label="Main (mobile)"><a href="/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg>
+</span>Home<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/tracks/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+</span>Tracks<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/labs/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>
+</span>Labs<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/review/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+</svg>
+</span>Review<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/dashboard/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />
+</svg>
+</span>Progress<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/glossary/" aria-current="page"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+  <path d="m8 13 4-7 4 7" />
+  <path d="M9.1 11h5.7" />
+</svg>
+</span>Glossary<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/playground/sql/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg>
+</span>SQL<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/settings/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+</span>Settings<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a></nav></div><main id="main" class="wrap flex-1 pt-8 pb-20 sm:pt-10" data-pagefind-body><header class="page-header enter"><div class="flex items-start gap-4"><span class="icon-tile icon-tile--lg icon-tile--accent hidden sm:inline-grid" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+  <path d="m8 13 4-7 4 7" />
+  <path d="M9.1 11h5.7" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="eyebrow">156 terms</p><h1 class="page-title">Glossary</h1><p class="lead mt-2 max-w-[62ch]">Every technical word used on the site, in plain words. The same definitions appear as tooltips on lesson pages.</p></div></div></header><div id="glossary"><div class="findbar !static sm:!sticky flex-col !gap-3 sm:flex-row sm:items-center"><div class="find w-full sm:w-80" data-find data-find-root="#glossary" data-find-mode="filter" role="search"><span class="find-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 5h20" />
+  <path d="M6 12h12" />
+  <path d="M9 19h6" />
+</svg>
+</span><input type="search" class="find-input" placeholder="Filter terms" aria-label="Filter terms" autocomplete="off" spellcheck="false" enterkeyhint="search" data-find-input><span class="find-count" aria-live="polite" data-find-count></span></div><script type="module">var e=typeof CSS<`u`&&`highlights`in CSS,t=`script, style, noscript, svg, .tip, [data-find-skip], [data-find], .sr-only, template`;function n(e,n){let r=[];if(!n.length)return r;let i=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,{acceptNode:e=>e.parentElement?.closest(t)||!e.nodeValue?.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});for(let e=i.nextNode();e;e=i.nextNode()){let t=e.nodeValue.toLowerCase();for(let i of n){let n=t.indexOf(i);for(;n!==-1;){let a=new Range;a.setStart(e,n),a.setEnd(e,n+i.length),r.push(a),n=t.indexOf(i,n+i.length)}}}return r.sort((e,t)=>e.compareBoundaryPoints(Range.START_TO_START,t))}function r(t){if(!e)return;let n=CSS.highlights;if(!t||!t.ranges.length){n.delete(`sg-find`),n.delete(`sg-find-current`);return}let r=window.Highlight;n.set(`sg-find`,new r(...t.ranges));let i=t.ranges[t.current];i?n.set(`sg-find-current`,new r(i)):n.delete(`sg-find-current`)}function i(e){let t=e.startContainer.parentElement;if(!t)return;for(let e=t.closest(`details`);e;e=e.parentElement?.closest(`details`)??null)e.open||(e.open=!0);let n=e.getBoundingClientRect(),r=document.querySelector(`.site-header`)?.offsetHeight??0,i=document.querySelector(`[data-findbar]`),a=r+(i&&getComputedStyle(i).position===`sticky`&&i.offsetParent?i.offsetHeight:0),o=n.top+scrollY-a-Math.max(80,(innerHeight-a)*.3),s=matchMedia(`(prefers-reduced-motion: reduce)`).matches;scrollTo({top:o,behavior:s?`auto`:`smooth`})}for(let e of document.querySelectorAll(`[data-find]`)){let t=document.querySelector(e.dataset.findRoot),a=e.querySelector(`[data-find-input]`),o=e.querySelector(`[data-find-count]`),s=e.querySelector(`[data-find-prev]`),c=e.querySelector(`[data-find-next]`),l=e.dataset.findMode===`filter`;if(!t)continue;let u=null,d=0,f=l?[...t.querySelectorAll(`[data-filter-item]`)]:[],p=l?[...t.querySelectorAll(`[data-filter-group]`)]:[],m=l?t.querySelector(`[data-filter-empty]`):null,h=new Map(f.map(e=>[e,(e.dataset.filterText??e.textContent??``).toLowerCase()])),g=e=>{u&&u.ranges.length&&(u.current=(u.current+e+u.ranges.length)%u.ranges.length,r(u),i(u.ranges[u.current]),o.textContent=`${u.current+1} of ${u.ranges.length}`)},_=()=>{let e=a.value.trim().toLowerCase(),i=e.split(/\s+/).filter(e=>e.length>=(l?1:2));if(l){let e=0;for(let t of f){let n=!i.length||i.every(e=>h.get(t).includes(e));t.hidden=!n,n&&e++}for(let e of p)e.hidden=!!i.length&&!e.querySelector(`[data-filter-item]:not([hidden])`);m&&(m.hidden=e>0),o.textContent=i.length?`${e} of ${f.length}`:``,u={ranges:n(t,i).filter(e=>!e.startContainer.parentElement?.closest(`[hidden]`)),current:-1},r(u);return}if(!i.length){u=null,r(null),o.textContent=``,s.disabled=c.disabled=!0;return}let d=n(t,e.length>=2&&i.length>1?[e]:i);u={ranges:d,current:-1},s.disabled=c.disabled=d.length===0,o.textContent=d.length?`${d.length} found`:`No match`,r(u)};a.addEventListener(`input`,()=>{clearTimeout(d),d=window.setTimeout(_,l?60:140)}),a.addEventListener(`keydown`,e=>{e.key===`Enter`&&!l&&(e.preventDefault(),clearTimeout(d),u||_(),g(e.shiftKey?-1:1)),e.key===`Escape`&&(a.value=``,_())}),a.addEventListener(`search`,()=>{a.value||_()}),s?.addEventListener(`click`,()=>g(-1)),c?.addEventListener(`click`,()=>g(1)),a.addEventListener(`focus`,()=>{a.value&&_()})}</script><nav aria-label="Letters" class="seg"><a href="#letter-4" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">4</a><a href="#letter-A" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">A</a><a href="#letter-B" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">B</a><a href="#letter-C" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">C</a><a href="#letter-D" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">D</a><a href="#letter-E" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">E</a><a href="#letter-F" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">F</a><a href="#letter-G" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">G</a><a href="#letter-H" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">H</a><a href="#letter-I" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">I</a><a href="#letter-J" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">J</a><a href="#letter-K" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">K</a><a href="#letter-L" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">L</a><a href="#letter-M" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">M</a><a href="#letter-N" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">N</a><a href="#letter-O" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">O</a><a href="#letter-P" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">P</a><a href="#letter-R" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">R</a><a href="#letter-S" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">S</a><a href="#letter-T" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">T</a><a href="#letter-U" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">U</a><a href="#letter-V" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">V</a><a href="#letter-X" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">X</a><a href="#letter-Y" class="seg-btn inline-flex w-9 items-center justify-center !px-0 no-underline">Y</a></nav></div><div class="mt-4 max-w-[52rem]"><section aria-labelledby="letter-4" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-4" class="mb-3 font-mono text-[13px] font-medium muted">4</h2><dl class="topic-list"><div id="term-status-401-403" class="px-5 py-4" data-filter-item><dt class="font-semibold">401 vs 403</dt><dd class="mt-1 text-[15px]">401 Unauthorized means &quot;we do not know who you are&quot; (no valid token). 403 Forbidden means &quot;we know who you are, but you may not do this&quot;.</dd></div></dl></section><section aria-labelledby="letter-A" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-A" class="mb-3 font-mono text-[13px] font-medium muted">A</h2><dl class="topic-list"><div id="term-abort-controller" class="px-5 py-4" data-filter-item><dt class="font-semibold">AbortController</dt><dd class="mt-1 text-[15px]">A browser object that lets you cancel a fetch request that is still in progress.</dd></div><div id="term-abstract-class" class="px-5 py-4" data-filter-item><dt class="font-semibold">Abstract class</dt><dd class="mt-1 text-[15px]">A class you cannot create directly. It can hold finished code and also leave some methods empty (abstract) for subclasses to fill in.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-subclass" class="chip no-underline">Subclass</a><a href="#term-virtual-method" class="chip no-underline">Virtual or abstract method (override)</a></dd></div><div id="term-abstract-factory" class="px-5 py-4" data-filter-item><dt class="font-semibold">Abstract Factory</dt><dd class="mt-1 text-[15px]">A design pattern. One interface has a method for each kind of object in a family, such as CreateChair, CreateSofa and CreateTable. Each class that implements it makes one whole family, so the pieces always match. The code that uses it never names a concrete class.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: A furniture showroom sells matching sets. Ask one set for all three pieces and they match.</span></dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-product-family" class="chip no-underline">Product family</a><a href="#term-concrete-factory" class="chip no-underline">Concrete factory</a><a href="#term-factory-method" class="chip no-underline">Factory Method</a><a href="#term-simple-factory" class="chip no-underline">Simple factory</a></dd></div><div id="term-abstraction" class="px-5 py-4" data-filter-item><dt class="font-semibold">Abstraction</dt><dd class="mt-1 text-[15px]">A simple promise (such as an interface) that hides the details of how the work is done. Code that uses the promise does not care which class keeps it.</dd></div><div id="term-access-token" class="px-5 py-4" data-filter-item><dt class="font-semibold">Access token</dt><dd class="mt-1 text-[15px]">A token an app sends to an API to call it. Often a JWT. Usually short-lived.</dd></div><div id="term-actor" class="px-5 py-4" data-filter-item><dt class="font-semibold">Actor (in SRP)</dt><dd class="mt-1 text-[15px]">A group of people (or a role) whose needs drive changes to some code, such as finance or the marketing team. A common reading of SRP is that a class answers to one actor.</dd></div><div id="term-alg-none" class="px-5 py-4" data-filter-item><dt class="font-semibold">alg: none attack</dt><dd class="mt-1 text-[15px]">An old attack where a token claims it needs no signature. A safe validator only accepts the algorithms you allow.</dd></div><div id="term-api" class="px-5 py-4" data-filter-item><dt class="font-semibold">API</dt><dd class="mt-1 text-[15px]">A set of rules for how one program asks another program to do something. Web APIs use HTTP.</dd></div><div id="term-api-gateway" class="px-5 py-4" data-filter-item><dt class="font-semibold">API gateway</dt><dd class="mt-1 text-[15px]">A front door service that every API request passes through. It can handle auth, rate limiting and routing in one place.</dd></div><div id="term-atomic-operation" class="px-5 py-4" data-filter-item><dt class="font-semibold">Atomic operation</dt><dd class="mt-1 text-[15px]">An action that happens completely or not at all, with nothing able to sneak in halfway.</dd></div><div id="term-audience" class="px-5 py-4" data-filter-item><dt class="font-semibold">Audience (aud)</dt><dd class="mt-1 text-[15px]">The claim that names which API the token was made for. Your API should reject tokens meant for someone else.</dd></div><div id="term-authentication" class="px-5 py-4" data-filter-item><dt class="font-semibold">Authentication (AuthN)</dt><dd class="mt-1 text-[15px]">Proving who you are.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: Showing your ID at the door.</span></dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-authorization" class="chip no-underline">Authorization (AuthZ)</a></dd></div><div id="term-authorization" class="px-5 py-4" data-filter-item><dt class="font-semibold">Authorization (AuthZ)</dt><dd class="mt-1 text-[15px]">Deciding what you are allowed to do, once we know who you are.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: The wristband that says which rooms you may enter.</span></dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-authentication" class="chip no-underline">Authentication (AuthN)</a></dd></div></dl></section><section aria-labelledby="letter-B" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-B" class="mb-3 font-mono text-[13px] font-medium muted">B</h2><dl class="topic-list"><div id="term-base64url" class="px-5 py-4" data-filter-item><dt class="font-semibold">Base64url</dt><dd class="mt-1 text-[15px]">A way to write any bytes using only letters, digits, &quot;-&quot; and &quot;_&quot;. It is encoding, not encryption: anyone can decode it.</dd></div><div id="term-bearer-token" class="px-5 py-4" data-filter-item><dt class="font-semibold">Bearer token</dt><dd class="mt-1 text-[15px]">A token that works for whoever holds it, sent as &quot;Authorization: Bearer &lt;token&gt;&quot;. Like cash: anyone holding it can spend it.</dd></div><div id="term-builder" class="px-5 py-4" data-filter-item><dt class="font-semibold">Builder</dt><dd class="mt-1 text-[15px]">A design pattern. You describe a complicated object one step at a time on a separate builder object, and one final call checks the steps and makes the finished object. The classic version keeps the steps apart from how the result looks. The version you meet most often in modern code is a fluent builder that makes many optional settings readable and checks them in one place.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: Ordering a custom sandwich at a counter: bread, filling, sauce, then &quot;wrap it&quot;. The person checks you chose a bread before they wrap it.</span></dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-director" class="chip no-underline">Director</a><a href="#term-fluent-interface" class="chip no-underline">Fluent interface</a><a href="#term-telescoping-constructor" class="chip no-underline">Telescoping constructor</a><a href="#term-immutable-object" class="chip no-underline">Immutable object</a><a href="#term-required-member" class="chip no-underline">Required member (C# 11)</a></dd></div><div id="term-burst" class="px-5 py-4" data-filter-item><dt class="font-semibold">Burst</dt><dd class="mt-1 text-[15px]">Many requests arriving in a very short time.</dd></div></dl></section><section aria-labelledby="letter-C" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-C" class="mb-3 font-mono text-[13px] font-medium muted">C</h2><dl class="topic-list"><div id="term-captive-dependency" class="px-5 py-4" data-filter-item><dt class="font-semibold">Captive dependency</dt><dd class="mt-1 text-[15px]">A long-lived object (a singleton) that holds a shorter-lived one (a scoped service). The short-lived object is kept for as long as the long-lived one lives, which is usually a bug.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-service-lifetime" class="chip no-underline">Service lifetime</a></dd></div><div id="term-claim" class="px-5 py-4" data-filter-item><dt class="font-semibold">Claim</dt><dd class="mt-1 text-[15px]">One statement inside a token, such as &quot;sub&quot;: &quot;user 42&quot; or &quot;role&quot;: &quot;admin&quot;.</dd></div><div id="term-class" class="px-5 py-4" data-filter-item><dt class="font-semibold">Class</dt><dd class="mt-1 text-[15px]">A blueprint that describes what data an object holds and what it can do.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: A cookie cutter. The cookies are the objects.</span></dd></div><div id="term-cleanup-function" class="px-5 py-4" data-filter-item><dt class="font-semibold">Cleanup function</dt><dd class="mt-1 text-[15px]">A function you return from an effect. React runs it before the effect runs again and when the component leaves the screen.</dd></div><div id="term-client" class="px-5 py-4" data-filter-item><dt class="font-semibold">Client (of an interface)</dt><dd class="mt-1 text-[15px]">Code that calls the methods of an interface. A class that implements the interface is not a client of it, it is an implementer.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-interface" class="chip no-underline">Interface</a></dd></div><div id="term-clock-skew" class="px-5 py-4" data-filter-item><dt class="font-semibold">Clock skew</dt><dd class="mt-1 text-[15px]">The small difference between two computers&#39; clocks. Validators allow a few minutes of slack for it.</dd></div><div id="term-closure" class="px-5 py-4" data-filter-item><dt class="font-semibold">Closure</dt><dd class="mt-1 text-[15px]">A function that remembers the variables from the place where it was created, even after that place has finished running.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: A note you take with you out of a room: it still says what was in the room when you left.</span></dd></div><div id="term-cohesion" class="px-5 py-4" data-filter-item><dt class="font-semibold">Cohesion</dt><dd class="mt-1 text-[15px]">How closely the parts of one class belong together. High cohesion means everything in the class serves one purpose.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-coupling" class="chip no-underline">Coupling</a></dd></div><div id="term-commit" class="px-5 py-4" data-filter-item><dt class="font-semibold">Commit (React)</dt><dd class="mt-1 text-[15px]">The moment React applies a finished render to the real DOM, so the screen can update.</dd></div><div id="term-compile-time" class="px-5 py-4" data-filter-item><dt class="font-semibold">Compile time</dt><dd class="mt-1 text-[15px]">When the compiler checks and translates your code, before the program runs.</dd></div><div id="term-component" class="px-5 py-4" data-filter-item><dt class="font-semibold">Component</dt><dd class="mt-1 text-[15px]">A reusable piece of UI in React, written as a function that returns what should appear on screen.</dd></div><div id="term-composition" class="px-5 py-4" data-filter-item><dt class="font-semibold">Composition</dt><dd class="mt-1 text-[15px]">Building an object by giving it other objects to hold and use (&quot;has a&quot; relationship).</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-inheritance" class="chip no-underline">Inheritance</a></dd></div><div id="term-composition-root" class="px-5 py-4" data-filter-item><dt class="font-semibold">Composition root</dt><dd class="mt-1 text-[15px]">The one place, near the start of the program, that picks the concrete classes and connects them. Everything else asks only for interfaces.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-dependency-injection" class="chip no-underline">Dependency injection (DI)</a><a href="#term-ioc-container" class="chip no-underline">IoC container (DI container)</a></dd></div><div id="term-concrete-class" class="px-5 py-4" data-filter-item><dt class="font-semibold">Concrete class</dt><dd class="mt-1 text-[15px]">A class that actually implements the work, as opposed to an interface that only describes it.</dd></div><div id="term-concrete-factory" class="px-5 py-4" data-filter-item><dt class="font-semibold">Concrete factory</dt><dd class="mt-1 text-[15px]">In Abstract Factory, a class that implements the factory interface and makes the pieces of one family. VictorianFactory makes Victorian pieces only.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-abstract-factory" class="chip no-underline">Abstract Factory</a><a href="#term-product-family" class="chip no-underline">Product family</a></dd></div><div id="term-contract" class="px-5 py-4" data-filter-item><dt class="font-semibold">Contract (of a type)</dt><dd class="mt-1 text-[15px]">The full set of promises a type makes: what a method needs, what it guarantees, and what stays true about the object. Some are in the code, and others only in comments, tests or habit.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-precondition" class="chip no-underline">Precondition</a><a href="#term-postcondition" class="chip no-underline">Postcondition</a><a href="#term-invariant" class="chip no-underline">Invariant</a></dd></div><div id="term-cookie" class="px-5 py-4" data-filter-item><dt class="font-semibold">Cookie</dt><dd class="mt-1 text-[15px]">A small piece of data the browser stores and sends back automatically to the site that set it.</dd></div><div id="term-copy-constructor" class="px-5 py-4" data-filter-item><dt class="font-semibold">Copy constructor</dt><dd class="mt-1 text-[15px]">A constructor that takes another object of the same type and builds a new one from it. It names every member, so you control what is copied and which nested objects get their own copy.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-deep-copy" class="chip no-underline">Deep copy</a><a href="#term-prototype" class="chip no-underline">Prototype</a></dd></div><div id="term-coupling" class="px-5 py-4" data-filter-item><dt class="font-semibold">Coupling</dt><dd class="mt-1 text-[15px]">How much one piece of code depends on the details of another. Less is usually better.</dd></div><div id="term-creational-pattern" class="px-5 py-4" data-filter-item><dt class="font-semibold">Creational pattern</dt><dd class="mt-1 text-[15px]">A design pattern about how objects get created, so the code that uses an object does not have to know exactly which class it is.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-factory-method" class="chip no-underline">Factory Method</a><a href="#term-design-pattern" class="chip no-underline">Design pattern</a></dd></div><div id="term-creator" class="px-5 py-4" data-filter-item><dt class="font-semibold">Creator</dt><dd class="mt-1 text-[15px]">In Factory Method, the class that declares the factory method and uses what it returns. It holds the steps that stay the same for every kind of product.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-factory-method" class="chip no-underline">Factory Method</a><a href="#term-product" class="chip no-underline">Product</a></dd></div></dl></section><section aria-labelledby="letter-D" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-D" class="mb-3 font-mono text-[13px] font-medium muted">D</h2><dl class="topic-list"><div id="term-ddos" class="px-5 py-4" data-filter-item><dt class="font-semibold">DDoS</dt><dd class="mt-1 text-[15px]">Distributed denial of service: flooding a system with traffic from many machines to knock it over.</dd></div><div id="term-dead-method" class="px-5 py-4" data-filter-item><dt class="font-semibold">Dead method</dt><dd class="mt-1 text-[15px]">A method a class has only because its interface demands it. It cannot do the job, so its body throws NotSupportedException or does nothing.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-fat-interface" class="chip no-underline">Fat interface</a></dd></div><div id="term-deep-copy" class="px-5 py-4" data-filter-item><dt class="font-semibold">Deep copy</dt><dd class="mt-1 text-[15px]">A copy that also copies the nested objects, so the copy and the original share nothing that can change. You must write the code that copies each nested type, and keep it up to date when a new nested field is added.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-shallow-copy" class="chip no-underline">Shallow copy</a><a href="#term-copy-constructor" class="chip no-underline">Copy constructor</a><a href="#term-immutable-object" class="chip no-underline">Immutable object</a><a href="#term-prototype" class="chip no-underline">Prototype</a></dd></div><div id="term-default-interface-method" class="px-5 py-4" data-filter-item><dt class="font-semibold">Default interface method</dt><dd class="mt-1 text-[15px]">A C# feature (from C# 8) that lets an interface give a method a body, so classes that implement the interface need not write it.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-interface" class="chip no-underline">Interface</a></dd></div><div id="term-delegate" class="px-5 py-4" data-filter-item><dt class="font-semibold">Delegate (C#)</dt><dd class="mt-1 text-[15px]">A type that holds a reference to a method, so you can pass a method around like a value. Func and Action are delegates.</dd></div><div id="term-dependency-array" class="px-5 py-4" data-filter-item><dt class="font-semibold">Dependency array</dt><dd class="mt-1 text-[15px]">The list you pass as useEffect&#39;s second argument. React re-runs the effect only when a value in it changes.</dd></div><div id="term-dependency-injection" class="px-5 py-4" data-filter-item><dt class="font-semibold">Dependency injection (DI)</dt><dd class="mt-1 text-[15px]">Giving an object the things it needs from outside, instead of it creating them itself.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: A chef is handed ingredients instead of growing them.</span></dd></div><div id="term-dependency-inversion-principle" class="px-5 py-4" data-filter-item><dt class="font-semibold">Dependency Inversion Principle (DIP)</dt><dd class="mt-1 text-[15px]">Two rules. High-level code should not depend on low-level code, and both should depend on abstractions. The abstraction should not depend on the details. The details should depend on the abstraction.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: A lamp with a plug, not wired into the wall: any socket of the right standard will do.</span></dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-high-level-policy" class="chip no-underline">High-level policy</a><a href="#term-low-level-detail" class="chip no-underline">Low-level detail</a><a href="#term-dependency-injection" class="chip no-underline">Dependency injection (DI)</a><a href="#term-composition-root" class="chip no-underline">Composition root</a><a href="#term-ioc-container" class="chip no-underline">IoC container (DI container)</a></dd></div><div id="term-derived-state" class="px-5 py-4" data-filter-item><dt class="font-semibold">Derived value</dt><dd class="mt-1 text-[15px]">A value you can calculate from props or state you already have, such as a full name from first and last name. Calculate it during render; do not store it in state.</dd></div><div id="term-design-pattern" class="px-5 py-4" data-filter-item><dt class="font-semibold">Design pattern</dt><dd class="mt-1 text-[15px]">A well-known, named solution shape for a problem that keeps coming up in code.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: A standard recipe that cooks everywhere recognise by name.</span></dd></div><div id="term-signature" class="px-5 py-4" data-filter-item><dt class="font-semibold">Digital signature</dt><dd class="mt-1 text-[15px]">Extra data computed from a message and a key that proves the message was not changed and came from the key holder.</dd></div><div id="term-director" class="px-5 py-4" data-filter-item><dt class="font-semibold">Director</dt><dd class="mt-1 text-[15px]">In Builder, an optional piece of code that knows a recipe: which builder steps to run, and in what order. Two directors can run the same builder and make different results.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: The menu board at the counter: &quot;the club&quot; is a fixed list of steps.</span></dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-builder" class="chip no-underline">Builder</a></dd></div><div id="term-distributed-system" class="px-5 py-4" data-filter-item><dt class="font-semibold">Distributed system</dt><dd class="mt-1 text-[15px]">A system made of several computers that work together over a network.</dd></div><div id="term-dom" class="px-5 py-4" data-filter-item><dt class="font-semibold">DOM</dt><dd class="mt-1 text-[15px]">The browser&#39;s live tree of everything on the page (headings, buttons, text). Changing the DOM changes what you see.</dd></div></dl></section><section aria-labelledby="letter-E" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-E" class="mb-3 font-mono text-[13px] font-medium muted">E</h2><dl class="topic-list"><div id="term-early-return" class="px-5 py-4" data-filter-item><dt class="font-semibold">Early return</dt><dd class="mt-1 text-[15px]">A return statement in the middle of a method that ends it at once, so every line below it is skipped.</dd></div><div id="term-encoding-vs-encryption" class="px-5 py-4" data-filter-item><dt class="font-semibold">Encoding vs encryption</dt><dd class="mt-1 text-[15px]">Encoding changes the format so anyone can reverse it. Encryption hides the content so only key holders can read it.</dd></div><div id="term-expiry" class="px-5 py-4" data-filter-item><dt class="font-semibold">Expiry (exp)</dt><dd class="mt-1 text-[15px]">The claim that says when the token stops being valid, as seconds since 1 January 1970 (UTC).</dd></div><div id="term-extension-point" class="px-5 py-4" data-filter-item><dt class="font-semibold">Extension point</dt><dd class="mt-1 text-[15px]">A place in the design where new behavior can be plugged in, usually an interface. The Open/Closed Principle needs one before it can work.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: The sockets on a power strip.</span></dd></div></dl></section><section aria-labelledby="letter-F" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-F" class="mb-3 font-mono text-[13px] font-medium muted">F</h2><dl class="topic-list"><div id="term-factory-method" class="px-5 py-4" data-filter-item><dt class="font-semibold">Factory Method</dt><dd class="mt-1 text-[15px]">A design pattern. A creator class has a method that makes an object, and that method is meant to be overridden. Each subclass overrides it to make its own kind of object. The creator&#39;s other code calls the method and never names the exact class.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: Head office writes the recipe steps for every branch. Each branch decides which local pizza to make.</span></dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-creator" class="chip no-underline">Creator</a><a href="#term-product" class="chip no-underline">Product</a><a href="#term-simple-factory" class="chip no-underline">Simple factory</a><a href="#term-abstract-factory" class="chip no-underline">Abstract Factory</a><a href="#term-virtual-method" class="chip no-underline">Virtual or abstract method (override)</a></dd></div><div id="term-fat-interface" class="px-5 py-4" data-filter-item><dt class="font-semibold">Fat interface</dt><dd class="mt-1 text-[15px]">An interface with many methods, where most of the classes that implement it, or use it, need only some of them.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-role-interface" class="chip no-underline">Role interface</a><a href="#term-interface-segregation-principle" class="chip no-underline">Interface Segregation Principle (ISP)</a></dd></div><div id="term-fetch" class="px-5 py-4" data-filter-item><dt class="font-semibold">fetch</dt><dd class="mt-1 text-[15px]">The browser function for making HTTP requests. It returns a promise.</dd></div><div id="term-fixed-window" class="px-5 py-4" data-filter-item><dt class="font-semibold">Fixed window counter</dt><dd class="mt-1 text-[15px]">A rate-limiting method that counts requests in fixed time slots (like each whole minute) and resets the count at each slot.</dd></div><div id="term-fluent-interface" class="px-5 py-4" data-filter-item><dt class="font-semibold">Fluent interface</dt><dd class="mt-1 text-[15px]">A style where each method returns the object itself, so calls chain in one readable line: first the bread step, then the filling step, then the next one.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-builder" class="chip no-underline">Builder</a></dd></div></dl></section><section aria-labelledby="letter-G" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-G" class="mb-3 font-mono text-[13px] font-medium muted">G</h2><dl class="topic-list"><div id="term-god-class" class="px-5 py-4" data-filter-item><dt class="font-semibold">God class</dt><dd class="mt-1 text-[15px]">A huge class that knows and does far too much. It is the usual result of ignoring the Single Responsibility Principle.</dd></div></dl></section><section aria-labelledby="letter-H" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-H" class="mb-3 font-mono text-[13px] font-medium muted">H</h2><dl class="topic-list"><div id="term-hash" class="px-5 py-4" data-filter-item><dt class="font-semibold">Hash</dt><dd class="mt-1 text-[15px]">A fixed-size fingerprint computed from data. Any change to the data changes the fingerprint.</dd></div><div id="term-high-level-policy" class="px-5 py-4" data-filter-item><dt class="font-semibold">High-level policy</dt><dd class="mt-1 text-[15px]">Code that holds the rules of the business, such as &quot;an order total must be more than zero&quot;. It says what must happen, not how a database or an email service does its part.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-low-level-detail" class="chip no-underline">Low-level detail</a><a href="#term-dependency-inversion-principle" class="chip no-underline">Dependency Inversion Principle (DIP)</a></dd></div><div id="term-hmac" class="px-5 py-4" data-filter-item><dt class="font-semibold">HMAC (e.g. HS256)</dt><dd class="mt-1 text-[15px]">A signature made with one shared secret key. The same key signs and checks, so both sides must keep it secret.</dd></div><div id="term-hook" class="px-5 py-4" data-filter-item><dt class="font-semibold">Hook</dt><dd class="mt-1 text-[15px]">A special React function whose name starts with &quot;use&quot;, that lets a component use React features like state or effects.</dd></div><div id="term-http" class="px-5 py-4" data-filter-item><dt class="font-semibold">HTTP</dt><dd class="mt-1 text-[15px]">The request-and-response language that browsers and servers use to talk.</dd></div><div id="term-http-429" class="px-5 py-4" data-filter-item><dt class="font-semibold">HTTP 429 Too Many Requests</dt><dd class="mt-1 text-[15px]">The status code a server sends when a client has been rate limited.</dd></div><div id="term-http-header" class="px-5 py-4" data-filter-item><dt class="font-semibold">HTTP header</dt><dd class="mt-1 text-[15px]">A &quot;Name: value&quot; line sent with an HTTP request or response, carrying extra information such as Authorization.</dd></div></dl></section><section aria-labelledby="letter-I" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-I" class="mb-3 font-mono text-[13px] font-medium muted">I</h2><dl class="topic-list"><div id="term-icloneable" class="px-5 py-4" data-filter-item><dt class="font-semibold">ICloneable</dt><dd class="mt-1 text-[15px]">A .NET interface with one method, Clone(), that returns object. It does not say whether the copy is shallow or deep, so callers cannot rely on it, and it is widely discouraged for new code.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-shallow-copy" class="chip no-underline">Shallow copy</a><a href="#term-deep-copy" class="chip no-underline">Deep copy</a><a href="#term-prototype" class="chip no-underline">Prototype</a></dd></div><div id="term-id-token" class="px-5 py-4" data-filter-item><dt class="font-semibold">ID token</dt><dd class="mt-1 text-[15px]">An OIDC token that tells the app who the user is. It is meant for the app, not for calling APIs.</dd></div><div id="term-immutable-object" class="px-5 py-4" data-filter-item><dt class="font-semibold">Immutable object</dt><dd class="mt-1 text-[15px]">An object that cannot change after it is made. It has getters and no setters, so anyone who holds it knows it will stay the same.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: A wrapped sandwich. To get a different one, you order a new one.</span></dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-builder" class="chip no-underline">Builder</a><a href="#term-required-member" class="chip no-underline">Required member (C# 11)</a></dd></div><div id="term-inheritance" class="px-5 py-4" data-filter-item><dt class="font-semibold">Inheritance</dt><dd class="mt-1 text-[15px]">When a class reuses another class by extending it (&quot;is a&quot; relationship).</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-composition" class="chip no-underline">Composition</a></dd></div><div id="term-interface" class="px-5 py-4" data-filter-item><dt class="font-semibold">Interface</dt><dd class="mt-1 text-[15px]">A promise listing methods a class must have, without saying how they work.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: A job description: it lists duties, not the person.</span></dd></div><div id="term-interface-segregation-principle" class="px-5 py-4" data-filter-item><dt class="font-semibold">Interface Segregation Principle (ISP)</dt><dd class="mt-1 text-[15px]">A client should not be forced to depend on methods it does not use. Prefer several small interfaces, each for one role, over one big interface.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: A TV remote with only the 5 buttons you use, not a 60-button universal remote.</span></dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-fat-interface" class="chip no-underline">Fat interface</a><a href="#term-role-interface" class="chip no-underline">Role interface</a><a href="#term-dead-method" class="chip no-underline">Dead method</a></dd></div><div id="term-invariant" class="px-5 py-4" data-filter-item><dt class="font-semibold">Invariant</dt><dd class="mt-1 text-[15px]">A fact that is true about an object at every moment between method calls, such as &quot;the balance is never negative&quot;. A subtype must keep the invariants of the type it replaces.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-contract" class="chip no-underline">Contract (of a type)</a></dd></div><div id="term-ioc-container" class="px-5 py-4" data-filter-item><dt class="font-semibold">IoC container (DI container)</dt><dd class="mt-1 text-[15px]">A tool that creates objects and hands each one what its constructor asks for, using a list of registrations. ASP.NET Core has one built in. It helps with dependency injection. Using one does not by itself satisfy the Dependency Inversion Principle.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-dependency-injection" class="chip no-underline">Dependency injection (DI)</a><a href="#term-service-lifetime" class="chip no-underline">Service lifetime</a><a href="#term-dependency-inversion-principle" class="chip no-underline">Dependency Inversion Principle (DIP)</a></dd></div><div id="term-issuer" class="px-5 py-4" data-filter-item><dt class="font-semibold">Issuer (iss)</dt><dd class="mt-1 text-[15px]">The claim that names who created the token, such as your login server.</dd></div></dl></section><section aria-labelledby="letter-J" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-J" class="mb-3 font-mono text-[13px] font-medium muted">J</h2><dl class="topic-list"><div id="term-jwks" class="px-5 py-4" data-filter-item><dt class="font-semibold">JWKS (JSON Web Key Set)</dt><dd class="mt-1 text-[15px]">A public URL where an issuer publishes its public keys, so APIs can check token signatures.</dd></div><div id="term-jwt" class="px-5 py-4" data-filter-item><dt class="font-semibold">JWT (JSON Web Token)</dt><dd class="mt-1 text-[15px]">A compact token made of three base64url parts (header, payload, signature) separated by dots. The signature proves it was not changed.</dd></div><div id="term-jwt-header" class="px-5 py-4" data-filter-item><dt class="font-semibold">JWT header</dt><dd class="mt-1 text-[15px]">The first part of a JWT. It says which algorithm signed the token (alg) and which key was used (kid).</dd></div><div id="term-jwt-payload" class="px-5 py-4" data-filter-item><dt class="font-semibold">JWT payload</dt><dd class="mt-1 text-[15px]">The middle part of a JWT. It holds the claims. It is encoded, not encrypted, so anyone can read it.</dd></div></dl></section><section aria-labelledby="letter-K" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-K" class="mb-3 font-mono text-[13px] font-medium muted">K</h2><dl class="topic-list"><div id="term-kid" class="px-5 py-4" data-filter-item><dt class="font-semibold">kid (key ID)</dt><dd class="mt-1 text-[15px]">A header value that says which key in the JWKS signed this token.</dd></div></dl></section><section aria-labelledby="letter-L" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-L" class="mb-3 font-mono text-[13px] font-medium muted">L</h2><dl class="topic-list"><div id="term-latency" class="px-5 py-4" data-filter-item><dt class="font-semibold">Latency</dt><dd class="mt-1 text-[15px]">How long one request takes from start to finish.</dd></div><div id="term-leaking-bucket" class="px-5 py-4" data-filter-item><dt class="font-semibold">Leaking bucket</dt><dd class="mt-1 text-[15px]">A rate-limiting method: requests wait in a queue that is drained at a fixed rate; when the queue is full, new ones are dropped.</dd></div><div id="term-liskov-substitution-principle" class="px-5 py-4" data-filter-item><dt class="font-semibold">Liskov Substitution Principle (LSP)</dt><dd class="mt-1 text-[15px]">If code works with a type, it must keep working when you hand it any subtype of it. A subtype may add behavior, but it may not break the promises of the type it replaces.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: A rental car swapped for &quot;the same class&quot;: it must still have a reverse gear.</span></dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-subtype" class="chip no-underline">Subtype</a><a href="#term-contract" class="chip no-underline">Contract (of a type)</a><a href="#term-postcondition" class="chip no-underline">Postcondition</a></dd></div><div id="term-low-level-detail" class="px-5 py-4" data-filter-item><dt class="font-semibold">Low-level detail</dt><dd class="mt-1 text-[15px]">Code that deals with one specific tool or outside system, such as SQL Server, a file, or an email service. It can be swapped for another tool.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-high-level-policy" class="chip no-underline">High-level policy</a><a href="#term-dependency-inversion-principle" class="chip no-underline">Dependency Inversion Principle (DIP)</a></dd></div><div id="term-lua-script" class="px-5 py-4" data-filter-item><dt class="font-semibold">Lua script (in Redis)</dt><dd class="mt-1 text-[15px]">A small program sent to Redis that runs as one atomic step, so you can read, check and update a value with nothing sneaking in between.</dd></div></dl></section><section aria-labelledby="letter-M" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-M" class="mb-3 font-mono text-[13px] font-medium muted">M</h2><dl class="topic-list"><div id="term-memberwise-clone" class="px-5 py-4" data-filter-item><dt class="font-semibold">MemberwiseClone</dt><dd class="mt-1 text-[15px]">A protected method of every .NET object. It makes a shallow copy of the object: the fields are copied as they are. Because it is protected, a class has to expose it through a public method of its own.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-shallow-copy" class="chip no-underline">Shallow copy</a><a href="#term-icloneable" class="chip no-underline">ICloneable</a></dd></div><div id="term-method" class="px-5 py-4" data-filter-item><dt class="font-semibold">Method</dt><dd class="mt-1 text-[15px]">A function that belongs to a class or object.</dd></div><div id="term-entra-id" class="px-5 py-4" data-filter-item><dt class="font-semibold">Microsoft Entra ID (Azure AD)</dt><dd class="mt-1 text-[15px]">Microsoft&#39;s cloud login service, formerly called Azure Active Directory. It issues tokens for users and apps.</dd></div><div id="term-middleware" class="px-5 py-4" data-filter-item><dt class="font-semibold">Middleware</dt><dd class="mt-1 text-[15px]">Code that sits in the path of every request and can inspect, change or stop it before your main handler runs.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: Airport security checks before you reach the gate.</span></dd></div><div id="term-mock" class="px-5 py-4" data-filter-item><dt class="font-semibold">Mock</dt><dd class="mt-1 text-[15px]">A fake object used in tests that pretends to be a real dependency and records how it was used.</dd></div><div id="term-moq" class="px-5 py-4" data-filter-item><dt class="font-semibold">Moq</dt><dd class="mt-1 text-[15px]">A C# library for creating mock objects in tests.</dd></div><div id="term-mount" class="px-5 py-4" data-filter-item><dt class="font-semibold">Mount</dt><dd class="mt-1 text-[15px]">When a component appears on the screen for the first time.</dd></div></dl></section><section aria-labelledby="letter-N" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-N" class="mb-3 font-mono text-[13px] font-medium muted">N</h2><dl class="topic-list"><div id="term-not-before" class="px-5 py-4" data-filter-item><dt class="font-semibold">Not before (nbf)</dt><dd class="mt-1 text-[15px]">The claim that says the token is not valid before this time.</dd></div></dl></section><section aria-labelledby="letter-O" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-O" class="mb-3 font-mono text-[13px] font-medium muted">O</h2><dl class="topic-list"><div id="term-oauth2" class="px-5 py-4" data-filter-item><dt class="font-semibold">OAuth 2.0</dt><dd class="mt-1 text-[15px]">A standard for letting an app get limited access to an API on a user&#39;s behalf, using access tokens.</dd></div><div id="term-object" class="px-5 py-4" data-filter-item><dt class="font-semibold">Object</dt><dd class="mt-1 text-[15px]">One real thing made from a class, with its own data in memory.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: One cookie cut from the cookie cutter.</span></dd></div><div id="term-open-closed-principle" class="px-5 py-4" data-filter-item><dt class="font-semibold">Open/Closed Principle (OCP)</dt><dd class="mt-1 text-[15px]">Code should be open for extension and closed for modification: you add new behavior by adding new code, without editing code that already works.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: A power strip: plug in a new lamp without rewiring the house.</span></dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-extension-point" class="chip no-underline">Extension point</a><a href="#term-abstraction" class="chip no-underline">Abstraction</a><a href="#term-yagni" class="chip no-underline">YAGNI</a></dd></div><div id="term-oidc" class="px-5 py-4" data-filter-item><dt class="font-semibold">OpenID Connect (OIDC)</dt><dd class="mt-1 text-[15px]">A layer on top of OAuth 2.0 that adds login: it gives the app an ID token saying who the user is.</dd></div></dl></section><section aria-labelledby="letter-P" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-P" class="mb-3 font-mono text-[13px] font-medium muted">P</h2><dl class="topic-list"><div id="term-paint" class="px-5 py-4" data-filter-item><dt class="font-semibold">Paint</dt><dd class="mt-1 text-[15px]">When the browser actually draws the updated page on the screen.</dd></div><div id="term-polymorphism" class="px-5 py-4" data-filter-item><dt class="font-semibold">Polymorphism</dt><dd class="mt-1 text-[15px]">Calling the same method on different objects and each one doing its own version of it.</dd></div><div id="term-postcondition" class="px-5 py-4" data-filter-item><dt class="font-semibold">Postcondition</dt><dd class="mt-1 text-[15px]">What a method promises to be true after it runs, such as &quot;the height is the new value and the width has not changed&quot;. A subtype must not promise less than the type it replaces.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-precondition" class="chip no-underline">Precondition</a><a href="#term-contract" class="chip no-underline">Contract (of a type)</a></dd></div><div id="term-precondition" class="px-5 py-4" data-filter-item><dt class="font-semibold">Precondition</dt><dd class="mt-1 text-[15px]">What a method needs to be true before it runs, such as &quot;the amount is more than 0&quot;. A subtype must not demand more than the type it replaces.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-postcondition" class="chip no-underline">Postcondition</a><a href="#term-contract" class="chip no-underline">Contract (of a type)</a></dd></div><div id="term-private-key" class="px-5 py-4" data-filter-item><dt class="font-semibold">Private key</dt><dd class="mt-1 text-[15px]">The half of a key pair you keep secret. It makes signatures.</dd></div><div id="term-product" class="px-5 py-4" data-filter-item><dt class="font-semibold">Product</dt><dd class="mt-1 text-[15px]">In Factory Method, the thing that gets created, seen through its base class or interface. A pizza is the product, and the shop is the creator.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-factory-method" class="chip no-underline">Factory Method</a><a href="#term-creator" class="chip no-underline">Creator</a></dd></div><div id="term-product-family" class="px-5 py-4" data-filter-item><dt class="font-semibold">Product family</dt><dd class="mt-1 text-[15px]">A group of objects that are designed to be used together, such as a Victorian chair, sofa and table. Mixing pieces from different families is usually a bug.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-abstract-factory" class="chip no-underline">Abstract Factory</a><a href="#term-concrete-factory" class="chip no-underline">Concrete factory</a></dd></div><div id="term-promise" class="px-5 py-4" data-filter-item><dt class="font-semibold">Promise</dt><dd class="mt-1 text-[15px]">An object that stands for a value that will arrive later, like a receipt for food that is still cooking.</dd></div><div id="term-props" class="px-5 py-4" data-filter-item><dt class="font-semibold">Props</dt><dd class="mt-1 text-[15px]">Inputs passed into a React component by its parent, like arguments to a function. The component must not change them.</dd></div><div id="term-prototype" class="px-5 py-4" data-filter-item><dt class="font-semibold">Prototype</dt><dd class="mt-1 text-[15px]">A design pattern. You keep one ready-made object, the prototype, and make new objects by copying it, instead of building each one from scratch. Classically the prototype declares a Clone method, and each concrete class decides how to copy itself.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: Photocopying a filled-in form and changing one line, instead of filling in a blank form again.</span></dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-shallow-copy" class="chip no-underline">Shallow copy</a><a href="#term-deep-copy" class="chip no-underline">Deep copy</a><a href="#term-prototype-registry" class="chip no-underline">Prototype registry</a><a href="#term-icloneable" class="chip no-underline">ICloneable</a><a href="#term-creational-pattern" class="chip no-underline">Creational pattern</a></dd></div><div id="term-prototype-registry" class="px-5 py-4" data-filter-item><dt class="font-semibold">Prototype registry</dt><dd class="mt-1 text-[15px]">An optional part of the Prototype pattern: a lookup of ready-made, configured prototypes by name. A client asks for &quot;car claim&quot; and gets a copy, never the prototype itself.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: A drawer of master forms, labelled. You never write on a master. You photocopy it.</span></dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-prototype" class="chip no-underline">Prototype</a><a href="#term-client" class="chip no-underline">Client (of an interface)</a></dd></div><div id="term-public-key" class="px-5 py-4" data-filter-item><dt class="font-semibold">Public key</dt><dd class="mt-1 text-[15px]">The half of a key pair you can share. It can check signatures but cannot make them.</dd></div></dl></section><section aria-labelledby="letter-R" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-R" class="mb-3 font-mono text-[13px] font-medium muted">R</h2><dl class="topic-list"><div id="term-race-condition" class="px-5 py-4" data-filter-item><dt class="font-semibold">Race condition</dt><dd class="mt-1 text-[15px]">A bug where the result depends on which of two things happens to finish first.</dd></div><div id="term-rate-limiter" class="px-5 py-4" data-filter-item><dt class="font-semibold">Rate limiter</dt><dd class="mt-1 text-[15px]">A guard that limits how many requests a client may make in a period of time, and rejects the extra ones.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: A nightclub bouncer letting in a set number of people per minute.</span></dd></div><div id="term-rbac" class="px-5 py-4" data-filter-item><dt class="font-semibold">RBAC (role-based access control)</dt><dd class="mt-1 text-[15px]">Allowing actions based on roles such as &quot;admin&quot; or &quot;viewer&quot;, instead of per-person rules.</dd></div><div id="term-re-render" class="px-5 py-4" data-filter-item><dt class="font-semibold">Re-render</dt><dd class="mt-1 text-[15px]">Running the component function again because its state, props or parent changed.</dd></div><div id="term-re-verify" class="px-5 py-4" data-filter-item><dt class="font-semibold">Re-verify</dt><dd class="mt-1 text-[15px]">Checking a piece of code again (rebuild, retest) because something it depends on has changed. Its own source may stay exactly as it was.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-coupling" class="chip no-underline">Coupling</a></dd></div><div id="term-reason-to-change" class="px-5 py-4" data-filter-item><dt class="font-semibold">Reason to change</dt><dd class="mt-1 text-[15px]">A kind of change request that would force you to edit a class, such as &quot;the tax rule changed&quot;. SRP says a class should have only one.</dd></div><div id="term-record-type" class="px-5 py-4" data-filter-item><dt class="font-semibold">Record</dt><dd class="mt-1 text-[15px]">A C# type made for data that should be compared by its values. A &quot;with&quot; expression makes a copy of a record with some members changed. That copy is shallow: members that are references still point at the same objects.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-shallow-copy" class="chip no-underline">Shallow copy</a><a href="#term-immutable-object" class="chip no-underline">Immutable object</a></dd></div><div id="term-redis" class="px-5 py-4" data-filter-item><dt class="font-semibold">Redis</dt><dd class="mt-1 text-[15px]">A very fast in-memory data store, often used for caches and shared counters.</dd></div><div id="term-refactor" class="px-5 py-4" data-filter-item><dt class="font-semibold">Refactor</dt><dd class="mt-1 text-[15px]">Changing the structure of code without changing what it does.</dd></div><div id="term-reference-type" class="px-5 py-4" data-filter-item><dt class="font-semibold">Reference type</dt><dd class="mt-1 text-[15px]">A type whose variable holds a link to an object, not the object itself. Two variables can hold links to the same object. Classes are reference types. A string is also a reference type, but it cannot be changed after it is made, so sharing one is safe.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-shallow-copy" class="chip no-underline">Shallow copy</a><a href="#term-immutable-object" class="chip no-underline">Immutable object</a></dd></div><div id="term-refresh-token" class="px-5 py-4" data-filter-item><dt class="font-semibold">Refresh token</dt><dd class="mt-1 text-[15px]">A longer-lived token used only to get new access tokens, so the user does not have to log in again.</dd></div><div id="term-regression" class="px-5 py-4" data-filter-item><dt class="font-semibold">Regression</dt><dd class="mt-1 text-[15px]">A bug where something that used to work stops working because of a new change.</dd></div><div id="term-render" class="px-5 py-4" data-filter-item><dt class="font-semibold">Render</dt><dd class="mt-1 text-[15px]">When React calls your component function to work out what the screen should show.</dd></div><div id="term-required-member" class="px-5 py-4" data-filter-item><dt class="font-semibold">Required member (C# 11)</dt><dd class="mt-1 text-[15px]">A property or field marked required. The compiler refuses to compile an object initializer that leaves it out. It checks that you set it. It does not check what you set it to.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-builder" class="chip no-underline">Builder</a><a href="#term-immutable-object" class="chip no-underline">Immutable object</a><a href="#term-telescoping-constructor" class="chip no-underline">Telescoping constructor</a></dd></div><div id="term-retry-after" class="px-5 py-4" data-filter-item><dt class="font-semibold">Retry-After header</dt><dd class="mt-1 text-[15px]">A response header that tells the client how long to wait before trying again.</dd></div><div id="term-role-interface" class="px-5 py-4" data-filter-item><dt class="font-semibold">Role interface</dt><dd class="mt-1 text-[15px]">A small interface that describes one role, such as &quot;can print&quot; or &quot;can be disposed&quot;. A class claims only the roles it can really play.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-fat-interface" class="chip no-underline">Fat interface</a><a href="#term-interface-segregation-principle" class="chip no-underline">Interface Segregation Principle (ISP)</a></dd></div><div id="term-rsa" class="px-5 py-4" data-filter-item><dt class="font-semibold">RSA / asymmetric signing (e.g. RS256)</dt><dd class="mt-1 text-[15px]">Signing with a private key that only the issuer has, and checking with a public key anyone may have.</dd></div><div id="term-run-time" class="px-5 py-4" data-filter-item><dt class="font-semibold">Run time</dt><dd class="mt-1 text-[15px]">While the program is actually running, as opposed to when it is being written or compiled.</dd></div></dl></section><section aria-labelledby="letter-S" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-S" class="mb-3 font-mono text-[13px] font-medium muted">S</h2><dl class="topic-list"><div id="term-service-lifetime" class="px-5 py-4" data-filter-item><dt class="font-semibold">Service lifetime</dt><dd class="mt-1 text-[15px]">How long the container keeps an object it made. Transient: a new one every time it is asked for. Scoped: one per scope (in ASP.NET Core, usually one per web request). Singleton: one for the life of the app.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-ioc-container" class="chip no-underline">IoC container (DI container)</a><a href="#term-captive-dependency" class="chip no-underline">Captive dependency</a></dd></div><div id="term-session" class="px-5 py-4" data-filter-item><dt class="font-semibold">Session (server-side)</dt><dd class="mt-1 text-[15px]">A record the server keeps about a logged-in user. The browser only holds an ID that points to it, usually in a cookie.</dd></div><div id="term-shallow-copy" class="px-5 py-4" data-filter-item><dt class="font-semibold">Shallow copy</dt><dd class="mt-1 text-[15px]">A copy that copies each field as it is. A plain value is copied. A reference is copied as a reference, so the copy and the original point at the same nested object, and a change made through one shows in the other. In C#, object.MemberwiseClone() makes one.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: Photocopying a form that has a sticky note pinned to it. The copy does not get its own note: it points at the same one.</span></dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-deep-copy" class="chip no-underline">Deep copy</a><a href="#term-memberwise-clone" class="chip no-underline">MemberwiseClone</a><a href="#term-reference-type" class="chip no-underline">Reference type</a><a href="#term-prototype" class="chip no-underline">Prototype</a></dd></div><div id="term-side-effect" class="px-5 py-4" data-filter-item><dt class="font-semibold">Side effect</dt><dd class="mt-1 text-[15px]">Anything a function does besides computing its return value: network calls, timers, changing the page title, logging.</dd></div><div id="term-simple-factory" class="px-5 py-4" data-filter-item><dt class="font-semibold">Simple factory</dt><dd class="mt-1 text-[15px]">One method, usually static, that uses a switch or if to pick which class to build. It is useful, but nothing is overridden, and it is not one of the classic design patterns. Adding a new class means editing the switch.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-factory-method" class="chip no-underline">Factory Method</a></dd></div><div id="term-single-point-of-failure" class="px-5 py-4" data-filter-item><dt class="font-semibold">Single point of failure</dt><dd class="mt-1 text-[15px]">One part that, if it breaks, takes the whole system down with it.</dd></div><div id="term-single-responsibility-principle" class="px-5 py-4" data-filter-item><dt class="font-semibold">Single Responsibility Principle (SRP)</dt><dd class="mt-1 text-[15px]">A class should have one reason to change. Put each job in its own class so that one kind of change touches one class.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: A restaurant with a chef, a host and a bookkeeper, not one person doing all three.</span></dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-reason-to-change" class="chip no-underline">Reason to change</a><a href="#term-cohesion" class="chip no-underline">Cohesion</a></dd></div><div id="term-sliding-window-counter" class="px-5 py-4" data-filter-item><dt class="font-semibold">Sliding window counter</dt><dd class="mt-1 text-[15px]">A cheaper estimate of a sliding window: it blends the current and previous fixed-window counts by how much they overlap.</dd></div><div id="term-sliding-window-log" class="px-5 py-4" data-filter-item><dt class="font-semibold">Sliding window log</dt><dd class="mt-1 text-[15px]">A rate-limiting method that remembers the time of each recent request and counts only those in the last N seconds.</dd></div><div id="term-solid" class="px-5 py-4" data-filter-item><dt class="font-semibold">SOLID</dt><dd class="mt-1 text-[15px]">Five design rules for classes (single responsibility, open/closed, Liskov substitution, interface segregation, dependency inversion). They aim at code that is easy to change.</dd></div><div id="term-stale-closure" class="px-5 py-4" data-filter-item><dt class="font-semibold">Stale closure</dt><dd class="mt-1 text-[15px]">When a function keeps using an old value it captured earlier, because it was never recreated with the new value.</dd></div><div id="term-state" class="px-5 py-4" data-filter-item><dt class="font-semibold">State</dt><dd class="mt-1 text-[15px]">Data a React component remembers between renders. Changing it makes React render again.</dd></div><div id="term-strict-mode" class="px-5 py-4" data-filter-item><dt class="font-semibold">Strict Mode (React)</dt><dd class="mt-1 text-[15px]">A development-only setting that runs effects twice on mount to help you find missing cleanup. It does not do this in production.</dd></div><div id="term-subclass" class="px-5 py-4" data-filter-item><dt class="font-semibold">Subclass</dt><dd class="mt-1 text-[15px]">A class that extends another class. It gets everything the parent has and can add to it or override parts of it.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-inheritance" class="chip no-underline">Inheritance</a><a href="#term-abstract-class" class="chip no-underline">Abstract class</a><a href="#term-virtual-method" class="chip no-underline">Virtual or abstract method (override)</a></dd></div><div id="term-subtype" class="px-5 py-4" data-filter-item><dt class="font-semibold">Subtype</dt><dd class="mt-1 text-[15px]">A type that can be used wherever another type is expected: a subclass of a class, or a class that implements an interface. LSP asks for more than the compiler does: the subtype must also behave like the type it replaces.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-inheritance" class="chip no-underline">Inheritance</a><a href="#term-liskov-substitution-principle" class="chip no-underline">Liskov Substitution Principle (LSP)</a></dd></div></dl></section><section aria-labelledby="letter-T" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-T" class="mb-3 font-mono text-[13px] font-medium muted">T</h2><dl class="topic-list"><div id="term-telescoping-constructor" class="px-5 py-4" data-filter-item><dt class="font-semibold">Telescoping constructor</dt><dd class="mt-1 text-[15px]">A class with a pile of constructor overloads, each one taking one more parameter than the last. To set the last option you must pass every option before it, in the right order.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-builder" class="chip no-underline">Builder</a><a href="#term-required-member" class="chip no-underline">Required member (C# 11)</a></dd></div><div id="term-throttling" class="px-5 py-4" data-filter-item><dt class="font-semibold">Throttling</dt><dd class="mt-1 text-[15px]">Slowing down or rejecting requests once a client goes over its allowed rate.</dd></div><div id="term-throughput" class="px-5 py-4" data-filter-item><dt class="font-semibold">Throughput</dt><dd class="mt-1 text-[15px]">How many requests a system handles per second.</dd></div><div id="term-token" class="px-5 py-4" data-filter-item><dt class="font-semibold">Token</dt><dd class="mt-1 text-[15px]">A piece of data the client sends with each request to prove something, such as who it is.</dd></div><div id="term-token-bucket" class="px-5 py-4" data-filter-item><dt class="font-semibold">Token bucket</dt><dd class="mt-1 text-[15px]">A rate-limiting method: a bucket refills with tokens at a steady rate; each request spends one; no token means rejected.</dd></div></dl></section><section aria-labelledby="letter-U" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-U" class="mb-3 font-mono text-[13px] font-medium muted">U</h2><dl class="topic-list"><div id="term-unit-test" class="px-5 py-4" data-filter-item><dt class="font-semibold">Unit test</dt><dd class="mt-1 text-[15px]">A small automatic check that one piece of code gives the right answer.</dd></div><div id="term-unmount" class="px-5 py-4" data-filter-item><dt class="font-semibold">Unmount</dt><dd class="mt-1 text-[15px]">When a component is removed from the screen.</dd></div></dl></section><section aria-labelledby="letter-V" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-V" class="mb-3 font-mono text-[13px] font-medium muted">V</h2><dl class="topic-list"><div id="term-virtual-method" class="px-5 py-4" data-filter-item><dt class="font-semibold">Virtual or abstract method (override)</dt><dd class="mt-1 text-[15px]">A method a subclass is allowed to replace. In C# you mark it virtual (it has a default) or abstract (it has none), and the subclass writes override. When you call it, the object&#39;s real class decides which version runs.</dd><dd class="mt-2 flex flex-wrap items-center gap-1.5 text-[13px]"><span class="muted">See also</span><a href="#term-polymorphism" class="chip no-underline">Polymorphism</a><a href="#term-abstract-class" class="chip no-underline">Abstract class</a><a href="#term-subclass" class="chip no-underline">Subclass</a></dd></div></dl></section><section aria-labelledby="letter-X" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-X" class="mb-3 font-mono text-[13px] font-medium muted">X</h2><dl class="topic-list"><div id="term-xunit" class="px-5 py-4" data-filter-item><dt class="font-semibold">xUnit</dt><dd class="mt-1 text-[15px]">A popular testing library for C# and .NET. Tests are methods marked [Fact] or [Theory].</dd></div></dl></section><section aria-labelledby="letter-Y" data-filter-group class="mt-8 first:mt-4"><h2 id="letter-Y" class="mb-3 font-mono text-[13px] font-medium muted">Y</h2><dl class="topic-list"><div id="term-yagni" class="px-5 py-4" data-filter-item><dt class="font-semibold">YAGNI</dt><dd class="mt-1 text-[15px]">Short for &quot;You Aren&#39;t Gonna Need It&quot;. Do not build flexibility for a change that has not shown up yet. Wait until the need is real.</dd></div></dl></section><p class="panel mt-6 muted" data-filter-empty hidden>No term matches. Press Ctrl K to search every page.</p></div></div></main><footer class="border-t" style="border-color: var(--border);"><div class="wrap flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between"><p class="flex items-center gap-2 muted"><span class="logo-mark !h-6 !w-6 !rounded-md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg>
+</span>Private and local only. Every explanation is original.</p><p class="muted text-[13px]">Product names and logos are trademarks of their owners.</p></div></footer><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=(e,t)=>{let n=async()=>{await(await e())()},r=typeof t.value==`object`?t.value:void 0,i={timeout:r==null?void 0:r.timeout};`requestIdleCallback`in window?window.requestIdleCallback(n,i):setTimeout(n,i.timeout||200)};(self.Astro||(self.Astro={})).idle=e,window.dispatchEvent(new Event(`astro:idle`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="ZjroxF" prefix="r1" component-url="/_astro/CommandPalette.4ReH_IMb.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;CommandPalette&quot;,&quot;value&quot;:true}" await-children><dialog class="cp-dialog" aria-label="Search"></dialog><!--astro:end--></astro-island><script type="module">var e=document.documentElement;document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let t=e.classList.toggle(`dark`);localStorage.setItem(`sg-theme`,t?`dark`:`light`),document.dispatchEvent(new CustomEvent(`sg-theme-change`,{detail:{dark:t}}))}),/Mac|iPhone|iPad/.test(navigator.userAgent)&&document.querySelectorAll(`[data-kbd-mod]`).forEach(e=>e.textContent=`⌘K`),document.querySelectorAll(`[data-open-search]`).forEach(e=>e.addEventListener(`click`,()=>{let e=document.querySelector(`astro-island[component-url*="CommandPalette"]`);e&&!e.hasAttribute(`ssr`)?document.dispatchEvent(new CustomEvent(`sg-open-search`)):location.href=`/search/`})),document.addEventListener(`click`,async e=>{let t=e.target.closest(`[data-copy], [data-copy-code]`);if(!t)return;let n=t.dataset.copy??t.closest(`figure`)?.querySelector(`pre`)?.innerText??``;try{await navigator.clipboard.writeText(n)}catch{return}let r=t.querySelector(`[data-copy-label]`);t.setAttribute(`data-copied`,``),r&&(r.textContent=`Copied`),setTimeout(()=>{t.removeAttribute(`data-copied`),r&&(r.textContent=`Copy`)},1400)});var t=e=>{let t=(e.target.closest?.(`.term`))?.querySelector(`.tip`);if(!t||innerWidth<640)return;t.style.setProperty(`--tip-shift`,`0px`);let n=t.getBoundingClientRect().right-(document.documentElement.clientWidth-12);n>0&&t.style.setProperty(`--tip-shift`,`${-Math.ceil(n)}px`)};document.addEventListener(`pointerover`,t),document.addEventListener(`focusin`,t);var n=document.getElementById(`menu-toggle`),r=document.getElementById(`mobile-menu`),i=t=>{n&&r&&(r.hidden=!t,n.setAttribute(`aria-expanded`,String(t)),n.setAttribute(`aria-label`,t?`Close menu`:`Open menu`),n.querySelector(`[data-when="open"]`).hidden=!t,n.querySelector(`[data-when="closed"]`).hidden=t,e.style.overflow=t?`hidden`:``)};n?.addEventListener(`click`,()=>i(r?.hidden??!1)),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&r&&!r.hidden&&(i(!1),n?.focus())}),matchMedia(`(min-width: 900px)`).addEventListener(`change`,e=>e.matches&&i(!1));</script></body></html>

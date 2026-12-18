@@ -1,0 +1,720 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Stack Guru — private interview study site"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>Order pipeline: four patterns, one system · lab · Stack Guru</title><script>
+      (function () {
+        var saved = localStorage.getItem('sg-theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BszMqjIo.css"><style>@layer components{.journey{border:1px solid var(--border);background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--highlight);padding:12px 14px 10px}.journey-head{justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;display:flex}.journey-title{min-width:0;color:var(--text);align-items:center;gap:6px;font-weight:550;display:flex}.journey-title .icon{color:var(--accent-text);flex:none}.journey-count{white-space:nowrap;font-variant-numeric:tabular-nums}.journey-rail{align-items:center;gap:3px;margin-top:10px;display:flex}.journey-seg{flex:1 1 0;min-width:0}.journey-seg>a{background:var(--surface-3);height:6px;transition:background-color .18s ease, transform .12s var(--ease-out);border-radius:3px;display:block}.journey-seg.is-planned>a{background:color-mix(in srgb, var(--surface-3) 60%, transparent)}.journey-seg.is-done>a{background:var(--accent)}.journey-seg.is-lab{flex:0 0 12px}.journey-seg.is-lab>a{background:var(--surface);border:1.5px solid var(--muted);border-radius:2px;width:10px;height:10px;margin-inline:auto;transform:rotate(45deg)}.journey-seg.is-lab.is-done>a{background:var(--accent);border-color:var(--accent)}.journey-seg.is-current>a{background:var(--text);height:10px}.journey-seg.is-lab.is-current>a{background:var(--text);border-color:var(--text);width:12px;height:12px}.journey-seg.is-current.is-done>a{background:var(--accent);box-shadow:0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent)}@media (hover:hover) and (pointer:fine){.journey-seg:not(.is-lab)>a:hover{background:var(--muted);transform:scaleY(1.6)}.journey-seg.is-done:not(.is-lab)>a:hover{background:var(--accent-hover)}}.journey-nav{justify-content:space-between;gap:12px;margin-top:6px;display:flex}.journey-link{min-width:0;max-width:48%;min-height:32px;transition:color var(--m-out) ease;align-items:center;gap:6px;font-size:13px;display:inline-flex;color:var(--muted)!important}.journey-link--next{font-weight:550;color:var(--text)!important}@media (hover:hover) and (pointer:fine){.journey-link:hover{color:var(--text)!important}}@media (pointer:coarse){.journey-link{min-height:44px}.journey-seg>a{height:10px}}.journey-cards{gap:12px;margin-top:40px;display:grid}@media (width>=640px){.journey-cards{grid-template-columns:1fr 1fr}}.journey-card{flex-direction:column;gap:4px;display:flex}.journey-card-title{color:var(--text);font-size:16px;font-weight:600;line-height:1.35}.journey-card--lab{border-color:color-mix(in srgb, var(--accent) 40%, var(--border));background:linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface)}@media (width<=639px){.journey-card.text-right{text-align:left}.journey-card .justify-end{justify-content:flex-start}}}
+</style></head><body class="flex min-h-screen flex-col"><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] btn">Skip to content</a><header class="site-header"><div class="wrap"><a href="/" class="logo" aria-label="Stack Guru home"><span class="logo-mark" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg>
+</span><span>Stack Guru</span></a><nav aria-label="Main" class="nav-links"><a href="/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg>
+Home</a><a href="/tracks/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+Tracks</a><a href="/labs/" class="nav-link" aria-current="page">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>
+Labs</a><a href="/review/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+</svg>
+Review</a><a href="/dashboard/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />
+</svg>
+Progress</a><a href="/glossary/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+  <path d="m8 13 4-7 4 7" />
+  <path d="M9.1 11h5.7" />
+</svg>
+Glossary</a><a href="/playground/sql/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg>
+SQL</a></nav><div class="ml-auto flex items-center gap-1.5"><button type="button" class="search-trigger" data-open-search aria-label="Search the site" aria-keyshortcuts="Control+K">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<span class="hidden pr-6 sm:inline lg:pr-10">Search…</span><kbd class="hidden sm:inline-flex" data-kbd-mod>Ctrl K</kbd></button><a href="/settings/" class="icon-btn" aria-label="Settings" title="Settings">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+</a><button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch between light and dark theme" title="Light or dark"><span class="dark:hidden">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+</span><span class="hidden dark:inline">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+</span></button><button id="menu-toggle" type="button" class="icon-btn min-[900px]:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span data-when="closed">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</span><span data-when="open" hidden>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span></button></div></div></header><div id="mobile-menu" class="sheet" hidden><nav aria-label="Main (mobile)"><a href="/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg>
+</span>Home<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/tracks/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+</span>Tracks<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/labs/" aria-current="page"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>
+</span>Labs<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/review/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+</svg>
+</span>Review<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/dashboard/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />
+</svg>
+</span>Progress<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/glossary/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+  <path d="m8 13 4-7 4 7" />
+  <path d="M9.1 11h5.7" />
+</svg>
+</span>Glossary<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/playground/sql/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg>
+</span>SQL<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/settings/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+</span>Settings<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a></nav></div><main id="main" class="wrap flex-1 pt-8 pb-20 sm:pt-10" data-pagefind-body><div class="mb-6"><nav class="journey" aria-label="Learning path" data-journey data-current="lab:order-pipeline"><div class="journey-head"><p class="journey-title">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" />
+  <circle cx="18" cy="19" r="3" />
+  <circle cx="6" cy="5" r="3" />
+</svg>
+<span class="truncate">SOLID and design patterns</span><span class="muted">·</span><span class="muted truncate">Behavioral 3 of 12</span></p><p class="journey-count muted"><span data-journey-done>0</span> of 32 done</p></div><ol class="journey-rail"><li class="journey-seg" data-key="architecture/single-responsibility"><a href="/topics/architecture/single-responsibility/" aria-label="1. S — Single Responsibility Principle" title="S — Single Responsibility Principle" class="no-underline"></a></li><li class="journey-seg" data-key="architecture/open-closed"><a href="/topics/architecture/open-closed/" aria-label="2. O — Open/Closed Principle" title="O — Open/Closed Principle" class="no-underline"></a></li><li class="journey-seg" data-key="architecture/liskov-substitution"><a href="/topics/architecture/liskov-substitution/" aria-label="3. L — Liskov Substitution Principle" title="L — Liskov Substitution Principle" class="no-underline"></a></li><li class="journey-seg" data-key="architecture/interface-segregation"><a href="/topics/architecture/interface-segregation/" aria-label="4. I — Interface Segregation Principle" title="I — Interface Segregation Principle" class="no-underline"></a></li><li class="journey-seg" data-key="architecture/dependency-inversion"><a href="/topics/architecture/dependency-inversion/" aria-label="5. D — Dependency Inversion Principle" title="D — Dependency Inversion Principle" class="no-underline"></a></li><li class="journey-seg is-lab" data-key="lab:solid-refactor"><a href="/labs/solid-refactor/" aria-label="6. Refactor a god class with SOLID (lab)" title="Refactor a god class with SOLID" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/factory-method"><a href="/topics/design-patterns/factory-method/" aria-label="7. Factory Method" title="Factory Method" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/abstract-factory"><a href="/topics/design-patterns/abstract-factory/" aria-label="8. Abstract Factory" title="Abstract Factory" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/builder"><a href="/topics/design-patterns/builder/" aria-label="9. Builder" title="Builder" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/prototype"><a href="/topics/design-patterns/prototype/" aria-label="10. Prototype" title="Prototype" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/singleton"><a href="/tracks/design-patterns/#topic-singleton" aria-label="11. Singleton (coming)" title="Singleton" class="no-underline"></a></li><li class="journey-seg is-lab is-planned" data-key="lab:object-kitchen"><a href="/labs/#lab-object-kitchen" aria-label="12. The object kitchen (lab) (coming)" title="The object kitchen" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/adapter"><a href="/tracks/design-patterns/#topic-adapter" aria-label="13. Adapter (coming)" title="Adapter" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/decorator"><a href="/tracks/design-patterns/#topic-decorator" aria-label="14. Decorator (coming)" title="Decorator" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/facade"><a href="/tracks/design-patterns/#topic-facade" aria-label="15. Facade (coming)" title="Facade" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/proxy"><a href="/tracks/design-patterns/#topic-proxy" aria-label="16. Proxy (coming)" title="Proxy" class="no-underline"></a></li><li class="journey-seg is-lab is-planned" data-key="lab:wrapper-workshop"><a href="/labs/#lab-wrapper-workshop" aria-label="17. Wrapper workshop (lab) (coming)" title="Wrapper workshop" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/composite"><a href="/tracks/design-patterns/#topic-composite" aria-label="18. Composite (coming)" title="Composite" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/bridge"><a href="/tracks/design-patterns/#topic-bridge" aria-label="19. Bridge (coming)" title="Bridge" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/flyweight"><a href="/tracks/design-patterns/#topic-flyweight" aria-label="20. Flyweight (coming)" title="Flyweight" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/strategy"><a href="/topics/design-patterns/strategy/" aria-label="21. Strategy" title="Strategy" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/observer"><a href="/tracks/design-patterns/#topic-observer" aria-label="22. Observer (coming)" title="Observer" class="no-underline"></a></li><li class="journey-seg is-lab is-current" data-key="lab:order-pipeline"><a href="/labs/order-pipeline/" aria-label="23. Order pipeline: four patterns, one system (lab)" aria-current="step" title="Order pipeline: four patterns, one system" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/command"><a href="/tracks/design-patterns/#topic-command" aria-label="24. Command (coming)" title="Command" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/memento"><a href="/tracks/design-patterns/#topic-memento" aria-label="25. Memento (coming)" title="Memento" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/state"><a href="/tracks/design-patterns/#topic-state" aria-label="26. State (coming)" title="State" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/chain-of-responsibility"><a href="/tracks/design-patterns/#topic-chain-of-responsibility" aria-label="27. Chain of Responsibility (coming)" title="Chain of Responsibility" class="no-underline"></a></li><li class="journey-seg is-lab is-planned" data-key="lab:behavior-board"><a href="/labs/#lab-behavior-board" aria-label="28. Behavior board (lab) (coming)" title="Behavior board" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/template-method"><a href="/tracks/design-patterns/#topic-template-method" aria-label="29. Template Method (coming)" title="Template Method" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/iterator"><a href="/tracks/design-patterns/#topic-iterator" aria-label="30. Iterator (coming)" title="Iterator" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/mediator"><a href="/tracks/design-patterns/#topic-mediator" aria-label="31. Mediator (coming)" title="Mediator" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="design-patterns/visitor"><a href="/tracks/design-patterns/#topic-visitor" aria-label="32. Visitor (coming)" title="Visitor" class="no-underline"></a></li></ol><div class="journey-nav"><a href="/tracks/design-patterns/#topic-observer" class="journey-link no-underline" data-journey-prev>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+<span class="truncate">Observer</span></a><a href="/tracks/design-patterns/#topic-command" class="journey-link journey-link--next no-underline" data-journey-next><span class="truncate">Command</span>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</a></div></nav><script type="module" src="/_astro/JourneyBar.astro_astro_type_script_index_0_lang.CJEx7DDj.js"></script></div><header class="page-header enter"><div class="flex items-start gap-4"><span class="icon-tile icon-tile--lg icon-tile--accent hidden sm:inline-grid" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="eyebrow">Combine your skills</p><h1 class="page-title">Order pipeline: four patterns, one system</h1><p class="lead mt-2 max-w-[62ch]">Strategy prices the shipping, a Factory builds the order, Decorators add extras, Observers send the messages. Toggle each pattern and inject new requirements.</p><div><p class="mt-4 text-[13px] font-semibold">Combines</p><ul class="lab-combines" data-lab-combines><li><a href="/topics/design-patterns/strategy/" class="chip no-underline" data-written="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</svg>
+Strategy</a></li><li><a href="/topics/design-patterns/factory-method/" class="chip no-underline" data-written="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</svg>
+Factory Method</a></li><li><a href="/tracks/design-patterns/#topic-observer" class="chip no-underline" data-written="false">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Observer<span class="muted">· coming</span></a></li><li><a href="/tracks/design-patterns/#topic-decorator" class="chip no-underline" data-written="false">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Decorator<span class="muted">· coming</span></a></li></ul></div></div></div></header><section aria-label="Live system" class="mt-8"><div class="play-guide" data-play-guide="lab:order-pipeline"><section class="guide-step" aria-labelledby="guide-story"><p class="guide-num"><span>1</span>The story</p><h3 id="guide-story" class="guide-title">One online order, four helpers</h3><div class="guide-prose"><p>When you buy something online, four small jobs happen. Someone decides what kind of order it is (a parcel, a download, a subscription). Someone adds the extras you ticked (gift wrap, insurance). Someone works out shipping. Someone tells everyone who needs to know (you by email, the warehouse, the sales channel).</p><p>In good code, each job has its own helper, and helpers only talk through simple promises like &quot;give me an order&quot; or &quot;tell me the price&quot;. So when the shop asks for something new, like drone delivery or a Slack alert, you add one new helper instead of rewriting the checkout that already works.</p><p>The four helpers are the four patterns: Factory, Decorator, Strategy and Observer.</p></div><div class="guide-map" role="table" aria-label="How the story maps to the simulator"><div class="guide-map-row guide-map-head" role="row"><span role="columnheader">In the story</span><span aria-hidden="true"></span><span role="columnheader">In the simulator</span></div><div class="guide-map-row" role="row"><span role="cell">Deciding the kind of order</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">OrderFactory (Factory pattern)</span></div><div class="guide-map-row" role="row"><span role="cell">Adding the extras</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">Extras: each one wraps the order (Decorator)</span></div><div class="guide-map-row" role="row"><span role="cell">Working out shipping</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">Shipping: a swappable price rule (Strategy)</span></div><div class="guide-map-row" role="row"><span role="cell">Telling everyone</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">EventBus and Notifiers (Observer)</span></div></div></section><section class="guide-step" aria-labelledby="guide-how"><p class="guide-num"><span>2</span>How the simulator works</p><h3 id="guide-how" class="guide-title">The controls, and what you will see</h3><div class="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2"><dl class="guide-controls"><div><dt>Patterns switches</dt><dd>Turn a helper off. The program still works, but that job moves into Checkout as hand-written code.</dd></div><div><dt>The order</dt><dd>Pick the kind, shipping, subtotal, weight, extras and who gets notified.</dd></div><div><dt>Play order / arrows</dt><dd>Replay one order as messages moving between boxes, one call at a time.</dd></div><div><dt>Inject a new requirement</dt><dd>The boss asks for something new. See whether it costs a new class or an edit to working code.</dd></div></dl><div class="grid content-start gap-4"><div><p class="label">What it shows</p><ul class="guide-list mt-1.5"><li>The diagram: the blue dot is the message being sent; the two blue boxes are the sender and the receiver.</li><li>The call log lists every call in order, and the receipt shows the price.</li><li>The cost panel counts edits to code that already worked. The Checkout box turns red when it had to change.</li></ul></div><div class="guide-try"><p class="label flex items-center gap-1.5">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+Try this first</p><ol class="guide-list guide-list--num mt-1.5"><li>Press Play order and follow the blue dot from box to box.</li><li>Inject &quot;Ship by drone&quot;. The edits counter stays at 0.</li><li>Switch Strategy off. The same requirement now needs an edit inside Checkout.</li></ol></div></div></div></section><section class="guide-step guide-step--sim" aria-labelledby="guide-sim"><p class="guide-num"><span>3</span>The live system</p><h3 id="guide-sim" class="sr-only">The live system</h3><div class="mt-2"><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="Z2opyyj" prefix="r1" component-url="/_astro/OrderPipelineLab.hpmH35Sk.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;OrderPipelineLab&quot;,&quot;value&quot;:true}" await-children><div class="op-lab not-prose" data-order-lab="true"><div class="grid grid-cols-1 gap-4 lg:grid-cols-[300px_minmax(0,1fr)]"><div class="card op-controls"><fieldset class="min-w-0"><legend class="label">Patterns</legend><div class="mt-2 grid gap-1.5"><label class="op-switch"><input type="checkbox" role="switch" data-pattern-toggle="factory" checked=""/><span class="op-switch-track" aria-hidden="true"></span><span class="min-w-0"><span class="font-semibold">Factory</span><span class="block text-[12.5px] muted leading-snug">Builds the right kind of order from a name</span></span></label><label class="op-switch"><input type="checkbox" role="switch" data-pattern-toggle="decorator" checked=""/><span class="op-switch-track" aria-hidden="true"></span><span class="min-w-0"><span class="font-semibold">Decorator</span><span class="block text-[12.5px] muted leading-snug">Wraps an order to add extras, one layer each</span></span></label><label class="op-switch"><input type="checkbox" role="switch" data-pattern-toggle="strategy" checked=""/><span class="op-switch-track" aria-hidden="true"></span><span class="min-w-0"><span class="font-semibold">Strategy</span><span class="block text-[12.5px] muted leading-snug">Plugs in the shipping price rule</span></span></label><label class="op-switch"><input type="checkbox" role="switch" data-pattern-toggle="observer" checked=""/><span class="op-switch-track" aria-hidden="true"></span><span class="min-w-0"><span class="font-semibold">Observer</span><span class="block text-[12.5px] muted leading-snug">Tells every subscriber an order was placed</span></span></label></div></fieldset><fieldset class="mt-5 min-w-0"><legend class="label">The order</legend><div class="mt-2 grid grid-cols-2 gap-2"><label class="text-[13px] font-semibold">Kind<select class="mt-1 w-full" data-order-kind="true"><option value="physical" selected="">physical</option><option value="digital">digital</option><option value="wholesale">wholesale</option></select></label><label class="text-[13px] font-semibold">Shipping<select class="mt-1 w-full" data-order-shipping="true"><option value="standard" selected="">standard</option><option value="express">express</option><option value="pickup">pickup</option></select></label></div><label class="mt-3 flex justify-between text-[13px] font-semibold" for="op-sub"><span>Subtotal</span><span class="font-mono tabular-nums">40.00</span></label><input id="op-sub" type="range" min="0" max="120" step="5" class="w-full" value="40"/><label class="mt-1 flex justify-between text-[13px] font-semibold" for="op-kg"><span>Weight</span><span class="font-mono tabular-nums">2<!-- --> kg</span></label><input id="op-kg" type="range" min="0" max="10" step="1" class="w-full" value="2"/><p class="mt-3 text-[13px] font-semibold">Extras</p><div class="mt-1 flex flex-wrap gap-1.5"><button type="button" class="chip op-chip" aria-pressed="true" data-extra="gift">GiftWrap</button><button type="button" class="chip op-chip" aria-pressed="false" data-extra="insurance">Insurance</button></div><p class="mt-3 text-[13px] font-semibold">Notifiers</p><div class="mt-1 flex flex-wrap gap-1.5"><button type="button" class="chip op-chip" aria-pressed="true" data-observer="email">EmailNotifier</button><button type="button" class="chip op-chip" aria-pressed="false" data-observer="sms">SmsNotifier</button><button type="button" class="chip op-chip" aria-pressed="true" data-observer="warehouse">WarehouseNotifier</button></div></fieldset></div><div class="grid min-w-0 grid-cols-1 content-start gap-4"><div class="card op-stage min-w-0"><div class="flex flex-wrap items-center justify-between gap-2"><p class="min-w-0 text-[13.5px]" aria-live="polite" data-op-caption="true"><span class="font-mono tabular-nums muted">Step <!-- -->9<!-- --> of <!-- -->9</span><span class="mx-2 muted" aria-hidden="true">·</span><span class="font-mono font-medium" style="color:var(--text)">total 53.00</span></p><div class="flex gap-1.5" role="group" aria-label="Playback"><button type="button" class="icon-btn op-ctl" aria-label="Previous step"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-skip-back" aria-hidden="true"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"></path><path d="M3 20V4"></path></svg></button><button type="button" class="btn btn-sm btn-primary" data-op-play="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>Play order</button><button type="button" class="icon-btn op-ctl" aria-label="Next step" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-skip-forward" aria-hidden="true"><path d="M21 4v16"></path><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"></path></svg></button><button type="button" class="icon-btn op-ctl" aria-label="Back to the first step"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg></button></div></div><div class="op-svg-wrap mt-3"><svg viewBox="0 0 760 340" role="img" aria-labelledby="op-title op-desc" class="op-svg" data-op-diagram="true"><title id="op-title">Order pipeline collaboration</title><desc id="op-desc">The checkout page asks a factory for an order, decorators wrap it with extras, Checkout prices shipping through a strategy and publishes an event that notifiers observe. The call log lists each call.</desc><defs><marker id="op-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path></marker><marker id="op-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"></path></marker></defs><path d="M170,74 L210,74" fill="none" stroke="var(--muted)" stroke-opacity="0.55" stroke-width="1.25" marker-end="url(#op-arrow)"></path><path d="M360,74 L400,74" fill="none" stroke="var(--muted)" stroke-opacity="0.55" stroke-width="1.25" marker-end="url(#op-arrow)"></path><path d="M550,74 L590,74" fill="none" stroke="var(--muted)" stroke-opacity="0.55" stroke-width="1.25" marker-end="url(#op-arrow)"></path><path d="M665,104 L665,162 Q665,170 657,170 L508,170 Q500,170 500,178 L500,244" fill="none" stroke="var(--muted)" stroke-opacity="0.55" stroke-width="1.25" marker-end="url(#op-arrow)"></path><path d="M550,274 L590,274" fill="none" stroke="var(--muted)" stroke-opacity="0.55" stroke-width="1.25" marker-end="url(#op-arrow)"></path><path d="M400,274 L360,274" fill="none" stroke="var(--muted)" stroke-opacity="0.55" stroke-width="1.25" marker-end="url(#op-arrow)"></path><path d="M210,274 L170,274" fill="none" stroke="var(--muted)" stroke-opacity="0.55" stroke-width="1.25" marker-end="url(#op-arrow)"></path><path d="M420,244 L420,192 Q420,184 412,184 L68,184 Q60,184 60,176 L60,104" fill="none" stroke="var(--accent)" stroke-opacity="1" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#op-arrow-accent)"></path><g data-node="client" opacity="1"><rect x="20" y="44" width="150" height="60" rx="8" fill="var(--surface)"></rect><rect x="20.5" y="44.5" width="149" height="59" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" style="transition:fill 160ms ease, stroke 160ms ease"></rect><text x="32" y="70" class="op-node-name">Checkout page</text><text x="32" y="89" class="op-node-sub">client code</text></g><g data-node="factory" opacity="1"><rect x="210" y="44" width="150" height="60" rx="8" fill="var(--surface)"></rect><rect x="210.5" y="44.5" width="149" height="59" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" style="transition:fill 160ms ease, stroke 160ms ease"></rect><text x="222" y="70" class="op-node-name">OrderFactory</text><text x="222" y="89" class="op-node-sub">factory</text></g><g data-node="order" opacity="1"><rect x="400" y="44" width="150" height="60" rx="8" fill="var(--surface)"></rect><rect x="400.5" y="44.5" width="149" height="59" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" style="transition:fill 160ms ease, stroke 160ms ease"></rect><text x="412" y="70" class="op-node-name">Order</text><text x="412" y="89" class="op-node-sub">PhysicalOrder</text></g><g data-node="extras" opacity="1"><rect x="590" y="44" width="150" height="60" rx="8" fill="var(--surface)"></rect><rect x="590.5" y="44.5" width="149" height="59" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" style="transition:fill 160ms ease, stroke 160ms ease"></rect><text x="602" y="70" class="op-node-name">Extras</text><text x="602" y="89" class="op-node-sub">1 decorator</text></g><g data-node="observers" opacity="1"><rect x="20" y="244" width="150" height="60" rx="8" fill="var(--surface)"></rect><rect x="20.5" y="244.5" width="149" height="59" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" style="transition:fill 160ms ease, stroke 160ms ease"></rect><text x="32" y="270" class="op-node-name">Notifiers</text><text x="32" y="289" class="op-node-sub">2 listening</text></g><g data-node="bus" opacity="1"><rect x="210" y="244" width="150" height="60" rx="8" fill="var(--surface)"></rect><rect x="210.5" y="244.5" width="149" height="59" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" style="transition:fill 160ms ease, stroke 160ms ease"></rect><text x="222" y="270" class="op-node-name">EventBus</text><text x="222" y="289" class="op-node-sub">observer</text></g><g data-node="checkout" opacity="1"><rect x="400" y="244" width="150" height="60" rx="8" fill="var(--surface)"></rect><rect x="400.5" y="244.5" width="149" height="59" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" style="transition:fill 160ms ease, stroke 160ms ease"></rect><text x="412" y="270" class="op-node-name">Checkout</text><text x="412" y="289" class="op-node-sub">core, unchanged</text></g><g data-node="strategy" opacity="1"><rect x="590" y="244" width="150" height="60" rx="8" fill="var(--surface)"></rect><rect x="590.5" y="244.5" width="149" height="59" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" style="transition:fill 160ms ease, stroke 160ms ease"></rect><text x="602" y="270" class="op-node-name">Shipping</text><text x="602" y="289" class="op-node-sub">StandardShipping</text></g></svg></div><p class="mt-2 min-h-[2.6em] text-[13.5px] leading-relaxed" data-op-detail="true">GiftWrap(PhysicalOrder): 45.00 + shipping 8.00 = 53.00.</p></div><div class="grid grid-cols-1 gap-4 md:grid-cols-2"><div class="card op-log-card"><p class="label">Call log</p><ol class="op-log mt-2" data-op-log="true"><li class="op-log-row  "><button type="button"><span class="op-log-n">1</span><span class="min-w-0 font-mono text-[12.5px] font-medium">create(&quot;physical&quot;)</span></button></li><li class="op-log-row  "><button type="button"><span class="op-log-n">2</span><span class="min-w-0 font-mono text-[12.5px] font-medium">new PhysicalOrder</span></button></li><li class="op-log-row  "><button type="button"><span class="op-log-n">3</span><span class="min-w-0 font-mono text-[12.5px] font-medium">wrap in GiftWrap</span></button></li><li class="op-log-row  "><button type="button"><span class="op-log-n">4</span><span class="min-w-0 font-mono text-[12.5px] font-medium">checkout.place(order)</span></button></li><li class="op-log-row  "><button type="button"><span class="op-log-n">5</span><span class="min-w-0 font-mono text-[12.5px] font-medium">StandardShipping.calculate()</span></button></li><li class="op-log-row  "><button type="button"><span class="op-log-n">6</span><span class="min-w-0 font-mono text-[12.5px] font-medium">publish(OrderPlaced)</span></button></li><li class="op-log-row  "><button type="button"><span class="op-log-n">7</span><span class="min-w-0 font-mono text-[12.5px] font-medium">EmailNotifier.notify()</span></button></li><li class="op-log-row  "><button type="button"><span class="op-log-n">8</span><span class="min-w-0 font-mono text-[12.5px] font-medium">WarehouseNotifier.notify()</span></button></li><li aria-current="step" class="op-log-row  is-ok"><button type="button"><span class="op-log-n">9</span><span class="min-w-0 font-mono text-[12.5px] font-medium">total 53.00</span></button></li></ol><dl class="op-receipt mt-3" data-op-receipt="true"><div><dt>Items</dt><dd>45.00</dd></div><div><dt>Shipping</dt><dd>8.00</dd></div><div class="is-total"><dt>Total</dt><dd data-op-total="true">53.00</dd></div></dl></div><div class="card op-req"><p class="label">Inject a new requirement</p><div class="mt-2 grid gap-1.5"><button type="button" class="op-req-btn" aria-pressed="false" data-inject="subscription"><span class="op-req-box" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></span><span class="min-w-0 text-left"><span class="font-semibold">Sell monthly subscriptions</span><span class="block text-[12px] muted">needs <!-- -->Factory</span></span></button><button type="button" class="op-req-btn" aria-pressed="false" data-inject="carbon"><span class="op-req-box" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></span><span class="min-w-0 text-left"><span class="font-semibold">Offer a carbon-offset extra</span><span class="block text-[12px] muted">needs <!-- -->Decorator</span></span></button><button type="button" class="op-req-btn" aria-pressed="false" data-inject="drone"><span class="op-req-box" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></span><span class="min-w-0 text-left"><span class="font-semibold">Ship by drone</span><span class="block text-[12px] muted">needs <!-- -->Strategy</span></span></button><button type="button" class="op-req-btn" aria-pressed="false" data-inject="slack"><span class="op-req-box" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></span><span class="min-w-0 text-left"><span class="font-semibold">Post new orders to Slack</span><span class="block text-[12px] muted">needs <!-- -->Observer</span></span></button></div><div class="op-cost mt-3" data-op-cost="true" aria-live="polite"><p class="text-[13px] muted">Inject a requirement to see what it costs: a new class, or an edit to code that already works.</p><p class="mt-2 text-[12.5px] font-semibold tabular-nums" data-op-edits="true">Edits to working code: <!-- -->0</p></div></div></div></div></div></div><!--astro:end--></astro-island></div></section><section class="guide-step" aria-labelledby="guide-missions"><p class="guide-num"><span>4</span>Break it, fix it</p><h3 id="guide-missions" class="sr-only">Missions</h3><div class="mt-2"><div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_300px]"><astro-island uid="Z1nfPr8" prefix="r4" component-url="/_astro/Missions.CEtVSbzZ.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;lab:order-pipeline&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;Missions&quot;,&quot;value&quot;:true}" await-children><section class="card missions" aria-labelledby="missions-order-pipeline" data-missions="lab:order-pipeline"><div class="flex items-center justify-between gap-3"><h2 id="missions-order-pipeline" class="demo-title flex items-center gap-2 !text-[15px]">Missions</h2><p class="text-[13px] muted tabular-nums" aria-live="polite"><span data-testid="missions-done">0</span> of <!-- -->3<!-- --> done</p></div><div class="progress mt-2 !h-1" aria-hidden="true"><span style="transform:scaleX(0);transition:transform 260ms cubic-bezier(.22,1,.36,1)"></span></div><ol class="mt-3 grid gap-2.5"><li class="mission" data-mission="op-drone" data-passed="false"><span class="mission-status" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="mission-kind mission-kind--fix"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg>Fix it</span><span class="mission-title">1<!-- -->. <!-- -->Ship by drone with zero edits</span><span class="sr-only">(not yet)</span></p><p class="mt-1 text-[13.5px] leading-relaxed">Inject &quot;Ship by drone&quot;, pick drone shipping, and place an order that arrives. The core must report no edits.</p><button type="button" class="mission-hint-btn" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>Hint</button></div></li><li class="mission" data-mission="op-pain" data-passed="false"><span class="mission-status" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="mission-kind mission-kind--break"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bug" aria-hidden="true"><path d="M12 20v-9"></path><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"></path><path d="M14.12 3.88 16 2"></path><path d="M21 21a4 4 0 0 0-3.81-4"></path><path d="M21 5a4 4 0 0 1-3.55 3.97"></path><path d="M22 13h-4"></path><path d="M3 21a4 4 0 0 1 3.81-4"></path><path d="M3 5a4 4 0 0 0 3.55 3.97"></path><path d="M6 13H2"></path><path d="m8 2 1.88 1.88"></path><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"></path></svg>Break it</span><span class="mission-title">2<!-- -->. <!-- -->Feel the cost without a pattern</span><span class="sr-only">(not yet)</span></p><p class="mt-1 text-[13.5px] leading-relaxed">Turn Strategy or Observer off, then inject the requirement that pattern would have absorbed.</p><button type="button" class="mission-hint-btn" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>Hint</button></div></li><li class="mission" data-mission="op-all" data-passed="false"><span class="mission-status" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="mission-kind mission-kind--explore"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-compass" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path></svg>Explore</span><span class="mission-title">3<!-- -->. <!-- -->Run all four patterns together</span><span class="sr-only">(not yet)</span></p><p class="mt-1 text-[13.5px] leading-relaxed">With every pattern on, inject all four requirements and play one order that uses a subscription, carbon offset and Slack.</p><button type="button" class="mission-hint-btn" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>Hint</button></div></li></ol></section><!--astro:end--></astro-island><div class="card flex flex-col items-start justify-center gap-3 p-4"><p class="text-[13.5px]">Finished the missions? Mark the lab done to fill in your journey bar.</p><script>(function(){let e=(e,t)=>{let n=async()=>{await(await e())()},r=typeof t.value==`object`?t.value:void 0,i={timeout:r==null?void 0:r.timeout};`requestIdleCallback`in window?window.requestIdleCallback(n,i):setTimeout(n,i.timeout||200)};(self.Astro||(self.Astro={})).idle=e,window.dispatchEvent(new Event(`astro:idle`))})();</script><astro-island uid="1YeTrV" prefix="r5" component-url="/_astro/MarkStudied.D6PwTt7_.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;lab:order-pipeline&quot;],&quot;title&quot;:[0,&quot;Order pipeline: four patterns, one system&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkStudied&quot;,&quot;value&quot;:true}" await-children><button class="btn btn-primary" disabled="" aria-busy="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>Mark as studied</button><!--astro:end--></astro-island></div></div></div></section></div></section><div class="prose mt-10 max-w-[68ch]"><h2>How the four patterns split the work</h2><p>One order passes through four objects, and each one owns exactly one decision. That is why a new requirement lands in one place.</p><ul><li><strong>Factory</strong> decides <em>which kind of order</em> to build. The page asks for "subscription" by name and never writes <code>new SubscriptionOrder()</code> itself.</li><li><strong>Decorator</strong> decides <em>what extras wrap the order</em>. Gift wrap holds the order and adds 5.00 to whatever the inner order costs, so extras stack in any combination.</li><li><strong>Strategy</strong> decides <em>how shipping is priced</em>. Checkout holds one strategy and calls it; it never asks which one it has.</li><li><strong>Observer</strong> decides <em>who hears about the order</em>. Checkout publishes one event and does not know who listens.</li></ul><h2>Go further</h2><ol><li>Turn <strong>Decorator</strong> off and count the subclasses you would need for every mix of extras. Then inject the carbon-offset extra and count again.</li><li>Turn <strong>Factory</strong> off and inject subscriptions. The page itself now has to know every order class by name.</li><li>Turn <strong>Observer</strong> off and inject the Slack alert. Checkout now calls each notifier by name, so every new listener edits Checkout.</li></ol><h2>Say it in an interview</h2><p>"Each pattern isolates one reason to change. New order kinds go through the factory, new extras are decorators, new shipping rules are strategies, and new side effects subscribe to the order event. Checkout itself stays closed for modification."</p></div><nav class="journey-cards" aria-label="Previous and next step" data-journey-cards><a href="/tracks/design-patterns/#topic-observer" class="card card-link journey-card no-underline"><span class="label flex items-center gap-1.5">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+Previous</span><span class="journey-card-title">Observer</span><span class="text-[13px] muted">Behavioral · coming</span></a><a href="/tracks/design-patterns/#topic-command" class="card card-link journey-card text-right no-underline"><span class="label flex items-center justify-end gap-1.5">Next
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span class="journey-card-title">Command</span><span class="text-[13px] muted">Behavioral · coming</span></a></nav></main><footer class="border-t" style="border-color: var(--border);"><div class="wrap flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between"><p class="flex items-center gap-2 muted"><span class="logo-mark !h-6 !w-6 !rounded-md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg>
+</span>Private and local only. Every explanation is original.</p><p class="muted text-[13px]">Product names and logos are trademarks of their owners.</p></div></footer><astro-island uid="ZjroxF" prefix="r7" component-url="/_astro/CommandPalette.4ReH_IMb.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;CommandPalette&quot;,&quot;value&quot;:true}" await-children><dialog class="cp-dialog" aria-label="Search"></dialog><!--astro:end--></astro-island><script type="module">var e=document.documentElement;document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let t=e.classList.toggle(`dark`);localStorage.setItem(`sg-theme`,t?`dark`:`light`),document.dispatchEvent(new CustomEvent(`sg-theme-change`,{detail:{dark:t}}))}),/Mac|iPhone|iPad/.test(navigator.userAgent)&&document.querySelectorAll(`[data-kbd-mod]`).forEach(e=>e.textContent=`⌘K`),document.querySelectorAll(`[data-open-search]`).forEach(e=>e.addEventListener(`click`,()=>{let e=document.querySelector(`astro-island[component-url*="CommandPalette"]`);e&&!e.hasAttribute(`ssr`)?document.dispatchEvent(new CustomEvent(`sg-open-search`)):location.href=`/search/`})),document.addEventListener(`click`,async e=>{let t=e.target.closest(`[data-copy], [data-copy-code]`);if(!t)return;let n=t.dataset.copy??t.closest(`figure`)?.querySelector(`pre`)?.innerText??``;try{await navigator.clipboard.writeText(n)}catch{return}let r=t.querySelector(`[data-copy-label]`);t.setAttribute(`data-copied`,``),r&&(r.textContent=`Copied`),setTimeout(()=>{t.removeAttribute(`data-copied`),r&&(r.textContent=`Copy`)},1400)});var t=e=>{let t=(e.target.closest?.(`.term`))?.querySelector(`.tip`);if(!t||innerWidth<640)return;t.style.setProperty(`--tip-shift`,`0px`);let n=t.getBoundingClientRect().right-(document.documentElement.clientWidth-12);n>0&&t.style.setProperty(`--tip-shift`,`${-Math.ceil(n)}px`)};document.addEventListener(`pointerover`,t),document.addEventListener(`focusin`,t);var n=document.getElementById(`menu-toggle`),r=document.getElementById(`mobile-menu`),i=t=>{n&&r&&(r.hidden=!t,n.setAttribute(`aria-expanded`,String(t)),n.setAttribute(`aria-label`,t?`Close menu`:`Open menu`),n.querySelector(`[data-when="open"]`).hidden=!t,n.querySelector(`[data-when="closed"]`).hidden=t,e.style.overflow=t?`hidden`:``)};n?.addEventListener(`click`,()=>i(r?.hidden??!1)),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&r&&!r.hidden&&(i(!1),n?.focus())}),matchMedia(`(min-width: 900px)`).addEventListener(`change`,e=>e.matches&&i(!1));</script></body></html>

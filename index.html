@@ -1,0 +1,1688 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Stack Guru — private interview study site"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>Home · Stack Guru</title><script>
+      (function () {
+        var saved = localStorage.getItem('sg-theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BszMqjIo.css"><style>@layer components{.find{border-radius:var(--r-sm);border:1px solid var(--border-strong);background:var(--surface);align-items:center;gap:4px;min-width:0;height:40px;padding:0 4px 0 10px;transition:border-color .14s,box-shadow .14s;display:flex;position:relative}.find:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.find-icon{color:var(--muted);flex:none;display:inline-grid}.find-input{background:0 0;flex:1;min-width:0;height:100%;padding:0 4px;font-size:14px;box-shadow:none!important;border:0!important}.find-input::-webkit-search-cancel-button{cursor:pointer}.find-count{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:4px;font-size:12px}.find-count:empty{display:none}.find-nav{border-left:1px solid var(--border);padding-left:2px;display:inline-flex}.find-btn{width:30px;height:30px;color:var(--text);cursor:pointer;background:0 0;border:0;border-radius:6px;place-items:center;display:inline-grid}.find-btn:disabled{color:var(--muted);opacity:.5;cursor:default}@media (hover:hover) and (pointer:fine){.find-btn:hover:not(:disabled){background:var(--surface-2)}}@media (pointer:coarse){.find{height:44px}.find-btn{width:40px;height:40px}}}
+</style></head><body class="flex min-h-screen flex-col"><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] btn">Skip to content</a><header class="site-header"><div class="wrap"><a href="/" class="logo" aria-label="Stack Guru home"><span class="logo-mark" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg>
+</span><span>Stack Guru</span></a><nav aria-label="Main" class="nav-links"><a href="/" class="nav-link" aria-current="page">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg>
+Home</a><a href="/tracks/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+Tracks</a><a href="/labs/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>
+Labs</a><a href="/review/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+</svg>
+Review</a><a href="/dashboard/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />
+</svg>
+Progress</a><a href="/glossary/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+  <path d="m8 13 4-7 4 7" />
+  <path d="M9.1 11h5.7" />
+</svg>
+Glossary</a><a href="/playground/sql/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg>
+SQL</a></nav><div class="ml-auto flex items-center gap-1.5"><button type="button" class="search-trigger" data-open-search aria-label="Search the site" aria-keyshortcuts="Control+K">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<span class="hidden pr-6 sm:inline lg:pr-10">Search…</span><kbd class="hidden sm:inline-flex" data-kbd-mod>Ctrl K</kbd></button><a href="/settings/" class="icon-btn" aria-label="Settings" title="Settings">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+</a><button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch between light and dark theme" title="Light or dark"><span class="dark:hidden">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+</span><span class="hidden dark:inline">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+</span></button><button id="menu-toggle" type="button" class="icon-btn min-[900px]:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span data-when="closed">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</span><span data-when="open" hidden>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span></button></div></div></header><div id="mobile-menu" class="sheet" hidden><nav aria-label="Main (mobile)"><a href="/" aria-current="page"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg>
+</span>Home<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/tracks/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+</span>Tracks<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/labs/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>
+</span>Labs<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/review/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+</svg>
+</span>Review<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/dashboard/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />
+</svg>
+</span>Progress<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/glossary/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+  <path d="m8 13 4-7 4 7" />
+  <path d="M9.1 11h5.7" />
+</svg>
+</span>Glossary<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/playground/sql/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg>
+</span>SQL<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/settings/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+</span>Settings<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a></nav></div><main id="main" class="wrap flex-1 pt-8 pb-20 sm:pt-10" data-pagefind-body><section class="grid items-start gap-10 pt-2 [&amp;&gt;*]:min-w-0 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14 lg:pt-6" aria-labelledby="hero-title"><div class="enter"><p class="chip w-fit">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg>
+Private study site · 29 tracks · 258 topics</p><h1 id="hero-title" class="display mt-5 max-w-[16ch]">Explain your whole stack with no help.</h1><p class="lead mt-5 max-w-[56ch]">Every skill on your resume, taught the same way: a plain story, how it really works, code that is tested, a demo to break, an exercise with failing tests, and cards that come back before you forget.</p><div class="mt-7 flex flex-wrap gap-2.5"><a class="btn btn-primary btn-lg" href="/review/">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+</svg>
+Review today’s cards</a><a class="btn btn-lg" href="/tracks/">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+Browse all tracks</a></div><button type="button" class="hero-search mt-6" data-open-search aria-label="Search the site">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<span class="min-w-0 flex-1 truncate text-left">Search lessons, patterns, terms…</span><kbd data-kbd-mod>Ctrl K</kbd></button></div><div class="enter lg:pt-2"><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="8cUj4" prefix="r4" component-url="/_astro/TodayCard.B6jyDZpk.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;written&quot;:[0,12],&quot;totalPlanned&quot;:[0,258]}" ssr client="load" opts="{&quot;name&quot;:&quot;TodayCard&quot;,&quot;value&quot;:true}" await-children><div class="card today" aria-live="polite" data-ready="false"><div class="flex items-center justify-between gap-3"><p class="flex items-center gap-2 font-semibold" style="color:var(--text)"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-check" aria-hidden="true"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="m9 15 2 2 4-4"></path></svg>Today</p><span class="text-[13px] muted">Friday 18 Dec</span></div><ul class="mt-4 divide-y" style="border-color:var(--border)"><li class="flex items-center gap-3 py-3" style="border-color:var(--border)"><span class="icon-tile icon-tile--sm icon-tile--plain"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-repeat" aria-hidden="true"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg></span><span class="flex-1 text-[14px]">Cards due today</span><span class="text-[15px] font-semibold tabular-nums" style="color:var(--text)" data-testid="home-due">–</span></li><li class="flex items-center gap-3 py-3" style="border-color:var(--border)"><span class="icon-tile icon-tile--sm icon-tile--plain"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers lucide-layers-3" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg></span><span class="flex-1 text-[14px]">Cards in your queue</span><span class="text-[15px] font-semibold tabular-nums" style="color:var(--text)">–</span></li><li class="flex items-center gap-3 py-3" style="border-color:var(--border)"><span class="icon-tile icon-tile--sm icon-tile--plain"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open-check" aria-hidden="true"><path d="M12 5v16"></path><path d="m16 12 2 2 4-4"></path><path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344"></path></svg></span><span class="flex-1 text-[14px]">Lessons studied</span><span class="text-[15px] font-semibold tabular-nums" style="color:var(--text)">–</span></li></ul><div class="mt-2"><div class="flex justify-between text-[13px] muted"><span>Whole roadmap</span><span class="tabular-nums">0<!-- -->% of <!-- -->258</span></div><div class="progress mt-2"><span style="transform:scaleX(0);transition:transform 600ms cubic-bezier(.22,1,.36,1)"></span></div></div><a href="/review/" class="btn mt-5 w-full">Open review<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><!--astro:end--></astro-island></div></section><section class="mt-12 grid gap-4 [&amp;&gt;*]:min-w-0 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]" aria-label="Your study dashboard"><astro-island uid="1unA8Y" prefix="r5" component-url="/_astro/ContinuePath.BjG5e7jk.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;routes&quot;:[1,[[0,{&quot;id&quot;:[0,&quot;patterns&quot;],&quot;title&quot;:[0,&quot;Patterns&quot;],&quot;steps&quot;:[1,[[0,{&quot;key&quot;:[0,&quot;architecture/single-responsibility&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;S — Single Responsibility Principle&quot;],&quot;stage&quot;:[0,&quot;SOLID&quot;],&quot;href&quot;:[0,&quot;/topics/architecture/single-responsibility/&quot;]}],[0,{&quot;key&quot;:[0,&quot;architecture/open-closed&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;O — Open/Closed Principle&quot;],&quot;stage&quot;:[0,&quot;SOLID&quot;],&quot;href&quot;:[0,&quot;/topics/architecture/open-closed/&quot;]}],[0,{&quot;key&quot;:[0,&quot;architecture/liskov-substitution&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;L — Liskov Substitution Principle&quot;],&quot;stage&quot;:[0,&quot;SOLID&quot;],&quot;href&quot;:[0,&quot;/topics/architecture/liskov-substitution/&quot;]}],[0,{&quot;key&quot;:[0,&quot;architecture/interface-segregation&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;I — Interface Segregation Principle&quot;],&quot;stage&quot;:[0,&quot;SOLID&quot;],&quot;href&quot;:[0,&quot;/topics/architecture/interface-segregation/&quot;]}],[0,{&quot;key&quot;:[0,&quot;architecture/dependency-inversion&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;D — Dependency Inversion Principle&quot;],&quot;stage&quot;:[0,&quot;SOLID&quot;],&quot;href&quot;:[0,&quot;/topics/architecture/dependency-inversion/&quot;]}],[0,{&quot;key&quot;:[0,&quot;lab:solid-refactor&quot;],&quot;kind&quot;:[0,&quot;lab&quot;],&quot;title&quot;:[0,&quot;Refactor a god class with SOLID&quot;],&quot;stage&quot;:[0,&quot;SOLID&quot;],&quot;href&quot;:[0,&quot;/labs/solid-refactor/&quot;],&quot;combines&quot;:[1,[[0,&quot;architecture/single-responsibility&quot;],[0,&quot;architecture/open-closed&quot;],[0,&quot;architecture/liskov-substitution&quot;],[0,&quot;architecture/interface-segregation&quot;],[0,&quot;architecture/dependency-inversion&quot;]]]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/factory-method&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Factory Method&quot;],&quot;stage&quot;:[0,&quot;Creational&quot;],&quot;href&quot;:[0,&quot;/topics/design-patterns/factory-method/&quot;]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/abstract-factory&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Abstract Factory&quot;],&quot;stage&quot;:[0,&quot;Creational&quot;],&quot;href&quot;:[0,&quot;/topics/design-patterns/abstract-factory/&quot;]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/builder&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Builder&quot;],&quot;stage&quot;:[0,&quot;Creational&quot;],&quot;href&quot;:[0,&quot;/topics/design-patterns/builder/&quot;]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/prototype&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Prototype&quot;],&quot;stage&quot;:[0,&quot;Creational&quot;],&quot;href&quot;:[0,&quot;/topics/design-patterns/prototype/&quot;]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/singleton&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Singleton&quot;],&quot;stage&quot;:[0,&quot;Creational&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;lab:object-kitchen&quot;],&quot;kind&quot;:[0,&quot;lab&quot;],&quot;title&quot;:[0,&quot;The object kitchen&quot;],&quot;stage&quot;:[0,&quot;Creational&quot;],&quot;href&quot;:[0,null],&quot;combines&quot;:[1,[[0,&quot;design-patterns/factory-method&quot;],[0,&quot;design-patterns/abstract-factory&quot;],[0,&quot;design-patterns/builder&quot;],[0,&quot;design-patterns/prototype&quot;],[0,&quot;design-patterns/singleton&quot;]]]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/adapter&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Adapter&quot;],&quot;stage&quot;:[0,&quot;Structural&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/decorator&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Decorator&quot;],&quot;stage&quot;:[0,&quot;Structural&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/facade&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Facade&quot;],&quot;stage&quot;:[0,&quot;Structural&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/proxy&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Proxy&quot;],&quot;stage&quot;:[0,&quot;Structural&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;lab:wrapper-workshop&quot;],&quot;kind&quot;:[0,&quot;lab&quot;],&quot;title&quot;:[0,&quot;Wrapper workshop&quot;],&quot;stage&quot;:[0,&quot;Structural&quot;],&quot;href&quot;:[0,null],&quot;combines&quot;:[1,[[0,&quot;design-patterns/adapter&quot;],[0,&quot;design-patterns/decorator&quot;],[0,&quot;design-patterns/facade&quot;],[0,&quot;design-patterns/proxy&quot;]]]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/composite&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Composite&quot;],&quot;stage&quot;:[0,&quot;Structural&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/bridge&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Bridge&quot;],&quot;stage&quot;:[0,&quot;Structural&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/flyweight&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Flyweight&quot;],&quot;stage&quot;:[0,&quot;Structural&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/strategy&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Strategy&quot;],&quot;stage&quot;:[0,&quot;Behavioral&quot;],&quot;href&quot;:[0,&quot;/topics/design-patterns/strategy/&quot;]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/observer&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Observer&quot;],&quot;stage&quot;:[0,&quot;Behavioral&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;lab:order-pipeline&quot;],&quot;kind&quot;:[0,&quot;lab&quot;],&quot;title&quot;:[0,&quot;Order pipeline: four patterns, one system&quot;],&quot;stage&quot;:[0,&quot;Behavioral&quot;],&quot;href&quot;:[0,&quot;/labs/order-pipeline/&quot;],&quot;combines&quot;:[1,[[0,&quot;design-patterns/strategy&quot;],[0,&quot;design-patterns/factory-method&quot;],[0,&quot;design-patterns/observer&quot;],[0,&quot;design-patterns/decorator&quot;]]]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/command&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Command&quot;],&quot;stage&quot;:[0,&quot;Behavioral&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/memento&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Memento&quot;],&quot;stage&quot;:[0,&quot;Behavioral&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/state&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;State&quot;],&quot;stage&quot;:[0,&quot;Behavioral&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/chain-of-responsibility&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Chain of Responsibility&quot;],&quot;stage&quot;:[0,&quot;Behavioral&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;lab:behavior-board&quot;],&quot;kind&quot;:[0,&quot;lab&quot;],&quot;title&quot;:[0,&quot;Behavior board&quot;],&quot;stage&quot;:[0,&quot;Behavioral&quot;],&quot;href&quot;:[0,null],&quot;combines&quot;:[1,[[0,&quot;design-patterns/command&quot;],[0,&quot;design-patterns/memento&quot;],[0,&quot;design-patterns/state&quot;],[0,&quot;design-patterns/chain-of-responsibility&quot;]]]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/template-method&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Template Method&quot;],&quot;stage&quot;:[0,&quot;Behavioral&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/iterator&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Iterator&quot;],&quot;stage&quot;:[0,&quot;Behavioral&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/mediator&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Mediator&quot;],&quot;stage&quot;:[0,&quot;Behavioral&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;design-patterns/visitor&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Visitor&quot;],&quot;stage&quot;:[0,&quot;Behavioral&quot;],&quot;href&quot;:[0,null]}]]]}],[0,{&quot;id&quot;:[0,&quot;hld&quot;],&quot;title&quot;:[0,&quot;System design&quot;],&quot;steps&quot;:[1,[[0,{&quot;key&quot;:[0,&quot;system-design/scale-from-zero&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Scaling from zero to millions of users&quot;],&quot;stage&quot;:[0,&quot;Foundations&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;system-design/estimation&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Back-of-the-envelope estimation&quot;],&quot;stage&quot;:[0,&quot;Foundations&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;system-design/framework&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;A framework for system design interviews&quot;],&quot;stage&quot;:[0,&quot;Foundations&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;system-design/rate-limiter&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Rate limiter&quot;],&quot;stage&quot;:[0,&quot;Building blocks&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;system-design/caching&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Caching&quot;],&quot;stage&quot;:[0,&quot;Building blocks&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;system-design/load-balancing&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Load balancing&quot;],&quot;stage&quot;:[0,&quot;Building blocks&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;system-design/queues&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Message queues&quot;],&quot;stage&quot;:[0,&quot;Building blocks&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;lab:system-under-load&quot;],&quot;kind&quot;:[0,&quot;lab&quot;],&quot;title&quot;:[0,&quot;System under load&quot;],&quot;stage&quot;:[0,&quot;Building blocks&quot;],&quot;href&quot;:[0,&quot;/labs/system-under-load/&quot;],&quot;combines&quot;:[1,[[0,&quot;auth/jwt-validation&quot;],[0,&quot;system-design/rate-limiter&quot;],[0,&quot;system-design/caching&quot;],[0,&quot;system-design/load-balancing&quot;],[0,&quot;system-design/queues&quot;]]]}],[0,{&quot;key&quot;:[0,&quot;system-design/consistent-hashing&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Consistent hashing&quot;],&quot;stage&quot;:[0,&quot;Building blocks&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;system-design/sharding&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Sharding&quot;],&quot;stage&quot;:[0,&quot;Building blocks&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;system-design/replication&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Replication&quot;],&quot;stage&quot;:[0,&quot;Building blocks&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;system-design/cap&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;CAP theorem and consistency&quot;],&quot;stage&quot;:[0,&quot;Building blocks&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;system-design/cdn&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;CDN&quot;],&quot;stage&quot;:[0,&quot;Building blocks&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;system-design/search&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Search systems&quot;],&quot;stage&quot;:[0,&quot;Building blocks&quot;],&quot;href&quot;:[0,null]}],[0,{&quot;key&quot;:[0,&quot;system-design/observability&quot;],&quot;kind&quot;:[0,&quot;lesson&quot;],&quot;title&quot;:[0,&quot;Observability (logs, metrics, traces)&quot;],&quot;stage&quot;:[0,&quot;Building blocks&quot;],&quot;href&quot;:[0,null]}]]]}]]]}" ssr client="load" opts="{&quot;name&quot;:&quot;ContinuePath&quot;,&quot;value&quot;:true}" await-children><div class="card home-path flex h-full flex-col" data-ready="false" data-testid="continue-path"><div class="flex flex-wrap items-center justify-between gap-3"><p class="flex items-center gap-2 font-semibold" style="color:var(--text)"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-footprints" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0"></path><path d="M16 17h4"></path><path d="M4 13h4"></path></svg>Continue your path</p><div class="seg seg--sm" role="group" aria-label="Learning route"><button type="button" class="seg-btn" aria-pressed="true">Patterns</button><button type="button" class="seg-btn" aria-pressed="false">System design</button></div></div><ol class="home-rail mt-4" aria-label="Patterns: 0 of 32 steps done"><li title="S — Single Responsibility Principle" class="is-now"></li><li title="O — Open/Closed Principle" class=""></li><li title="L — Liskov Substitution Principle" class=""></li><li title="I — Interface Segregation Principle" class=""></li><li title="D — Dependency Inversion Principle" class=""></li><li title="Refactor a god class with SOLID" class="is-lab"></li><li title="Factory Method" class=""></li><li title="Abstract Factory" class=""></li><li title="Builder" class=""></li><li title="Prototype" class=""></li><li title="Singleton (coming)" class="is-coming"></li><li title="The object kitchen (coming)" class="is-lab is-coming"></li><li title="Adapter (coming)" class="is-coming"></li><li title="Decorator (coming)" class="is-coming"></li><li title="Facade (coming)" class="is-coming"></li><li title="Proxy (coming)" class="is-coming"></li><li title="Wrapper workshop (coming)" class="is-lab is-coming"></li><li title="Composite (coming)" class="is-coming"></li><li title="Bridge (coming)" class="is-coming"></li><li title="Flyweight (coming)" class="is-coming"></li><li title="Strategy" class=""></li><li title="Observer (coming)" class="is-coming"></li><li title="Order pipeline: four patterns, one system" class="is-lab"></li><li title="Command (coming)" class="is-coming"></li><li title="Memento (coming)" class="is-coming"></li><li title="State (coming)" class="is-coming"></li><li title="Chain of Responsibility (coming)" class="is-coming"></li><li title="Behavior board (coming)" class="is-lab is-coming"></li><li title="Template Method (coming)" class="is-coming"></li><li title="Iterator (coming)" class="is-coming"></li><li title="Mediator (coming)" class="is-coming"></li><li title="Visitor (coming)" class="is-coming"></li></ol><p class="mt-2 flex justify-between gap-3 text-[12.5px] muted"><span>Patterns</span><span class="tabular-nums">0<!-- --> of <!-- -->32<!-- --> done · <!-- -->0<!-- -->%</span></p><a href="/topics/architecture/single-responsibility/" class="home-now no-underline mt-4" data-testid="continue-now"><span class="label">Up now<!-- --> · <!-- -->SOLID</span><span class="mt-1 flex items-center justify-between gap-3 text-[17px] font-semibold leading-snug" style="color:var(--text)">S — Single Responsibility Principle<span class="arrow-go" style="color:var(--accent-text)"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span></a><div class="mt-3 grid gap-2 sm:grid-cols-2"><div class="home-mini"><span class="label">Then</span><a href="/topics/architecture/open-closed/" class="no-underline mt-0.5 block font-medium leading-snug" style="color:var(--text)">O — Open/Closed Principle</a></div><a href="/labs/solid-refactor/" class="home-mini home-mini--lab no-underline" data-testid="continue-lab"><span class="label flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flask-conical" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"></path><path d="M6.453 15h11.094"></path><path d="M8.5 2h7"></path></svg>Combine your skills<span class="home-tag ml-auto "><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>soft lock</span></span><span class="mt-0.5 block font-medium leading-snug" style="color:var(--text)">Refactor a god class with SOLID</span></a></div></div><!--astro:end--></astro-island><script>(function(){let e=(e,t,n)=>{let r=async()=>{await(await e())()},i=typeof t.value==`object`?t.value:void 0,a={rootMargin:i==null?void 0:i.rootMargin},o=new IntersectionObserver(e=>{for(let t of e)if(t.isIntersecting){o.disconnect(),r();break}},a);for(let e of n.children)o.observe(e)};(self.Astro||(self.Astro={})).visible=e,window.dispatchEvent(new Event(`astro:visible`))})();</script><astro-island uid="1X6FeR" prefix="r6" component-url="/_astro/MiniLimiter.DrZj7pNQ.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="visible" opts="{&quot;name&quot;:&quot;MiniLimiter&quot;,&quot;value&quot;:true}" await-children><div class="card home-sim flex h-full flex-col" data-testid="mini-sim"><div class="flex items-center justify-between gap-3"><p class="flex items-center gap-2 font-semibold" style="color:var(--text)"><span class="live-dot " aria-hidden="true"></span>Live mini-simulation</p><button type="button" class="btn btn-sm btn-icon" aria-label="Play the simulation" data-mini-toggle="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></button></div><p class="mt-2 text-[14px] leading-relaxed">A bouncer holds up to <strong style="color:var(--text)">5 tickets</strong> and prints a new one every half second. Each visitor needs a ticket, or is turned away. That is a <strong style="color:var(--text)">token bucket rate limiter</strong>.</p><div class="mt-4"><p class="label">Tickets left</p><div class="mt-1.5 flex gap-1.5" role="img" aria-label="5 of 5 tickets left" data-mini-tokens="5"><span class="mini-token"><span style="transform:scaleY(1)"></span></span><span class="mini-token"><span style="transform:scaleY(1)"></span></span><span class="mini-token"><span style="transform:scaleY(1)"></span></span><span class="mini-token"><span style="transform:scaleY(1)"></span></span><span class="mini-token"><span style="transform:scaleY(1)"></span></span></div></div><div class="mt-4"><p class="label">Visitors, newest on the right</p><ol class="mini-lane mt-1.5" aria-hidden="true"></ol><p class="mt-2 flex gap-4 text-[13px]" aria-live="polite"><span><span class="mini-key is-ok" aria-hidden="true"></span>Let in <strong class="tabular-nums" style="color:var(--text)">0</strong></span><span><span class="mini-key is-no" aria-hidden="true"></span>Turned away (429) <strong class="tabular-nums" style="color:var(--text)">0</strong></span></p></div><div class="mt-auto flex flex-wrap gap-2 pt-4"><button type="button" class="btn btn-sm" data-mini-burst="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"></path></svg>Send a burst of 8</button><a href="/labs/system-under-load/" class="btn btn-sm btn-primary">Open the full system lab<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div><!--astro:end--></astro-island></section><section class="mt-12" aria-labelledby="stack-h"><div class="flex flex-wrap items-baseline justify-between gap-2"><p id="stack-h" class="label">Your resume stack · tap one to see its track</p><p class="text-[12.5px] muted">The ring fills as you mark lessons studied.</p></div><ul class="stack-row mt-3" data-stack><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="react" data-stack-keys="[&quot;react/components-props&quot;,&quot;react/state&quot;,&quot;react/rendering-reconciliation&quot;,&quot;react/keys&quot;,&quot;react/use-state&quot;,&quot;react/use-effect&quot;,&quot;react/use-ref&quot;,&quot;react/use-memo-callback&quot;,&quot;react/use-reducer&quot;,&quot;react/use-context&quot;,&quot;react/custom-hooks&quot;,&quot;react/forms&quot;,&quot;react/error-boundaries&quot;,&quot;react/code-splitting&quot;,&quot;react/performance-profiling&quot;,&quot;react/testing-library&quot;,&quot;react/spa-architecture&quot;,&quot;react/migrating-server-rendered&quot;]" aria-label="React: show the React track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/react.svg" alt="" width="22" height="22" class="brand" loading="lazy"><span class="stack-name">React</span></button></li><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="ts-js" data-stack-keys="[&quot;ts-js/scope&quot;,&quot;ts-js/closures&quot;,&quot;ts-js/this&quot;,&quot;ts-js/prototypes&quot;,&quot;ts-js/event-loop&quot;,&quot;ts-js/promises&quot;,&quot;ts-js/modules&quot;,&quot;ts-js/ts-generics&quot;,&quot;ts-js/narrowing&quot;,&quot;ts-js/utility-types&quot;,&quot;ts-js/tsconfig&quot;]" aria-label="TypeScript: show the TypeScript and JavaScript track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/typescript.svg" alt="" width="22" height="22" class="brand" loading="lazy"><span class="stack-name">TypeScript</span></button></li><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="redux" data-stack-keys="[&quot;redux/store-reducers&quot;,&quot;redux/selectors&quot;,&quot;redux/redux-toolkit&quot;,&quot;redux/thunks&quot;,&quot;redux/rtk-query&quot;,&quot;redux/normalized-state&quot;]" aria-label="Redux: show the Redux track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/redux.svg" alt="" width="22" height="22" class="brand" loading="lazy"><span class="stack-name">Redux</span></button></li><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="csharp" data-stack-keys="[&quot;csharp/types&quot;,&quot;csharp/nullable-references&quot;,&quot;csharp/generics&quot;,&quot;csharp/delegates-events&quot;,&quot;csharp/records&quot;,&quot;csharp/pattern-matching&quot;,&quot;csharp/collections&quot;,&quot;csharp/idisposable-gc&quot;,&quot;csharp/async-await-task&quot;,&quot;csharp/cancellation&quot;,&quot;csharp/deadlocks&quot;]" aria-label="C#: show the C# track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/c-sharp.svg" alt="" width="22" height="22" class="brand" loading="lazy"><span class="stack-name">C#</span></button></li><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="aspnet-core" data-stack-keys="[&quot;aspnet-core/minimal-apis-vs-controllers&quot;,&quot;aspnet-core/middleware-pipeline&quot;,&quot;aspnet-core/routing&quot;,&quot;aspnet-core/model-binding-validation&quot;,&quot;aspnet-core/di-lifetimes&quot;,&quot;aspnet-core/configuration-options&quot;,&quot;aspnet-core/logging&quot;,&quot;aspnet-core/problem-details&quot;,&quot;aspnet-core/api-versioning&quot;,&quot;aspnet-core/pagination&quot;,&quot;aspnet-core/cors&quot;,&quot;aspnet-core/health-checks&quot;]" aria-label=".NET: show the .NET 9 and ASP.NET Core track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/dotnet.svg" alt="" width="22" height="22" class="brand" loading="lazy"><span class="stack-name">.NET</span></button></li><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="node-express" data-stack-keys="[&quot;node-express/event-loop-practice&quot;,&quot;node-express/middleware&quot;,&quot;node-express/error-handling&quot;,&quot;node-express/validation&quot;,&quot;node-express/streams&quot;,&quot;node-express/file-uploads&quot;]" aria-label="Node.js: show the Node.js and Express track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/nodejs.svg" alt="" width="22" height="22" class="brand" loading="lazy"><span class="stack-name">Node.js</span></button></li><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="databases" data-stack-keys="[&quot;databases/joins&quot;,&quot;databases/aggregates&quot;,&quot;databases/window-functions&quot;,&quot;databases/ctes&quot;,&quot;databases/normalization&quot;,&quot;databases/indexes&quot;,&quot;databases/execution-plans&quot;,&quot;databases/transactions&quot;,&quot;databases/isolation-levels&quot;,&quot;databases/locking&quot;,&quot;databases/stored-procedures&quot;,&quot;databases/postgres-vs-sqlserver&quot;,&quot;databases/tenant-isolated-schemas&quot;]" aria-label="PostgreSQL: show the PostgreSQL and SQL Server track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/postgres.svg" alt="" width="22" height="22" class="brand" loading="lazy"><span class="stack-name">PostgreSQL</span></button></li><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="nosql" data-stack-keys="[&quot;nosql/mongo-modeling&quot;,&quot;nosql/mongo-indexes&quot;,&quot;nosql/mongo-aggregation&quot;,&quot;nosql/mongo-transactions&quot;,&quot;nosql/dynamo-keys&quot;,&quot;nosql/dynamo-single-table&quot;]" aria-label="MongoDB: show the MongoDB and DynamoDB track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/mongodb.svg" alt="" width="22" height="22" class="brand" loading="lazy"><span class="stack-name">MongoDB</span></button></li><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="system-design" data-stack-keys="[&quot;system-design/scale-from-zero&quot;,&quot;system-design/estimation&quot;,&quot;system-design/framework&quot;,&quot;system-design/rate-limiter&quot;,&quot;system-design/consistent-hashing&quot;,&quot;system-design/caching&quot;,&quot;system-design/load-balancing&quot;,&quot;system-design/sharding&quot;,&quot;system-design/replication&quot;,&quot;system-design/cap&quot;,&quot;system-design/queues&quot;,&quot;system-design/cdn&quot;,&quot;system-design/search&quot;,&quot;system-design/observability&quot;,&quot;system-design/key-value-store&quot;,&quot;system-design/unique-id&quot;,&quot;system-design/url-shortener&quot;,&quot;system-design/web-crawler&quot;,&quot;system-design/notifications&quot;,&quot;system-design/news-feed&quot;,&quot;system-design/chat&quot;,&quot;system-design/autocomplete&quot;,&quot;system-design/video-streaming&quot;,&quot;system-design/file-storage&quot;,&quot;system-design/payments&quot;,&quot;system-design/distributed-queue&quot;,&quot;system-design/metrics-monitoring&quot;,&quot;system-design/hotel-reservation&quot;,&quot;system-design/object-storage&quot;,&quot;system-design/leaderboard&quot;]" aria-label="Redis: show the System Design track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/redis.svg" alt="" width="22" height="22" class="brand" loading="lazy"><span class="stack-name">Redis</span></button></li><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="aws" data-stack-keys="[&quot;aws/iam&quot;,&quot;aws/s3&quot;,&quot;aws/lambda&quot;,&quot;aws/api-gateway&quot;,&quot;aws/dynamodb&quot;,&quot;aws/eventbridge&quot;,&quot;aws/sqs-sns&quot;,&quot;aws/cognito&quot;,&quot;aws/cloudfront&quot;,&quot;aws/serverless-tradeoffs&quot;,&quot;aws/event-driven-design&quot;,&quot;aws/idempotency&quot;,&quot;aws/saa-practice&quot;]" aria-label="AWS: show the AWS track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/aws.svg" alt="" width="22" height="22" class="brand" loading="lazy"><span class="stack-name">AWS</span></button></li><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="azure" data-stack-keys="[&quot;azure/entra-id&quot;,&quot;azure/functions-csharp&quot;,&quot;azure/functions-python&quot;,&quot;azure/key-vault&quot;]" aria-label="Azure: show the Azure track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/azure.svg" alt="" width="22" height="22" class="brand" loading="lazy"><span class="stack-name">Azure</span></button></li><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="docker" data-stack-keys="[&quot;docker/images&quot;,&quot;docker/dockerfile&quot;,&quot;docker/compose&quot;,&quot;docker/networking&quot;,&quot;docker/volumes&quot;]" aria-label="Docker: show the Docker track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/docker.svg" alt="" width="22" height="22" class="brand" loading="lazy"><span class="stack-name">Docker</span></button></li><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="git-cicd" data-stack-keys="[&quot;git-cicd/branching&quot;,&quot;git-cicd/rebase-vs-merge&quot;,&quot;git-cicd/merge-conflicts&quot;,&quot;git-cicd/pr-hygiene&quot;,&quot;git-cicd/github-actions&quot;,&quot;git-cicd/release-stability&quot;]" aria-label="GitHub Actions: show the Git and CI/CD track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/github-actions.svg" alt="" width="22" height="22" class="brand" loading="lazy"><span class="stack-name">GitHub Actions</span></button></li><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="testing" data-stack-keys="[&quot;testing/xunit&quot;,&quot;testing/moq&quot;,&quot;testing/webapplicationfactory&quot;,&quot;testing/vitest-jest&quot;,&quot;testing/playwright&quot;,&quot;testing/test-impact-analysis&quot;,&quot;testing/linting-static-analysis&quot;]" aria-label="Playwright: show the Testing track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/playwright.svg" alt="" width="22" height="22" class="brand" loading="lazy"><span class="stack-name">Playwright</span></button></li><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="python" data-stack-keys="[&quot;python/core-language&quot;,&quot;python/typing&quot;,&quot;python/virtual-environments&quot;,&quot;python/async-basics&quot;,&quot;python/azure-functions&quot;]" aria-label="Python: show the Python track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/python.svg" alt="" width="22" height="22" class="brand" loading="lazy"><span class="stack-name">Python</span></button></li><li><button type="button" class="stack-btn" aria-pressed="false" data-stack-track="agentic" data-stack-keys="[&quot;agentic/mcp-concepts&quot;,&quot;agentic/mcp-dotnet&quot;,&quot;agentic/mcp-python-functions&quot;,&quot;agentic/context-engineering&quot;,&quot;agentic/spec-driven-development&quot;,&quot;agentic/multi-agent-workflows&quot;,&quot;agentic/pre-commit-review-agents&quot;,&quot;agentic/prompt-injection-safety&quot;,&quot;agentic/evals&quot;,&quot;agentic/cursor-rules&quot;,&quot;agentic/cursor-workflows&quot;,&quot;agentic/without-ai&quot;]" aria-label="MCP: show the Agentic Workflows and MCP track"><svg class="stack-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><circle class="stack-ring-fill" cx="24" cy="24" r="22" pathLength="100"></circle></svg><img src="/icons/brands/mcp.svg" alt="" width="22" height="22" class="brand brand--ink" loading="lazy"><span class="stack-name">MCP</span></button></li></ul></section><section class="section" aria-labelledby="samples"><div class="section-head"><div><h2 id="samples" class="section-title">Written so far</h2><p class="mt-1 muted">Full lessons with every one of the 15 parts. Start with any of them.</p></div><a href="/tracks/" class="btn btn-sm">All 258 topics
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</a></div><ul class="grid gap-4 sm:grid-cols-2"><li><a class="card card-link flex h-full flex-col" href="/topics/architecture/dependency-inversion/"><div class="flex items-center gap-3"><span class="icon-tile icon-tile--sm" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+</span><span class="text-[13px] muted">SOLID, Clean Architecture and CQRS</span><span class="badge badge-core ml-auto">core</span></div><p class="mt-4 text-[17px] font-semibold leading-snug" style="color: var(--text)">D — Dependency Inversion Principle</p><p class="mt-1.5 line-clamp-2 text-[14.5px]">Code that holds your business rules should not be wired to one database, web service or file. Both sides should meet at an interface that the rules side owns, so the detail can be swapped and the rules can be tested alone.</p><span class="mt-auto flex items-center gap-1.5 pt-4 text-[13.5px] font-medium" style="color: var(--accent-text)">Open lesson<span class="arrow-go" style="color: inherit">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></span></a></li><li><a class="card card-link flex h-full flex-col" href="/topics/architecture/interface-segregation/"><div class="flex items-center gap-3"><span class="icon-tile icon-tile--sm" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+</span><span class="text-[13px] muted">SOLID, Clean Architecture and CQRS</span><span class="badge badge-core ml-auto">core</span></div><p class="mt-4 text-[17px] font-semibold leading-snug" style="color: var(--text)">I — Interface Segregation Principle</p><p class="mt-1.5 line-clamp-2 text-[14.5px]">A class should not be forced to depend on methods it does not use. Give each kind of user a small interface for its own role, instead of one big interface for everyone.</p><span class="mt-auto flex items-center gap-1.5 pt-4 text-[13.5px] font-medium" style="color: var(--accent-text)">Open lesson<span class="arrow-go" style="color: inherit">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></span></a></li><li><a class="card card-link flex h-full flex-col" href="/topics/architecture/liskov-substitution/"><div class="flex items-center gap-3"><span class="icon-tile icon-tile--sm" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+</span><span class="text-[13px] muted">SOLID, Clean Architecture and CQRS</span><span class="badge badge-core ml-auto">core</span></div><p class="mt-4 text-[17px] font-semibold leading-snug" style="color: var(--text)">L — Liskov Substitution Principle</p><p class="mt-1.5 line-clamp-2 text-[14.5px]">Any subtype must work wherever its base type is expected, and the code that uses the base type must not notice. A subtype can add things. It cannot take away a promise.</p><span class="mt-auto flex items-center gap-1.5 pt-4 text-[13.5px] font-medium" style="color: var(--accent-text)">Open lesson<span class="arrow-go" style="color: inherit">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></span></a></li><li><a class="card card-link flex h-full flex-col" href="/topics/architecture/open-closed/"><div class="flex items-center gap-3"><span class="icon-tile icon-tile--sm" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+</span><span class="text-[13px] muted">SOLID, Clean Architecture and CQRS</span><span class="badge badge-core ml-auto">core</span></div><p class="mt-4 text-[17px] font-semibold leading-snug" style="color: var(--text)">O — Open/Closed Principle</p><p class="mt-1.5 line-clamp-2 text-[14.5px]">Add new behaviour by adding a new class, not by editing code that already works. Then a new requirement cannot break an old rule, and old tests stay as they are.</p><span class="mt-auto flex items-center gap-1.5 pt-4 text-[13.5px] font-medium" style="color: var(--accent-text)">Open lesson<span class="arrow-go" style="color: inherit">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></span></a></li><li><a class="card card-link flex h-full flex-col" href="/topics/architecture/single-responsibility/"><div class="flex items-center gap-3"><span class="icon-tile icon-tile--sm" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+</span><span class="text-[13px] muted">SOLID, Clean Architecture and CQRS</span><span class="badge badge-core ml-auto">core</span></div><p class="mt-4 text-[17px] font-semibold leading-snug" style="color: var(--text)">S — Single Responsibility Principle</p><p class="mt-1.5 line-clamp-2 text-[14.5px]">Give each class one job, so that each kind of change touches one class and only one set of tests has to run again.</p><span class="mt-auto flex items-center gap-1.5 pt-4 text-[13.5px] font-medium" style="color: var(--accent-text)">Open lesson<span class="arrow-go" style="color: inherit">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></span></a></li><li><a class="card card-link flex h-full flex-col" href="/topics/auth/jwt-validation/"><div class="flex items-center gap-3"><span class="icon-tile icon-tile--sm" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg>
+</span><span class="text-[13px] muted">Authentication and Security</span><span class="badge badge-core ml-auto">core</span></div><p class="mt-4 text-[17px] font-semibold leading-snug" style="color: var(--text)">JWT validation</p><p class="mt-1.5 line-clamp-2 text-[14.5px]">A JWT is a signed, readable token. Validation is the checklist an API runs on every token (signature, algorithm, expiry, issuer, audience) before it believes a single claim inside.</p><span class="mt-auto flex items-center gap-1.5 pt-4 text-[13.5px] font-medium" style="color: var(--accent-text)">Open lesson<span class="arrow-go" style="color: inherit">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></span></a></li><li><a class="card card-link flex h-full flex-col" href="/topics/design-patterns/abstract-factory/"><div class="flex items-center gap-3"><span class="icon-tile icon-tile--sm" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" />
+</svg>
+</span><span class="text-[13px] muted">Design Patterns</span><span class="badge badge-important ml-auto">important</span></div><p class="mt-4 text-[17px] font-semibold leading-snug" style="color: var(--text)">Abstract Factory pattern</p><p class="mt-1.5 line-clamp-2 text-[14.5px]">Give the code one interface for making a whole family of matching objects, so it can never mix pieces from different families and never names a concrete class.</p><span class="mt-auto flex items-center gap-1.5 pt-4 text-[13.5px] font-medium" style="color: var(--accent-text)">Open lesson<span class="arrow-go" style="color: inherit">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></span></a></li><li><a class="card card-link flex h-full flex-col" href="/topics/design-patterns/builder/"><div class="flex items-center gap-3"><span class="icon-tile icon-tile--sm" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" />
+</svg>
+</span><span class="text-[13px] muted">Design Patterns</span><span class="badge badge-core ml-auto">core</span></div><p class="mt-4 text-[17px] font-semibold leading-snug" style="color: var(--text)">Builder pattern</p><p class="mt-1.5 line-clamp-2 text-[14.5px]">Describe a complicated object one step at a time on a separate builder, and make the finished object only when the steps are done. Modern fluent builders also check the required parts in one place.</p><span class="mt-auto flex items-center gap-1.5 pt-4 text-[13.5px] font-medium" style="color: var(--accent-text)">Open lesson<span class="arrow-go" style="color: inherit">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></span></a></li><li><a class="card card-link flex h-full flex-col" href="/topics/design-patterns/factory-method/"><div class="flex items-center gap-3"><span class="icon-tile icon-tile--sm" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" />
+</svg>
+</span><span class="text-[13px] muted">Design Patterns</span><span class="badge badge-core ml-auto">core</span></div><p class="mt-4 text-[17px] font-semibold leading-snug" style="color: var(--text)">Factory Method pattern</p><p class="mt-1.5 line-clamp-2 text-[14.5px]">Let a base class keep the fixed steps of a job, and leave one method, the one that creates the object, for subclasses to fill in. Callers then ask for &quot;a thing&quot; and never name the exact class.</p><span class="mt-auto flex items-center gap-1.5 pt-4 text-[13.5px] font-medium" style="color: var(--accent-text)">Open lesson<span class="arrow-go" style="color: inherit">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></span></a></li><li><a class="card card-link flex h-full flex-col" href="/topics/design-patterns/prototype/"><div class="flex items-center gap-3"><span class="icon-tile icon-tile--sm" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" />
+</svg>
+</span><span class="text-[13px] muted">Design Patterns</span><span class="badge badge-important ml-auto">important</span></div><p class="mt-4 text-[17px] font-semibold leading-snug" style="color: var(--text)">Prototype pattern</p><p class="mt-1.5 line-clamp-2 text-[14.5px]">Keep one ready-made object, the prototype, and make new objects by copying it. Classically the prototype has a Clone method, and the client asks a prototype for a copy without naming its concrete class. The catch is what the copy shares with the original.</p><span class="mt-auto flex items-center gap-1.5 pt-4 text-[13.5px] font-medium" style="color: var(--accent-text)">Open lesson<span class="arrow-go" style="color: inherit">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></span></a></li><li><a class="card card-link flex h-full flex-col" href="/topics/design-patterns/strategy/"><div class="flex items-center gap-3"><span class="icon-tile icon-tile--sm" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" />
+</svg>
+</span><span class="text-[13px] muted">Design Patterns</span><span class="badge badge-core ml-auto">core</span></div><p class="mt-4 text-[17px] font-semibold leading-snug" style="color: var(--text)">Strategy pattern</p><p class="mt-1.5 line-clamp-2 text-[14.5px]">Put each way of doing a job in its own class, behind one shared interface, so you can swap them at run time without touching the code that uses them.</p><span class="mt-auto flex items-center gap-1.5 pt-4 text-[13.5px] font-medium" style="color: var(--accent-text)">Open lesson<span class="arrow-go" style="color: inherit">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></span></a></li><li><a class="card card-link flex h-full flex-col" href="/topics/react/use-effect/"><div class="flex items-center gap-3"><span class="icon-tile icon-tile--sm" aria-hidden="true"><img src="/icons/brands/react.svg" alt="" width="16" height="16" class="brand" loading="lazy" decoding="async"></span><span class="text-[13px] muted">React</span><span class="badge badge-core ml-auto">core</span></div><p class="mt-4 text-[17px] font-semibold leading-snug" style="color: var(--text)">useEffect</p><p class="mt-1.5 line-clamp-2 text-[14.5px]">useEffect lets a React component sync with something outside React (a server, a timer, the page title) after it has rendered, and clean up before the next sync.</p><span class="mt-auto flex items-center gap-1.5 pt-4 text-[13.5px] font-medium" style="color: var(--accent-text)">Open lesson<span class="arrow-go" style="color: inherit">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></span></a></li></ul></section><section class="section" aria-labelledby="how"><h2 id="how" class="section-title">How every lesson works</h2><p class="mt-1 muted">Six steps, the same on every page, so you always know what comes next.</p><ol class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><li class="panel flex items-start gap-3.5 !p-4"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+</span><div><p class="font-semibold" style="color: var(--text)"><span class="muted mr-1.5 font-mono text-[12px]">1</span>Read it plainly</p><p class="mt-0.5 text-[14px] muted">A story first, every term defined.</p></div></li><li class="panel flex items-start gap-3.5 !p-4"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0" />
+  <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" />
+  <path d="M16 17h4" />
+  <path d="M4 13h4" />
+</svg>
+</span><div><p class="font-semibold" style="color: var(--text)"><span class="muted mr-1.5 font-mono text-[12px]">2</span>Trace it by hand</p><p class="mt-0.5 text-[14px] muted">Predict each value, then press Next.</p></div></li><li class="panel flex items-start gap-3.5 !p-4"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+</span><div><p class="font-semibold" style="color: var(--text)"><span class="muted mr-1.5 font-mono text-[12px]">3</span>Break the demo</p><p class="mt-0.5 text-[14px] muted">Sliders and toggles show the failure.</p></div></li><li class="panel flex items-start gap-3.5 !p-4"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" />
+  <path d="m2.5 21.5 1.4-1.4" />
+  <path d="m20.1 3.9 1.4-1.4" />
+  <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" />
+  <path d="m9.6 14.4 4.8-4.8" />
+</svg>
+</span><div><p class="font-semibold" style="color: var(--text)"><span class="muted mr-1.5 font-mono text-[12px]">4</span>Pass the tests</p><p class="mt-0.5 text-[14px] muted">Failing tests, AI off, in your editor.</p></div></li><li class="panel flex items-start gap-3.5 !p-4"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 19v3" />
+  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+  <rect x="9" y="2" width="6" height="13" rx="3" />
+</svg>
+</span><div><p class="font-semibold" style="color: var(--text)"><span class="muted mr-1.5 font-mono text-[12px]">5</span>Say it out loud</p><p class="mt-0.5 text-[14px] muted">A timed interview answer.</p></div></li><li class="panel flex items-start gap-3.5 !p-4"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+</svg>
+</span><div><p class="font-semibold" style="color: var(--text)"><span class="muted mr-1.5 font-mono text-[12px]">6</span>Review it later</p><p class="mt-0.5 text-[14px] muted">Cards return before you forget.</p></div></li></ol></section><section class="section" aria-labelledby="tracks-h" id="tracks"><div class="section-head"><div><h2 id="tracks-h" class="section-title">All tracks</h2><p class="mt-1 muted">Pick a group, or type to filter.</p></div><div class="find w-full sm:w-64" data-find data-find-root="#track-grid" data-find-mode="filter" role="search"><span class="find-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 5h20" />
+  <path d="M6 12h12" />
+  <path d="M9 19h6" />
+</svg>
+</span><input type="search" class="find-input" placeholder="Filter tracks" aria-label="Filter tracks" autocomplete="off" spellcheck="false" enterkeyhint="search" data-find-input><span class="find-count" aria-live="polite" data-find-count></span></div><script type="module">var e=typeof CSS<`u`&&`highlights`in CSS,t=`script, style, noscript, svg, .tip, [data-find-skip], [data-find], .sr-only, template`;function n(e,n){let r=[];if(!n.length)return r;let i=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,{acceptNode:e=>e.parentElement?.closest(t)||!e.nodeValue?.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});for(let e=i.nextNode();e;e=i.nextNode()){let t=e.nodeValue.toLowerCase();for(let i of n){let n=t.indexOf(i);for(;n!==-1;){let a=new Range;a.setStart(e,n),a.setEnd(e,n+i.length),r.push(a),n=t.indexOf(i,n+i.length)}}}return r.sort((e,t)=>e.compareBoundaryPoints(Range.START_TO_START,t))}function r(t){if(!e)return;let n=CSS.highlights;if(!t||!t.ranges.length){n.delete(`sg-find`),n.delete(`sg-find-current`);return}let r=window.Highlight;n.set(`sg-find`,new r(...t.ranges));let i=t.ranges[t.current];i?n.set(`sg-find-current`,new r(i)):n.delete(`sg-find-current`)}function i(e){let t=e.startContainer.parentElement;if(!t)return;for(let e=t.closest(`details`);e;e=e.parentElement?.closest(`details`)??null)e.open||(e.open=!0);let n=e.getBoundingClientRect(),r=document.querySelector(`.site-header`)?.offsetHeight??0,i=document.querySelector(`[data-findbar]`),a=r+(i&&getComputedStyle(i).position===`sticky`&&i.offsetParent?i.offsetHeight:0),o=n.top+scrollY-a-Math.max(80,(innerHeight-a)*.3),s=matchMedia(`(prefers-reduced-motion: reduce)`).matches;scrollTo({top:o,behavior:s?`auto`:`smooth`})}for(let e of document.querySelectorAll(`[data-find]`)){let t=document.querySelector(e.dataset.findRoot),a=e.querySelector(`[data-find-input]`),o=e.querySelector(`[data-find-count]`),s=e.querySelector(`[data-find-prev]`),c=e.querySelector(`[data-find-next]`),l=e.dataset.findMode===`filter`;if(!t)continue;let u=null,d=0,f=l?[...t.querySelectorAll(`[data-filter-item]`)]:[],p=l?[...t.querySelectorAll(`[data-filter-group]`)]:[],m=l?t.querySelector(`[data-filter-empty]`):null,h=new Map(f.map(e=>[e,(e.dataset.filterText??e.textContent??``).toLowerCase()])),g=e=>{u&&u.ranges.length&&(u.current=(u.current+e+u.ranges.length)%u.ranges.length,r(u),i(u.ranges[u.current]),o.textContent=`${u.current+1} of ${u.ranges.length}`)},_=()=>{let e=a.value.trim().toLowerCase(),i=e.split(/\s+/).filter(e=>e.length>=(l?1:2));if(l){let e=0;for(let t of f){let n=!i.length||i.every(e=>h.get(t).includes(e));t.hidden=!n,n&&e++}for(let e of p)e.hidden=!!i.length&&!e.querySelector(`[data-filter-item]:not([hidden])`);m&&(m.hidden=e>0),o.textContent=i.length?`${e} of ${f.length}`:``,u={ranges:n(t,i).filter(e=>!e.startContainer.parentElement?.closest(`[hidden]`)),current:-1},r(u);return}if(!i.length){u=null,r(null),o.textContent=``,s.disabled=c.disabled=!0;return}let d=n(t,e.length>=2&&i.length>1?[e]:i);u={ranges:d,current:-1},s.disabled=c.disabled=d.length===0,o.textContent=d.length?`${d.length} found`:`No match`,r(u)};a.addEventListener(`input`,()=>{clearTimeout(d),d=window.setTimeout(_,l?60:140)}),a.addEventListener(`keydown`,e=>{e.key===`Enter`&&!l&&(e.preventDefault(),clearTimeout(d),u||_(),g(e.shiftKey?-1:1)),e.key===`Escape`&&(a.value=``,_())}),a.addEventListener(`search`,()=>{a.value||_()}),s?.addEventListener(`click`,()=>g(-1)),c?.addEventListener(`click`,()=>g(1)),a.addEventListener(`focus`,()=>{a.value&&_()})}</script></div><div class="seg" role="group" aria-label="Track group" data-seg><button type="button" class="seg-btn" aria-pressed="true" data-seg-value="">All</button><button type="button" class="seg-btn" aria-pressed="false" data-seg-value="Backend">Backend</button><button type="button" class="seg-btn" aria-pressed="false" data-seg-value="Languages">Languages</button><button type="button" class="seg-btn" aria-pressed="false" data-seg-value="Frontend">Frontend</button><button type="button" class="seg-btn" aria-pressed="false" data-seg-value="Databases">Databases</button><button type="button" class="seg-btn" aria-pressed="false" data-seg-value="Security">Security</button><button type="button" class="seg-btn" aria-pressed="false" data-seg-value="Cloud">Cloud</button><button type="button" class="seg-btn" aria-pressed="false" data-seg-value="DevOps">DevOps</button><button type="button" class="seg-btn" aria-pressed="false" data-seg-value="Testing">Testing</button><button type="button" class="seg-btn" aria-pressed="false" data-seg-value="System Design">System Design</button><button type="button" class="seg-btn" aria-pressed="false" data-seg-value="AI Engineering">AI Engineering</button><button type="button" class="seg-btn" aria-pressed="false" data-seg-value="Interview">Interview</button></div><div id="track-grid" class="mt-5"><ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><li data-filter-item data-group="Backend" data-track-id="design-patterns" data-filter-text="Design Patterns Backend The 22 classic patterns in C#, each with a plain-English story, tested code and a hands-on demo. Factory Method Abstract Factory Builder Prototype Singleton Adapter Bridge Composite Decorator Facade Flyweight Proxy Chain of Responsibility Command Iterator Mediator Memento Observer State Strategy Template Method Visitor Code smells catalog Refactoring techniques catalog"><a href="/tracks/design-patterns/" class="card card-link track-card flex h-full flex-col" data-track="design-patterns"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Design Patterns</p><p class="text-[13px] muted">24 topics · 14 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">The 22 classic patterns in C#, each with a plain-English story, tested code and a hands-on demo.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>5 written</span><span class="tabular-nums">21%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0.21)"></span></div></div></a></li><li data-filter-item data-group="Backend" data-track-id="architecture" data-filter-text="SOLID, Clean Architecture and CQRS Backend The design principles behind maintainable code, each shown as a before-and-after refactor. S — Single Responsibility Principle O — Open/Closed Principle L — Liskov Substitution Principle I — Interface Segregation Principle D — Dependency Inversion Principle Clean Architecture (layers and the dependency rule) CQRS and the Mediator pipeline basics"><a href="/tracks/architecture/" class="card card-link track-card flex h-full flex-col" data-track="architecture"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">SOLID, Clean Architecture and CQRS</p><p class="text-[13px] muted">7 topics · 6 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">The design principles behind maintainable code, each shown as a before-and-after refactor.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>5 written</span><span class="tabular-nums">71%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0.71)"></span></div></div></a></li><li data-filter-item data-group="Backend" data-track-id="lld" data-filter-text="Low-Level Design Problems Backend Classic object-design interview problems, solved with the patterns and principles above. Parking lot LRU cache Rate limiter (class design) Elevator system Notification service Logger Inventory system"><a href="/tracks/lld/" class="card card-link track-card flex h-full flex-col" data-track="lld"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z" />
+  <path d="m7 16.5-4.74-2.85" />
+  <path d="m7 16.5 5-3" />
+  <path d="M7 16.5v5.17" />
+  <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z" />
+  <path d="m17 16.5-5-3" />
+  <path d="m17 16.5 4.74-2.85" />
+  <path d="M17 16.5v5.17" />
+  <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z" />
+  <path d="M12 8 7.26 5.15" />
+  <path d="m12 8 4.74-2.85" />
+  <path d="M12 13.5V8" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Low-Level Design Problems</p><p class="text-[13px] muted">7 topics · 5 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Classic object-design interview problems, solved with the patterns and principles above.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 2</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Languages" data-track-id="ts-js" data-filter-text="TypeScript and JavaScript Languages How JavaScript really runs, and how TypeScript adds safety on top. Scope (var, let, const, block and function scope) Closures How `this` is decided Prototypes and classes The event loop, tasks and microtasks Promises and async/await Modules (ESM vs CommonJS) TypeScript generics Type narrowing and type guards Utility types (Partial, Pick, Omit, Record…) tsconfig options that matter"><a href="/tracks/ts-js/" class="card card-link track-card flex h-full flex-col" data-track="ts-js"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/typescript.svg" alt="" width="22" height="22" class="brand" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">TypeScript and JavaScript</p><p class="text-[13px] muted">11 topics · 8 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">How JavaScript really runs, and how TypeScript adds safety on top.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 3</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Frontend" data-track-id="react" data-filter-text="React Frontend Components, rendering and hooks, explained slowly with live playgrounds. Components and props State and re-rendering Rendering and reconciliation Keys in lists useState useEffect useRef useMemo and useCallback useReducer useContext and Context Custom hooks Forms (controlled vs uncontrolled) Error boundaries Code splitting and lazy loading Performance and profiling Testing with React Testing Library Component-based SPA architecture Migrating from server-rendered pages (WebForms) to React"><a href="/tracks/react/" class="card card-link track-card flex h-full flex-col" data-track="react"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/react.svg" alt="" width="22" height="22" class="brand" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">React</p><p class="text-[13px] muted">18 topics · 16 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Components, rendering and hooks, explained slowly with live playgrounds.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>1 written</span><span class="tabular-nums">6%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0.06)"></span></div></div></a></li><li data-filter-item data-group="Frontend" data-track-id="redux" data-filter-text="Redux Frontend One shared store for app state, the modern Redux Toolkit way. Store, actions and reducers Selectors and memoization Redux Toolkit (createSlice, configureStore) Thunks and async logic RTK Query Normalized state"><a href="/tracks/redux/" class="card card-link track-card flex h-full flex-col" data-track="redux"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/redux.svg" alt="" width="22" height="22" class="brand" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Redux</p><p class="text-[13px] muted">6 topics · 4 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">One shared store for app state, the modern Redux Toolkit way.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 4</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Frontend" data-track-id="axios" data-filter-text="Axios Frontend Making HTTP calls from the browser the robust way. Interceptors (auth headers, refresh) Request cancellation Error handling Retries and backoff"><a href="/tracks/axios/" class="card card-link track-card flex h-full flex-col" data-track="axios"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/axios.svg" alt="" width="22" height="22" class="brand" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Axios</p><p class="text-[13px] muted">4 topics · 2 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Making HTTP calls from the browser the robust way.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 4</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Frontend" data-track-id="html-css" data-filter-text="HTML5, CSS3 and Tailwind Frontend Layout, responsiveness and accessibility fundamentals. Semantic HTML5 Flexbox CSS Grid Responsive design Accessibility basics (a11y) Tailwind CSS"><a href="/tracks/html-css/" class="card card-link track-card flex h-full flex-col" data-track="html-css"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/html-5.svg" alt="" width="22" height="22" class="brand" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">HTML5, CSS3 and Tailwind</p><p class="text-[13px] muted">6 topics · 5 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Layout, responsiveness and accessibility fundamentals.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 4</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Languages" data-track-id="csharp" data-filter-text="C# Languages The C# language features interviewers ask about most. Value types vs reference types Nullable reference types Generics and constraints Delegates and events Records Pattern matching Collections (List, Dictionary, HashSet…) IDisposable and garbage collection async/await and Task Cancellation tokens Async deadlocks and how to avoid them"><a href="/tracks/csharp/" class="card card-link track-card flex h-full flex-col" data-track="csharp"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/c-sharp.svg" alt="" width="22" height="22" class="brand" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">C#</p><p class="text-[13px] muted">11 topics · 9 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">The C# language features interviewers ask about most.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 5</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Backend" data-track-id="linq" data-filter-text="LINQ Backend Querying collections and databases with one syntax. Deferred execution Joins Grouping Projection (Select) IQueryable vs IEnumerable"><a href="/tracks/linq/" class="card card-link track-card flex h-full flex-col" data-track="linq"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 5h20" />
+  <path d="M6 12h12" />
+  <path d="M9 19h6" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">LINQ</p><p class="text-[13px] muted">5 topics · 4 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Querying collections and databases with one syntax.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 5</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Backend" data-track-id="aspnet-core" data-filter-text=".NET 9 and ASP.NET Core Backend Building web APIs: the request pipeline, DI and everything around it. Minimal APIs vs controllers Middleware pipeline Routing Model binding and validation Dependency injection lifetimes Configuration and the options pattern Logging ProblemDetails error responses API versioning Pagination CORS in ASP.NET Core Health checks"><a href="/tracks/aspnet-core/" class="card card-link track-card flex h-full flex-col" data-track="aspnet-core"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/dotnet.svg" alt="" width="22" height="22" class="brand" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">.NET 9 and ASP.NET Core</p><p class="text-[13px] muted">12 topics · 7 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Building web APIs: the request pipeline, DI and everything around it.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 5</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Backend" data-track-id="ef-core" data-filter-text="Entity Framework Core Backend Talking to the database from C# without writing every SQL statement. DbContext Migrations Relationships Change tracking Include vs projection The N+1 query problem Transactions Optimistic concurrency Raw SQL Multi-tenant schemas and global query filters"><a href="/tracks/ef-core/" class="card card-link track-card flex h-full flex-col" data-track="ef-core"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 12 2.84" />
+  <path d="M21 5v3" />
+  <path d="m21 12-3 5h4l-3 5" />
+  <path d="M3 12a9 3 0 0 0 11.59 2.87" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Entity Framework Core</p><p class="text-[13px] muted">10 topics · 7 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Talking to the database from C# without writing every SQL statement.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 5</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Backend" data-track-id="node-express" data-filter-text="Node.js and Express Backend JavaScript on the server. The event loop in practice Express middleware Error handling Request validation Streams File uploads"><a href="/tracks/node-express/" class="card card-link track-card flex h-full flex-col" data-track="node-express"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/nodejs.svg" alt="" width="22" height="22" class="brand" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Node.js and Express</p><p class="text-[13px] muted">6 topics · 3 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">JavaScript on the server.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 5</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Backend" data-track-id="rest-api" data-filter-text="REST API Design Backend Designing HTTP APIs that are predictable and safe to retry. HTTP verbs Status codes Idempotency API contracts and OpenAPI Pagination and filtering"><a href="/tracks/rest-api/" class="card card-link track-card flex h-full flex-col" data-track="rest-api"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2" />
+  <path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06" />
+  <path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">REST API Design</p><p class="text-[13px] muted">5 topics · 5 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Designing HTTP APIs that are predictable and safe to retry.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 5</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Databases" data-track-id="databases" data-filter-text="PostgreSQL and SQL Server Databases Relational databases, with a SQL playground that runs in your browser. Joins Aggregates and GROUP BY Window functions CTEs (WITH queries) Normalization Indexes Reading execution plans Transactions Isolation levels Locking Stored procedures Where PostgreSQL and SQL Server differ Tenant-isolated schemas"><a href="/tracks/databases/" class="card card-link track-card flex h-full flex-col" data-track="databases"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/postgres.svg" alt="" width="22" height="22" class="brand" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">PostgreSQL and SQL Server</p><p class="text-[13px] muted">13 topics · 10 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Relational databases, with a SQL playground that runs in your browser.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 6</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Databases" data-track-id="nosql" data-filter-text="MongoDB and DynamoDB Databases Document and key-value databases, and when to pick them. MongoDB document modeling MongoDB indexes MongoDB aggregation pipeline MongoDB transactions DynamoDB partition and sort keys DynamoDB single-table design"><a href="/tracks/nosql/" class="card card-link track-card flex h-full flex-col" data-track="nosql"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/mongodb.svg" alt="" width="22" height="22" class="brand" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">MongoDB and DynamoDB</p><p class="text-[13px] muted">6 topics · 2 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Document and key-value databases, and when to pick them.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 6</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Databases" data-track-id="legacy" data-filter-text="Legacy: Sybase and PowerBuilder Databases Short pages on the legacy tools from your first role. Sybase SQL query tuning Sybase index design PowerBuilder basics (DataWindows)"><a href="/tracks/legacy/" class="card card-link track-card flex h-full flex-col" data-track="legacy"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="20" height="5" x="2" y="3" rx="1" />
+  <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
+  <path d="M10 12h4" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Legacy: Sybase and PowerBuilder</p><p class="text-[13px] muted">3 topics · 0 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Short pages on the legacy tools from your first role.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 6</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Security" data-track-id="auth" data-filter-text="Authentication and Security Security Proving who someone is, deciding what they may do, and keeping attackers out. HTTP sessions vs tokens JWT validation OAuth 2.0 flows and PKCE OpenID Connect SAML 2.0 Single sign-on (SSO) RBAC vs claims vs policies Refresh tokens CORS and CSRF OWASP Top 10"><a href="/tracks/auth/" class="card card-link track-card flex h-full flex-col" data-track="auth"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Authentication and Security</p><p class="text-[13px] muted">10 topics · 9 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Proving who someone is, deciding what they may do, and keeping attackers out.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>1 written</span><span class="tabular-nums">10%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0.1)"></span></div></div></a></li><li data-filter-item data-group="Cloud" data-track-id="aws" data-filter-text="AWS Cloud The AWS services from your projects and the Solutions Architect exam. IAM S3 Lambda API Gateway DynamoDB EventBridge SQS and SNS Cognito CloudFront Serverless trade-offs Event-driven design Idempotency in event-driven systems Solutions Architect Associate practice questions"><a href="/tracks/aws/" class="card card-link track-card flex h-full flex-col" data-track="aws"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/aws.svg" alt="" width="22" height="22" class="brand" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">AWS</p><p class="text-[13px] muted">13 topics · 12 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">The AWS services from your projects and the Solutions Architect exam.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 8</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Cloud" data-track-id="azure" data-filter-text="Azure Cloud Identity, serverless functions and secrets on Azure. Azure AD / Microsoft Entra ID Azure Functions in C# Azure Functions in Python Key Vault"><a href="/tracks/azure/" class="card card-link track-card flex h-full flex-col" data-track="azure"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/azure.svg" alt="" width="22" height="22" class="brand" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Azure</p><p class="text-[13px] muted">4 topics · 3 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Identity, serverless functions and secrets on Azure.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 8</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="DevOps" data-track-id="docker" data-filter-text="Docker DevOps Packaging apps so they run the same everywhere. Images and containers Writing a Dockerfile Docker Compose Networking Volumes"><a href="/tracks/docker/" class="card card-link track-card flex h-full flex-col" data-track="docker"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/docker.svg" alt="" width="22" height="22" class="brand" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Docker</p><p class="text-[13px] muted">5 topics · 3 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Packaging apps so they run the same everywhere.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 9</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="DevOps" data-track-id="git-cicd" data-filter-text="Git and CI/CD DevOps Working safely with others and shipping reliably. Branching workflows Rebase vs merge Resolving merge conflicts Pull request hygiene CI/CD with GitHub Actions Build and release stability"><a href="/tracks/git-cicd/" class="card card-link track-card flex h-full flex-col" data-track="git-cicd"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/github-actions.svg" alt="" width="22" height="22" class="brand" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Git and CI/CD</p><p class="text-[13px] muted">6 topics · 5 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Working safely with others and shipping reliably.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 9</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Testing" data-track-id="testing" data-filter-text="Testing Testing Proving your code works, from unit tests to the browser. xUnit Moq and test doubles Integration tests with WebApplicationFactory Vitest and Jest Playwright (headless, visual regression) Test-impact analysis Linting and static analysis"><a href="/tracks/testing/" class="card card-link track-card flex h-full flex-col" data-track="testing"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Testing</p><p class="text-[13px] muted">7 topics · 6 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Proving your code works, from unit tests to the browser.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 10</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="System Design" data-track-id="system-design" data-filter-text="System Design System Design Building blocks and classic designs, with simulators you can break. Scaling from zero to millions of users Back-of-the-envelope estimation A framework for system design interviews Rate limiter Consistent hashing Caching Load balancing Sharding Replication CAP theorem and consistency Message queues CDN Search systems Observability (logs, metrics, traces) Design a key-value store Design a unique ID generator Design a URL shortener Design a web crawler Design a notification system Design a news feed Design a chat system Design search autocomplete Design video streaming (YouTube-like) Design file storage (Drive-like) Design a payment system Design a distributed message queue Design metrics monitoring and alerting Design a hotel reservation system Design S3-like object storage Design a real-time leaderboard"><a href="/tracks/system-design/" class="card card-link track-card flex h-full flex-col" data-track="system-design"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">System Design</p><p class="text-[13px] muted">30 topics · 20 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Building blocks and classic designs, with simulators you can break.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 11</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="AI Engineering" data-track-id="agentic" data-filter-text="Agentic Workflows and MCP AI Engineering Working with AI coding agents safely and building tools for them. Model Context Protocol concepts Building an MCP server in .NET 9 MCP server in Python Azure Functions Context engineering Spec-driven development Multi-agent workflows Pre-commit review agents Prompt injection and permission safety Evals Cursor rules and context files Effective Cursor workflows Working in any editor without AI"><a href="/tracks/agentic/" class="card card-link track-card flex h-full flex-col" data-track="agentic"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/mcp.svg" alt="" width="22" height="22" class="brand brand--ink" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Agentic Workflows and MCP</p><p class="text-[13px] muted">12 topics · 10 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Working with AI coding agents safely and building tools for them.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 12</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Languages" data-track-id="python" data-filter-text="Python Languages Enough Python to write and explain your Azure Functions and scripts. Core language Type hints Virtual environments async basics Writing Azure Functions in Python"><a href="/tracks/python/" class="card card-link track-card flex h-full flex-col" data-track="python"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true"><img src="/icons/brands/python.svg" alt="" width="22" height="22" class="brand" loading="lazy" decoding="async"></span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Python</p><p class="text-[13px] muted">5 topics · 2 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Enough Python to write and explain your Azure Functions and scripts.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 12</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Interview" data-track-id="resume-defense" data-filter-text="Resume Defense Interview For each resume bullet: what it means, hard follow-ups, the diagram, the numbers, and a STAR story. One Community Inc. bullets University of Houston bullets Skillmine Technology bullets Meditab Software bullets StockDaddy project Plix project"><a href="/tracks/resume-defense/" class="card card-link track-card flex h-full flex-col" data-track="resume-defense"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 12h.01" />
+  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+  <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+  <rect width="20" height="14" x="2" y="6" rx="2" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Resume Defense</p><p class="text-[13px] muted">6 topics · 5 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">For each resume bullet: what it means, hard follow-ups, the diagram, the numbers, and a STAR story.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 13</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Interview" data-track-id="capstones" data-filter-text="Capstones Interview Five end-to-end builds with milestone checklists and acceptance checks. C1: React + ASP.NET Core + PostgreSQL auth app C2: Multi-tenant inventory with Clean Architecture C3: Serverless video pipeline (AWS + Azure variant) C4: MCP server in .NET 9 and Python + agent with approval C5: WebForms page migrated to React/TypeScript"><a href="/tracks/capstones/" class="card card-link track-card flex h-full flex-col" data-track="capstones"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+  <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+  <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
+  <path d="M4 22h16" />
+  <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+  <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Capstones</p><p class="text-[13px] muted">5 topics · 5 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Five end-to-end builds with milestone checklists and acceptance checks.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 14</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li><li data-filter-item data-group="Interview" data-track-id="dsa" data-filter-text="Big-O (DSA pointer) Interview Data structures and algorithms are practiced elsewhere. One short page on Big-O plus links. Big-O in plain English"><a href="/tracks/dsa/" class="card card-link track-card flex h-full flex-col" data-track="dsa"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="14" y="14" width="4" height="6" rx="2" />
+  <rect x="6" y="4" width="4" height="6" rx="2" />
+  <path d="M6 20h4" />
+  <path d="M14 10h4" />
+  <path d="M6 14h2v6" />
+  <path d="M14 4h2v6" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="font-semibold leading-snug" style="color: var(--text)">Big-O (DSA pointer)</p><p class="text-[13px] muted">1 topics · 0 core</p></div><span class="arrow-go mt-1">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div><p class="mt-3 line-clamp-2 text-[14px] leading-relaxed">Data structures and algorithms are practiced elsewhere. One short page on Big-O plus links.</p><div class="mt-auto pt-4"><div class="flex items-center justify-between text-[12.5px] muted"><span>Milestone 3</span><span class="tabular-nums">0%</span></div><div class="progress mt-1.5" aria-hidden="true"><span style="transform: scaleX(0)"></span></div></div></a></li></ul><p class="panel mt-4 muted" data-filter-empty hidden>No track matches. Try the search (Ctrl K) to look inside topics.</p></div></section><script type="module">var e=document.querySelector(`[data-seg]`);e?.addEventListener(`click`,n=>{let r=n.target.closest(`[data-seg-value]`);if(!r)return;e.querySelectorAll(`[data-seg-value]`).forEach(e=>e.setAttribute(`aria-pressed`,String(e===r)));let i=r.dataset.segValue;document.querySelectorAll(`#track-grid [data-group]`).forEach(e=>{e.style.display=!i||e.dataset.group===i?``:`none`}),t.forEach(e=>e.setAttribute(`aria-pressed`,`false`))});var t=[...document.querySelectorAll(`[data-stack-track]`)];t.forEach(n=>n.addEventListener(`click`,()=>{let r=n.getAttribute(`aria-pressed`)!==`true`;t.forEach(e=>e.setAttribute(`aria-pressed`,String(r&&e===n))),e?.querySelectorAll(`[data-seg-value]`).forEach(e=>e.setAttribute(`aria-pressed`,String(e.dataset.segValue===``))),document.querySelectorAll(`#track-grid [data-track-id]`).forEach(e=>{e.style.display=!r||e.dataset.trackId===n.dataset.stackTrack?``:`none`}),r&&document.getElementById(`tracks`)?.scrollIntoView({behavior:matchMedia(`(prefers-reduced-motion: reduce)`).matches?`auto`:`smooth`,block:`start`})}));var n=()=>{let e=[];try{e=JSON.parse(localStorage.getItem(`sg-done`)??`[]`)}catch{}let n=new Set(e);t.forEach(e=>{let t=JSON.parse(e.dataset.stackKeys??`[]`),r=t.length?Math.round(t.filter(e=>n.has(e)).length/t.length*100):0;e.style.setProperty(`--mastery`,String(r)),e.title=`${r}% of this track studied`})};n(),document.addEventListener(`sg-progress`,n);</script></main><footer class="border-t" style="border-color: var(--border);"><div class="wrap flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between"><p class="flex items-center gap-2 muted"><span class="logo-mark !h-6 !w-6 !rounded-md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg>
+</span>Private and local only. Every explanation is original.</p><p class="muted text-[13px]">Product names and logos are trademarks of their owners.</p></div></footer><script>(function(){let e=(e,t)=>{let n=async()=>{await(await e())()},r=typeof t.value==`object`?t.value:void 0,i={timeout:r==null?void 0:r.timeout};`requestIdleCallback`in window?window.requestIdleCallback(n,i):setTimeout(n,i.timeout||200)};(self.Astro||(self.Astro={})).idle=e,window.dispatchEvent(new Event(`astro:idle`))})();</script><astro-island uid="ZjroxF" prefix="r7" component-url="/_astro/CommandPalette.4ReH_IMb.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;CommandPalette&quot;,&quot;value&quot;:true}" await-children><dialog class="cp-dialog" aria-label="Search"></dialog><!--astro:end--></astro-island><script type="module">var e=document.documentElement;document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let t=e.classList.toggle(`dark`);localStorage.setItem(`sg-theme`,t?`dark`:`light`),document.dispatchEvent(new CustomEvent(`sg-theme-change`,{detail:{dark:t}}))}),/Mac|iPhone|iPad/.test(navigator.userAgent)&&document.querySelectorAll(`[data-kbd-mod]`).forEach(e=>e.textContent=`⌘K`),document.querySelectorAll(`[data-open-search]`).forEach(e=>e.addEventListener(`click`,()=>{let e=document.querySelector(`astro-island[component-url*="CommandPalette"]`);e&&!e.hasAttribute(`ssr`)?document.dispatchEvent(new CustomEvent(`sg-open-search`)):location.href=`/search/`})),document.addEventListener(`click`,async e=>{let t=e.target.closest(`[data-copy], [data-copy-code]`);if(!t)return;let n=t.dataset.copy??t.closest(`figure`)?.querySelector(`pre`)?.innerText??``;try{await navigator.clipboard.writeText(n)}catch{return}let r=t.querySelector(`[data-copy-label]`);t.setAttribute(`data-copied`,``),r&&(r.textContent=`Copied`),setTimeout(()=>{t.removeAttribute(`data-copied`),r&&(r.textContent=`Copy`)},1400)});var t=e=>{let t=(e.target.closest?.(`.term`))?.querySelector(`.tip`);if(!t||innerWidth<640)return;t.style.setProperty(`--tip-shift`,`0px`);let n=t.getBoundingClientRect().right-(document.documentElement.clientWidth-12);n>0&&t.style.setProperty(`--tip-shift`,`${-Math.ceil(n)}px`)};document.addEventListener(`pointerover`,t),document.addEventListener(`focusin`,t);var n=document.getElementById(`menu-toggle`),r=document.getElementById(`mobile-menu`),i=t=>{n&&r&&(r.hidden=!t,n.setAttribute(`aria-expanded`,String(t)),n.setAttribute(`aria-label`,t?`Close menu`:`Open menu`),n.querySelector(`[data-when="open"]`).hidden=!t,n.querySelector(`[data-when="closed"]`).hidden=t,e.style.overflow=t?`hidden`:``)};n?.addEventListener(`click`,()=>i(r?.hidden??!1)),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&r&&!r.hidden&&(i(!1),n?.focus())}),matchMedia(`(min-width: 900px)`).addEventListener(`change`,e=>e.matches&&i(!1));</script></body></html>

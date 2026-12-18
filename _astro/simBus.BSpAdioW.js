@@ -1,0 +1,1 @@
+var e=new Map;function t(t,n){let r={...e.get(t)??{},...n};e.set(t,r),window.dispatchEvent(new CustomEvent(`sg-sim-state`,{detail:{sim:t,state:r}}))}function n(t,n){let r=e=>{let r=e.detail;r.sim===t&&n(r.state)};window.addEventListener(`sg-sim-state`,r);let i=e.get(t);return i&&n(i),()=>window.removeEventListener(`sg-sim-state`,r)}export{n,t};

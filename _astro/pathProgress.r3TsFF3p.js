@@ -1,0 +1,1 @@
+var e=`sg-done`;function t(){try{return new Set(JSON.parse(localStorage.getItem(e)??`[]`))}catch{return new Set}}function n(n,r){let i=t();r?i.add(n):i.delete(n);try{localStorage.setItem(e,JSON.stringify([...i]))}catch{}document.dispatchEvent(new CustomEvent(`sg-progress`,{detail:{key:n,done:r}}))}export{n,t};
