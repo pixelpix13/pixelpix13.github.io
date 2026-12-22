@@ -4,7 +4,7 @@
         var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         if (dark) document.documentElement.classList.add('dark');
       })();
-    </script><link rel="stylesheet" href="/_astro/BaseLayout.CL1H50tq.css"><style>@layer components{.find{border-radius:var(--r-sm);border:1px solid var(--border-strong);background:var(--surface);align-items:center;gap:4px;min-width:0;height:40px;padding:0 4px 0 10px;transition:border-color .14s,box-shadow .14s;display:flex;position:relative}.find:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.find-icon{color:var(--muted);flex:none;display:inline-grid}.find-input{background:0 0;flex:1;min-width:0;height:100%;padding:0 4px;font-size:14px;box-shadow:none!important;border:0!important}.find-input::-webkit-search-cancel-button{cursor:pointer}.find-count{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:4px;font-size:12px}.find-count:empty{display:none}.find-nav{border-left:1px solid var(--border);padding-left:2px;display:inline-flex}.find-btn{width:30px;height:30px;color:var(--text);cursor:pointer;background:0 0;border:0;border-radius:6px;place-items:center;display:inline-grid}.find-btn:disabled{color:var(--muted);opacity:.5;cursor:default}@media (hover:hover) and (pointer:fine){.find-btn:hover:not(:disabled){background:var(--surface-2)}}@media (pointer:coarse){.find{height:44px}.find-btn{width:40px;height:40px}}}
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.B63PHSQA.css"><style>@layer components{.find{border-radius:var(--r-sm);border:1px solid var(--border-strong);background:var(--surface);align-items:center;gap:4px;min-width:0;height:40px;padding:0 4px 0 10px;transition:border-color .14s,box-shadow .14s;display:flex;position:relative}.find:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.find-icon{color:var(--muted);flex:none;display:inline-grid}.find-input{background:0 0;flex:1;min-width:0;height:100%;padding:0 4px;font-size:14px;box-shadow:none!important;border:0!important}.find-input::-webkit-search-cancel-button{cursor:pointer}.find-count{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:4px;font-size:12px}.find-count:empty{display:none}.find-nav{border-left:1px solid var(--border);padding-left:2px;display:inline-flex}.find-btn{width:30px;height:30px;color:var(--text);cursor:pointer;background:0 0;border:0;border-radius:6px;place-items:center;display:inline-grid}.find-btn:disabled{color:var(--muted);opacity:.5;cursor:default}@media (hover:hover) and (pointer:fine){.find-btn:hover:not(:disabled){background:var(--surface-2)}}@media (pointer:coarse){.find{height:44px}.find-btn{width:40px;height:40px}}}
 </style></head><body class="flex min-h-screen flex-col"><p id="db-blocked" class="muted text-center text-[13px]" role="status" hidden>Close other Stack Guru tabs to finish an update.</p><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] btn">Skip to content</a><header class="site-header"><div class="wrap"><a href="/" class="logo" aria-label="Stack Guru home"><span class="logo-mark" aria-hidden="true">
 <svg class="icon " aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
@@ -68,7 +68,21 @@ Tracks</a><a href="/labs/" class="nav-link">
   <path d="M6.453 15h11.094" />
   <path d="M8.5 2h7" />
 </svg>
-Labs</a><a href="/review/" class="nav-link">
+Labs</a><a href="/simulations/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg>
+Simulations</a><a href="/review/" class="nav-link">
 <svg class="icon " aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="16"
@@ -199,7 +213,7 @@ SQL</a></nav><div class="ml-auto flex items-center gap-1.5"><button type="button
   <path d="m6.34 17.66-1.41 1.41" />
   <path d="m19.07 4.93-1.41 1.41" />
 </svg>
-</span></button><button id="menu-toggle" type="button" class="icon-btn min-[900px]:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span data-when="closed">
+</span></button><button id="menu-toggle" type="button" class="icon-btn min-[1000px]:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span data-when="closed">
 <svg class="icon " aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="20"
@@ -306,6 +320,34 @@ SQL</a></nav><div class="ml-auto flex items-center gap-1.5"><button type="button
   <path d="M8.5 2h7" />
 </svg>
 </span>Labs<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/simulations/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg>
+</span>Simulations<span class="ml-auto muted">
 <svg class="icon " aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="18"

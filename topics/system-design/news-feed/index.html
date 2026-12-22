@@ -1,0 +1,1647 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Build a 10M DAU news feed with hybrid push/pull fanout, lightweight cached post-ID lists, 5-layer caching, and CDN media delivery that stays fast even when 5M-follower celebrities post."><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>Design a news feed · Stack Guru</title><script>
+      (function () {
+        var saved = localStorage.getItem('sg-theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.B63PHSQA.css"><style>@layer components{.find{border-radius:var(--r-sm);border:1px solid var(--border-strong);background:var(--surface);align-items:center;gap:4px;min-width:0;height:40px;padding:0 4px 0 10px;transition:border-color .14s,box-shadow .14s;display:flex;position:relative}.find:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.find-icon{color:var(--muted);flex:none;display:inline-grid}.find-input{background:0 0;flex:1;min-width:0;height:100%;padding:0 4px;font-size:14px;box-shadow:none!important;border:0!important}.find-input::-webkit-search-cancel-button{cursor:pointer}.find-count{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:4px;font-size:12px}.find-count:empty{display:none}.find-nav{border-left:1px solid var(--border);padding-left:2px;display:inline-flex}.find-btn{width:30px;height:30px;color:var(--text);cursor:pointer;background:0 0;border:0;border-radius:6px;place-items:center;display:inline-grid}.find-btn:disabled{color:var(--muted);opacity:.5;cursor:default}@media (hover:hover) and (pointer:fine){.find-btn:hover:not(:disabled){background:var(--surface-2)}}@media (pointer:coarse){.find{height:44px}.find-btn{width:40px;height:40px}}}
+@layer components{.journey{border:1px solid var(--border);background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--highlight);padding:12px 14px 10px}.journey-head{justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;display:flex}.journey-title{min-width:0;color:var(--text);align-items:center;gap:6px;font-weight:550;display:flex}.journey-title .icon{color:var(--accent-text);flex:none}.journey-count{white-space:nowrap;font-variant-numeric:tabular-nums}.journey-rail{align-items:center;gap:3px;margin-top:10px;display:flex}.journey-seg{flex:1 1 0;min-width:0}.journey-seg>a{background:var(--surface-3);height:6px;transition:background-color .18s ease, transform .12s var(--ease-out);border-radius:3px;display:block}.journey-seg.is-planned>a{background:color-mix(in srgb, var(--surface-3) 60%, transparent)}.journey-seg.is-done>a{background:var(--accent)}.journey-seg.is-lab{flex:0 0 12px}.journey-seg.is-lab>a{background:var(--surface);border:1.5px solid var(--muted);border-radius:2px;width:10px;height:10px;margin-inline:auto;transform:rotate(45deg)}.journey-seg.is-lab.is-done>a{background:var(--accent);border-color:var(--accent)}.journey-seg.is-current>a{background:var(--text);height:10px}.journey-seg.is-lab.is-current>a{background:var(--text);border-color:var(--text);width:12px;height:12px}.journey-seg.is-current.is-done>a{background:var(--accent);box-shadow:0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent)}@media (hover:hover) and (pointer:fine){.journey-seg:not(.is-lab)>a:hover{background:var(--muted);transform:scaleY(1.6)}.journey-seg.is-done:not(.is-lab)>a:hover{background:var(--accent-hover)}}.journey-nav{justify-content:space-between;gap:12px;margin-top:6px;display:flex}.journey-link{min-width:0;max-width:48%;min-height:32px;transition:color var(--m-out) ease;align-items:center;gap:6px;font-size:13px;display:inline-flex;color:var(--muted)!important}.journey-link--next{font-weight:550;color:var(--text)!important}@media (hover:hover) and (pointer:fine){.journey-link:hover{color:var(--text)!important}}@media (pointer:coarse){.journey-link{min-height:44px}.journey-seg>a{height:10px}}.journey-cards{gap:12px;margin-top:40px;display:grid}@media (width>=640px){.journey-cards{grid-template-columns:1fr 1fr}}.journey-card{flex-direction:column;gap:4px;display:flex}.journey-card-title{color:var(--text);font-size:16px;font-weight:600;line-height:1.35}.journey-card--lab{border-color:color-mix(in srgb, var(--accent) 40%, var(--border));background:linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface)}@media (width<=639px){.journey-card.text-right{text-align:left}.journey-card .justify-end{justify-content:flex-start}}}
+</style></head><body class="flex min-h-screen flex-col"><p id="db-blocked" class="muted text-center text-[13px]" role="status" hidden>Close other Stack Guru tabs to finish an update.</p><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] btn">Skip to content</a><header class="site-header"><div class="wrap"><a href="/" class="logo" aria-label="Stack Guru home"><span class="logo-mark" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg>
+</span><span>Stack Guru</span></a><nav aria-label="Main" class="nav-links"><a href="/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg>
+Home</a><a href="/tracks/" class="nav-link" aria-current="page">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+Tracks</a><a href="/labs/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>
+Labs</a><a href="/simulations/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg>
+Simulations</a><a href="/review/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+</svg>
+Review</a><a href="/tracker/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />
+</svg>
+Progress</a><a href="/glossary/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+  <path d="m8 13 4-7 4 7" />
+  <path d="M9.1 11h5.7" />
+</svg>
+Glossary</a><a href="/playground/sql/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg>
+SQL</a></nav><div class="ml-auto flex items-center gap-1.5"><button type="button" class="search-trigger" data-open-search aria-label="Search the site" aria-keyshortcuts="Control+K">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<span class="hidden pr-6 sm:inline lg:pr-10">Search…</span><kbd class="hidden sm:inline-flex" data-kbd-mod>Ctrl K</kbd></button><a href="/settings/" class="icon-btn" aria-label="Settings" title="Settings">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+</a><button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch between light and dark theme" title="Light or dark"><span class="dark:hidden">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+</span><span class="hidden dark:inline">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+</span></button><button id="menu-toggle" type="button" class="icon-btn min-[1000px]:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span data-when="closed">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</span><span data-when="open" hidden>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span></button></div></div></header><div id="mobile-menu" class="sheet" hidden><nav aria-label="Main (mobile)"><a href="/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg>
+</span>Home<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/tracks/" aria-current="page"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+</span>Tracks<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/labs/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>
+</span>Labs<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/simulations/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg>
+</span>Simulations<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/review/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+</svg>
+</span>Review<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/tracker/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />
+</svg>
+</span>Progress<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/glossary/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+  <path d="m8 13 4-7 4 7" />
+  <path d="M9.1 11h5.7" />
+</svg>
+</span>Glossary<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/playground/sql/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg>
+</span>SQL<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/settings/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+</span>Settings<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a></nav></div><main id="main" class="wrap flex-1 pt-8 pb-20 sm:pt-10" data-pagefind-body><div class="mx-auto max-w-[52rem] xl:grid xl:max-w-none xl:grid-cols-[minmax(0,52rem)_15rem] xl:justify-center xl:gap-12"><article data-topic="system-design/news-feed" class="min-w-0" id="lesson"><nav aria-label="Breadcrumb" class="crumbs mb-6"><a href="/tracks/" class="no-underline">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+Tracks</a><span aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span><a href="/tracks/system-design/" class="no-underline">System Design</a><span aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span><span aria-current="page" class="truncate">Design a news feed</span></nav><div class="mb-6"><nav class="journey" aria-label="Learning path" data-journey data-current="system-design/news-feed"><div class="journey-head"><p class="journey-title">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" />
+  <circle cx="18" cy="19" r="3" />
+  <circle cx="6" cy="5" r="3" />
+</svg>
+<span class="truncate">System design</span><span class="muted">·</span><span class="muted truncate">Classic designs 7 of 20</span></p><p class="journey-count muted"><span data-journey-done>0</span> of 36 done</p></div><ol class="journey-rail"><li class="journey-seg" data-key="system-design/scale-from-zero"><a href="/topics/system-design/scale-from-zero/" aria-label="1. Scaling from zero to millions of users" title="Scaling from zero to millions of users" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/estimation"><a href="/topics/system-design/estimation/" aria-label="2. Back-of-the-envelope estimation" title="Back-of-the-envelope estimation" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/framework"><a href="/topics/system-design/framework/" aria-label="3. A framework for system design interviews" title="A framework for system design interviews" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/rate-limiter"><a href="/topics/system-design/rate-limiter/" aria-label="4. Rate limiter" title="Rate limiter" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/caching"><a href="/topics/system-design/caching/" aria-label="5. Caching" title="Caching" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/load-balancing"><a href="/topics/system-design/load-balancing/" aria-label="6. Load balancing" title="Load balancing" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/queues"><a href="/topics/system-design/queues/" aria-label="7. Message queues" title="Message queues" class="no-underline"></a></li><li class="journey-seg is-lab" data-key="lab:system-under-load"><a href="/labs/system-under-load/" aria-label="8. System under load (lab)" title="System under load" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/consistent-hashing"><a href="/topics/system-design/consistent-hashing/" aria-label="9. Consistent hashing" title="Consistent hashing" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/sharding"><a href="/topics/system-design/sharding/" aria-label="10. Sharding" title="Sharding" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/replication"><a href="/topics/system-design/replication/" aria-label="11. Replication" title="Replication" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/cap"><a href="/topics/system-design/cap/" aria-label="12. CAP theorem and consistency" title="CAP theorem and consistency" class="no-underline"></a></li><li class="journey-seg is-lab" data-key="lab:data-at-scale"><a href="/labs/data-at-scale/" aria-label="13. Data at scale (lab)" title="Data at scale" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/cdn"><a href="/topics/system-design/cdn/" aria-label="14. CDN" title="CDN" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/search"><a href="/topics/system-design/search/" aria-label="15. Search systems" title="Search systems" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/observability"><a href="/topics/system-design/observability/" aria-label="16. Observability (logs, metrics, traces)" title="Observability (logs, metrics, traces)" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/unique-id"><a href="/topics/system-design/unique-id/" aria-label="17. Design a unique ID generator" title="Design a unique ID generator" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/url-shortener"><a href="/topics/system-design/url-shortener/" aria-label="18. Design a URL shortener" title="Design a URL shortener" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/key-value-store"><a href="/topics/system-design/key-value-store/" aria-label="19. Design a key-value store" title="Design a key-value store" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/web-crawler"><a href="/topics/system-design/web-crawler/" aria-label="20. Design a web crawler" title="Design a web crawler" class="no-underline"></a></li><li class="journey-seg is-lab" data-key="lab:web-foundations"><a href="/labs/web-foundations/" aria-label="21. Web scale foundations (lab)" title="Web scale foundations" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/notifications"><a href="/topics/system-design/notifications/" aria-label="22. Design a notification system" title="Design a notification system" class="no-underline"></a></li><li class="journey-seg is-current" data-key="system-design/news-feed"><a href="/topics/system-design/news-feed/" aria-label="23. Design a news feed" aria-current="step" title="Design a news feed" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/chat"><a href="/topics/system-design/chat/" aria-label="24. Design a chat system" title="Design a chat system" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/autocomplete"><a href="/topics/system-design/autocomplete/" aria-label="25. Design search autocomplete" title="Design search autocomplete" class="no-underline"></a></li><li class="journey-seg is-lab" data-key="lab:social-realtime"><a href="/labs/social-realtime/" aria-label="26. Real-time social platform (lab)" title="Real-time social platform" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/video-streaming"><a href="/topics/system-design/video-streaming/" aria-label="27. Design video streaming (YouTube-like)" title="Design video streaming (YouTube-like)" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/file-storage"><a href="/topics/system-design/file-storage/" aria-label="28. Design file storage (Drive-like)" title="Design file storage (Drive-like)" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/distributed-queue"><a href="/topics/system-design/distributed-queue/" aria-label="29. Design a distributed message queue" title="Design a distributed message queue" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/metrics-monitoring"><a href="/topics/system-design/metrics-monitoring/" aria-label="30. Design metrics monitoring and alerting" title="Design metrics monitoring and alerting" class="no-underline"></a></li><li class="journey-seg is-lab" data-key="lab:media-and-telemetry"><a href="/labs/media-and-telemetry/" aria-label="31. Media &amp; telemetry pipeline (lab)" title="Media &amp; telemetry pipeline" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/hotel-reservation"><a href="/topics/system-design/hotel-reservation/" aria-label="32. Design a hotel reservation system" title="Design a hotel reservation system" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/payments"><a href="/topics/system-design/payments/" aria-label="33. Design a payment system" title="Design a payment system" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/object-storage"><a href="/topics/system-design/object-storage/" aria-label="34. Design S3-like object storage" title="Design S3-like object storage" class="no-underline"></a></li><li class="journey-seg" data-key="system-design/leaderboard"><a href="/topics/system-design/leaderboard/" aria-label="35. Design a real-time leaderboard" title="Design a real-time leaderboard" class="no-underline"></a></li><li class="journey-seg is-lab" data-key="lab:global-commerce"><a href="/labs/global-commerce/" aria-label="36. Global commerce &amp; gaming platform (lab)" title="Global commerce &amp; gaming platform" class="no-underline"></a></li></ol><div class="journey-nav"><a href="/topics/system-design/notifications/" class="journey-link no-underline" data-journey-prev>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+<span class="truncate">Design a notification system</span></a><a href="/topics/system-design/chat/" class="journey-link journey-link--next no-underline" data-journey-next><span class="truncate">Design a chat system</span>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</a></div></nav><script type="module" src="/_astro/JourneyBar.astro_astro_type_script_index_0_lang.B0ctnUCo.js"></script></div><header class="enter mb-8"><div class="flex items-center gap-3"><span class="icon-tile icon-tile--md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" />
+</svg>
+</span><div class="min-w-0"><p class="eyebrow">System Design</p><p class="text-[13px] muted">System Design</p></div></div><h1 class="page-title mt-5">Design a news feed</h1><p class="lead mt-3 max-w-[62ch]">Build a 10M DAU news feed with hybrid push/pull fanout, lightweight cached post-ID lists, 5-layer caching, and CDN media delivery that stays fast even when 5M-follower celebrities post.</p><ul class="mt-5 flex flex-wrap items-center gap-2" aria-label="About this lesson"><li><span class="badge badge-core">core</span></li><li class="chip">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+5 min read</li><li class="chip">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 5h10" />
+  <path d="M11 12h10" />
+  <path d="M11 19h10" />
+  <path d="M4 4h1v5" />
+  <path d="M4 9h2" />
+  <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" />
+</svg>
+15 parts</li><li class="chip">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M8 13h.01" />
+  <path d="M12 13h.01" />
+  <path d="M16 13h.01" />
+  <path d="M8 17h.01" />
+  <path d="M12 17h.01" />
+  <path d="M16 17h.01" />
+</svg>
+Updated 18 Dec 2026</li></ul><div class="mt-6 flex flex-wrap items-center gap-2"><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=(e,t)=>{let n=async()=>{await(await e())()},r=typeof t.value==`object`?t.value:void 0,i={timeout:r==null?void 0:r.timeout};`requestIdleCallback`in window?window.requestIdleCallback(n,i):setTimeout(n,i.timeout||200)};(self.Astro||(self.Astro={})).idle=e,window.dispatchEvent(new Event(`astro:idle`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="Z2dTj2S" prefix="r5" component-url="/_astro/MarkStudied.BTBhVWP-.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;system-design/news-feed&quot;],&quot;title&quot;:[0,&quot;Design a news feed&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkStudied&quot;,&quot;value&quot;:true}" await-children><button class="btn btn-primary" disabled="" aria-busy="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>Mark as studied</button><!--astro:end--></astro-island><astro-island uid="Z1gihKL" prefix="r9" component-url="/_astro/ExplainSimpler.D7PIjQ7_.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;title&quot;:[0,&quot;Design a news feed&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;ExplainSimpler&quot;,&quot;value&quot;:true}"></astro-island><button type="button" class="btn" data-toggle-parts aria-label="Collapse all parts">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m7 20 5-5 5 5" />
+  <path d="m7 4 5 5 5-5" />
+</svg>
+<span data-toggle-label>Collapse all</span></button><a href="#load" class="btn">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg>
+Run it under load</a><a href="#interview-drill" class="btn">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 19v3" />
+  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+  <rect x="9" y="2" width="6" height="13" rx="3" />
+</svg>
+Interview drill</a></div></header><section class="playground" id="play" aria-labelledby="play-h" data-playground="system-design/news-feed"><div class="playground-head"><h2 id="play-h" class="flex items-center gap-2"><span class="icon-tile icon-tile--sm icon-tile--accent">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg>
+</span>Learn it by playing</h2><p class="text-[13.5px] muted">A short story first, then the same story as a live simulator you can break.</p></div><div class="play-guide" data-play-guide="system-design/news-feed"><section class="guide-step" aria-labelledby="guide-story" data-unit="part:system-design/news-feed#story"><p class="guide-num"><span>1</span>The story</p><h3 id="guide-story" class="guide-title">Neighborhood mailboxes vs the town bulletin board</h3><div class="guide-prose"><p>Slipping a note into 50 friends’ mailboxes (fanout-on-write) makes reading instant, but stuffing 5 million mailboxes when a celebrity posts jams the entire post office.</p><p>Hybrid fanout pushes normal users to followers’ caches while hanging celebrity posts on the bulletin board (fanout-on-read) to merge on demand.</p></div><div class="guide-map" role="table" aria-label="How the story maps to the simulator"><div class="guide-map-row guide-map-head" role="row"><span role="columnheader">In the story</span><span aria-hidden="true"></span><span role="columnheader">In the simulator</span></div><div class="guide-map-row" role="row"><span role="cell">Stuffing mailboxes on write</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">Fanout on write (push)</span></div><div class="guide-map-row" role="row"><span role="cell">Town bulletin board</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">Fanout on read (pull)</span></div><div class="guide-map-row" role="row"><span role="cell">Mailboxes for friends + board for mayor</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">Hybrid (push + celeb pull)</span></div></div></section><section class="guide-step" aria-labelledby="guide-how" data-unit="part:system-design/news-feed#how"><p class="guide-num"><span>2</span>How the simulator works</p><h3 id="guide-how" class="guide-title">The controls, and what you will see</h3><div class="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2"><dl class="guide-controls"><div><dt>Push / Pull / Hybrid</dt><dd>Switch the fanout strategy.</dd></div><div><dt>Publish celebrity post (5M)</dt><dd>Inject a 5M-follower celebrity hotkey event.</dd></div><div><dt>Feed cache toggle</dt><dd>Toggle cached &lt;post_id, user_id&gt; lists.</dd></div></dl><div class="grid content-start gap-4"><div><p class="label">What it shows</p><ul class="guide-list mt-1.5"><li>Live animated publish, fanout, cache hydration, and reader flow.</li><li>Write fanout ops, Feed read p99, and Hotkey overload status.</li></ul></div><div class="guide-try"><p class="label flex items-center gap-1.5">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+Try this first</p><ol class="guide-list guide-list--num mt-1.5"><li>Publish a celebrity post on pure push to trigger a 5,000,000-op hotkey storm.</li><li>Switch to Hybrid to keep reads at 28 ms with zero hotkey overload.</li></ol></div></div></div></section><section class="guide-step guide-step--sim" aria-labelledby="guide-sim" data-unit="part:system-design/news-feed#play"><p class="guide-num"><span>3</span>Play with it</p><h3 id="guide-sim" class="sr-only">Play with it</h3><div class="mt-2"><astro-island uid="Z23kxMc" prefix="r53" component-url="/_astro/LessonSim.H7CD7YLW.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;system-design/news-feed&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;LessonSim&quot;,&quot;value&quot;:true}" await-children><div class="demo space-y-4 min-w-0 max-w-full overflow-hidden"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap gap-2"><button type="button" class="min-h-[44px] px-3 py-1.5 rounded-lg text-sm font-medium border bg-[var(--accent)] text-white border-[var(--accent)]">Fanout on write (push)</button><button type="button" class="min-h-[44px] px-3 py-1.5 rounded-lg text-sm font-medium border bg-[var(--surface)] text-[var(--text)] border-[var(--border)]">Fanout on read (pull)</button><button type="button" class="min-h-[44px] px-3 py-1.5 rounded-lg text-sm font-medium border bg-[var(--surface)] text-[var(--text)] border-[var(--border)]">Hybrid (push + celeb pull)</button><button type="button" class="min-h-[44px] px-3 py-1.5 rounded-lg text-sm font-medium border bg-[var(--surface)] text-[var(--text)] border-[var(--border)]">Publish celebrity post (5M)</button><button type="button" class="min-h-[44px] px-3 py-1.5 rounded-lg text-sm font-medium border bg-emerald-600/15 text-emerald-900 dark:text-emerald-200 border-emerald-500/40">Feed cache: <!-- -->ON</button></div><button type="button" class="min-h-[44px] px-3 py-1.5 rounded-lg text-sm border border-[var(--border)] text-[var(--muted)]">Reset</button></div><div class="panel min-w-0 w-full max-w-full overflow-hidden p-3" data-mini-flow="true"><div class="mb-2 flex flex-wrap items-center justify-between gap-2"><p class="text-xs font-semibold uppercase tracking-wide muted">Live topology · click any box to inspect</p><div class="flex items-center gap-1.5"><button type="button" class="btn btn-sm pointer-coarse:min-h-11" style="display:inline-flex;align-items:center;gap:0.35rem" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>Live traffic</button><button type="button" class="btn btn-sm pointer-coarse:min-h-11" style="display:inline-flex;align-items:center;gap:0.35rem"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-step-forward" aria-hidden="true"><path d="M10.029 4.285A2 2 0 0 0 7 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"></path><path d="M3 4v16"></path></svg>Step</button></div></div><div class="w-full max-w-full overflow-x-auto"><svg viewBox="0 0 568 204" width="568" height="204" role="img" aria-label="News feed publishing and hydration flow" class="block max-w-none" style="color:var(--text);min-width:540px;width:100%;height:auto"><title>News feed publishing and hydration flow</title><desc>Compares push, pull, and hybrid fanout models under normal posts vs 5M-follower celebrity posts.</desc><g><path d="M152,103 L168,103 Q174,103 174,97 L174,53 Q174,47 180,47 L196,47" fill="none" stroke="var(--ok)" stroke-width="2"></path><g transform="translate(174, 65)"><rect x="-19.6" y="-8" width="39.2" height="16" rx="3" fill="var(--surface)" stroke="var(--border)" stroke-width="0.75"></rect><text x="0" y="3" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="Inter Variable, Segoe UI, sans-serif">push</text></g></g><g><path d="M348,47 L396,47" fill="none" stroke="var(--ok)" stroke-width="2"></path><g transform="translate(372, 37)"><rect x="-40" y="-8" width="80" height="16" rx="3" fill="var(--surface)" stroke="var(--border)" stroke-width="0.75"></rect><text x="0" y="3" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="Inter Variable, Segoe UI, sans-serif">append IDs</text></g></g><g><path d="M471,74 L471,130" fill="none" stroke="var(--ok)" stroke-width="2"></path><g transform="translate(471, 92)"><rect x="-29.8" y="-8" width="59.6" height="16" rx="3" fill="var(--surface)" stroke="var(--border)" stroke-width="0.75"></rect><text x="0" y="3" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="Inter Variable, Segoe UI, sans-serif">hydrate</text></g></g><g><path d="M152,103 L268,103 Q274,103 274,109 L274,151 Q274,157 280,157 L396,157" fill="none" stroke="var(--warn-text)" stroke-width="2" stroke-dasharray="4 4"></path><g transform="translate(274, 120)"><rect x="-46.8" y="-8" width="93.6" height="16" rx="3" fill="var(--surface)" stroke="var(--border)" stroke-width="0.75"></rect><text x="0" y="3" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="Inter Variable, Segoe UI, sans-serif">pull on read</text></g></g><g style="cursor:pointer"><rect x="16" y="74" width="136" height="58" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.25"></rect><text x="84" y="99" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)" font-family="Inter Variable, Segoe UI, sans-serif">Author (400)</text><text x="84" y="115" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="JetBrains Mono Variable, monospace">POST /v1/me/feed</text></g><g style="cursor:pointer"><rect x="196" y="20" width="152" height="54" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.25"></rect><text x="272" y="43" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)" font-family="Inter Variable, Segoe UI, sans-serif">Fanout Workers</text><text x="272" y="59" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="JetBrains Mono Variable, monospace">400 ops</text></g><g style="cursor:pointer"><rect x="396" y="20" width="150" height="54" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.25"></rect><text x="471" y="43" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)" font-family="Inter Variable, Segoe UI, sans-serif">News Feed Cache</text><text x="471" y="59" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="JetBrains Mono Variable, monospace">&lt;post_id, user_id&gt;</text></g><g style="cursor:pointer"><rect x="396" y="130" width="150" height="54" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.25"></rect><text x="471" y="153" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)" font-family="Inter Variable, Segoe UI, sans-serif">Feed Reader</text><text x="471" y="169" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="JetBrains Mono Variable, monospace">18 ms p99</text></g></svg></div></div><div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm"><div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)]"><div class="text-xs text-[var(--muted)]">Write fanout ops</div><div class="font-semibold">400</div></div><div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)]"><div class="text-xs text-[var(--muted)]">Feed read p99</div><div class="font-semibold">18<!-- --> ms</div></div><div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)]"><div class="text-xs text-[var(--muted)]">Hotkey overload</div><div class="font-semibold">No</div></div></div><p class="text-sm text-[var(--muted)] m-0">Fanout-on-write delivers 18 ms reads for normal users — trigger a celebrity post to see where pure push breaks.</p></div><!--astro:end--></astro-island></div></section><section class="guide-step" aria-labelledby="guide-missions" id="missions" data-unit="part:system-design/news-feed#missions"><p class="guide-num"><span>4</span>Break it, fix it</p><h3 id="guide-missions" class="sr-only">Missions</h3><div class="mt-2"><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><astro-island uid="1knnd1" prefix="r54" component-url="/_astro/Missions.1QG6X7Um.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;slot&quot;:[0,&quot;missions&quot;],&quot;topicId&quot;:[0,&quot;system-design/news-feed&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;Missions&quot;,&quot;value&quot;:true}" await-children><section class="card missions" aria-labelledby="missions-news-feed" data-missions="system-design/news-feed"><div class="flex items-center justify-between gap-3"><h2 id="missions-news-feed" class="demo-title flex items-center gap-2 !text-[15px]">Missions</h2><p class="text-[13px] muted tabular-nums" aria-live="polite"><span data-testid="missions-done">0</span> of <!-- -->3<!-- --> done</p></div><div class="progress mt-2 !h-1" aria-hidden="true"><span style="transform:scaleX(0);transition:transform 260ms cubic-bezier(.22,1,.36,1)"></span></div><ol class="mt-3 grid gap-2.5"><li class="mission" data-mission="nf-hotkey" data-passed="false"><span class="mission-status" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="mission-kind mission-kind--break"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bug" aria-hidden="true"><path d="M12 20v-9"></path><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"></path><path d="M14.12 3.88 16 2"></path><path d="M21 21a4 4 0 0 0-3.81-4"></path><path d="M21 5a4 4 0 0 1-3.55 3.97"></path><path d="M22 13h-4"></path><path d="M3 21a4 4 0 0 1 3.81-4"></path><path d="M3 5a4 4 0 0 0 3.55 3.97"></path><path d="M6 13H2"></path><path d="m8 2 1.88 1.88"></path><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"></path></svg>Break it</span><span class="mission-title">1<!-- -->. <!-- -->Trigger a celebrity hotkey storm under pure push</span><span class="sr-only">(not yet)</span></p><p class="mt-1 text-[13.5px] leading-relaxed">Keep Fanout on write (push) selected and publish a 5M-follower celebrity post.</p><button type="button" class="mission-hint-btn" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>Hint</button></div></li><li class="mission" data-mission="nf-hybrid" data-passed="false"><span class="mission-status" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="mission-kind mission-kind--fix"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg>Fix it</span><span class="mission-title">2<!-- -->. <!-- -->Resolve the celebrity storm with hybrid fanout</span><span class="sr-only">(not yet)</span></p><p class="mt-1 text-[13.5px] leading-relaxed">Switch to Hybrid (push + celeb pull) with Celebrity post ACTIVE and Feed cache ON.</p><button type="button" class="mission-hint-btn" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>Hint</button></div></li><li class="mission" data-mission="nf-no-cache" data-passed="false"><span class="mission-status" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="mission-kind mission-kind--explore"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-compass" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path></svg>Explore</span><span class="mission-title">3<!-- -->. <!-- -->Measure feed hydration without the feed cache</span><span class="sr-only">(not yet)</span></p><p class="mt-1 text-[13.5px] leading-relaxed">Toggle Feed cache OFF and observe how read p99 latency spikes.</p><button type="button" class="mission-hint-btn" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>Hint</button></div></li></ol></section><!--astro:end--></astro-island></div></section></div></section><section class="playground" id="load" aria-labelledby="load-h"><div class="playground-head"><h2 id="load-h" class="flex items-center gap-2"><span class="icon-tile icon-tile--sm icon-tile--accent">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg>
+</span>Run it under load</h2><p class="text-[13.5px] muted">A system with traffic that never stops. Break it, then keep it alive. The numbers are made up for teaching.</p></div><astro-island uid="2ged7" prefix="r6" component-url="/_astro/LiveLoad._ujq_Vz1.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;system-design/news-feed&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;LiveLoad&quot;,&quot;value&quot;:true}" await-children><div class="live" data-live="system-design/news-feed"><p class="muted">Loading the simulation.</p></div><!--astro:end--></astro-island></section><div class="findbar xl:hidden" data-findbar><div class="find flex-1" data-find data-find-root="#lesson" data-find-mode="text" role="search"><span class="find-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 5H3" />
+  <path d="M10 12H3" />
+  <path d="M10 19H3" />
+  <circle cx="17" cy="15" r="3" />
+  <path d="m21 19-1.9-1.9" />
+</svg>
+</span><input type="search" class="find-input" placeholder="Find in this lesson" aria-label="Find in this lesson" autocomplete="off" spellcheck="false" enterkeyhint="search" data-find-input><span class="find-count" aria-live="polite" data-find-count></span><span class="find-nav"><button type="button" class="find-btn" aria-label="Previous match" title="Previous (Shift+Enter)" data-find-prev disabled>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m18 15-6-6-6 6" />
+</svg>
+</button><button type="button" class="find-btn" aria-label="Next match" title="Next (Enter)" data-find-next disabled>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</button></span></div><script type="module">var e=typeof CSS<`u`&&`highlights`in CSS,t=`script, style, noscript, svg, .tip, [data-find-skip], [data-find], .sr-only, template`;function n(e,n){let r=[];if(!n.length)return r;let i=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,{acceptNode:e=>e.parentElement?.closest(t)||!e.nodeValue?.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});for(let e=i.nextNode();e;e=i.nextNode()){let t=e.nodeValue.toLowerCase();for(let i of n){let n=t.indexOf(i);for(;n!==-1;){let a=new Range;a.setStart(e,n),a.setEnd(e,n+i.length),r.push(a),n=t.indexOf(i,n+i.length)}}}return r.sort((e,t)=>e.compareBoundaryPoints(Range.START_TO_START,t))}function r(t){if(!e)return;let n=CSS.highlights;if(!t||!t.ranges.length){n.delete(`sg-find`),n.delete(`sg-find-current`);return}let r=window.Highlight;n.set(`sg-find`,new r(...t.ranges));let i=t.ranges[t.current];i?n.set(`sg-find-current`,new r(i)):n.delete(`sg-find-current`)}function i(e){let t=e.startContainer.parentElement;if(!t)return;for(let e=t.closest(`details`);e;e=e.parentElement?.closest(`details`)??null)e.open||(e.open=!0);let n=e.getBoundingClientRect(),r=document.querySelector(`.site-header`)?.offsetHeight??0,i=document.querySelector(`[data-findbar]`),a=r+(i&&getComputedStyle(i).position===`sticky`&&i.offsetParent?i.offsetHeight:0),o=n.top+scrollY-a-Math.max(80,(innerHeight-a)*.3),s=matchMedia(`(prefers-reduced-motion: reduce)`).matches;scrollTo({top:o,behavior:s?`auto`:`smooth`})}for(let e of document.querySelectorAll(`[data-find]`)){let t=document.querySelector(e.dataset.findRoot),a=e.querySelector(`[data-find-input]`),o=e.querySelector(`[data-find-count]`),s=e.querySelector(`[data-find-prev]`),c=e.querySelector(`[data-find-next]`),l=e.dataset.findMode===`filter`;if(!t)continue;let u=null,d=0,f=l?[...t.querySelectorAll(`[data-filter-item]`)]:[],p=l?[...t.querySelectorAll(`[data-filter-group]`)]:[],m=l?t.querySelector(`[data-filter-empty]`):null,h=new Map(f.map(e=>[e,(e.dataset.filterText??e.textContent??``).toLowerCase()])),g=e=>{u&&u.ranges.length&&(u.current=(u.current+e+u.ranges.length)%u.ranges.length,r(u),i(u.ranges[u.current]),o.textContent=`${u.current+1} of ${u.ranges.length}`)},_=()=>{let e=a.value.trim().toLowerCase(),i=e.split(/\s+/).filter(e=>e.length>=(l?1:2));if(l){let e=0;for(let t of f){let n=!i.length||i.every(e=>h.get(t).includes(e));t.hidden=!n,n&&e++}for(let e of p)e.hidden=!!i.length&&!e.querySelector(`[data-filter-item]:not([hidden])`);m&&(m.hidden=e>0),o.textContent=i.length?`${e} of ${f.length}`:``,u={ranges:n(t,i).filter(e=>!e.startContainer.parentElement?.closest(`[hidden]`)),current:-1},r(u);return}if(!i.length){u=null,r(null),o.textContent=``,s.disabled=c.disabled=!0;return}let d=n(t,e.length>=2&&i.length>1?[e]:i);u={ranges:d,current:-1},s.disabled=c.disabled=d.length===0,o.textContent=d.length?`${d.length} found`:`No match`,r(u)};a.addEventListener(`input`,()=>{clearTimeout(d),d=window.setTimeout(_,l?60:140)}),a.addEventListener(`keydown`,e=>{e.key===`Enter`&&!l&&(e.preventDefault(),clearTimeout(d),u||_(),g(e.shiftKey?-1:1)),e.key===`Escape`&&(a.value=``,_())}),a.addEventListener(`search`,()=>{a.value||_()}),s?.addEventListener(`click`,()=>g(-1)),c?.addEventListener(`click`,()=>g(1)),a.addEventListener(`focus`,()=>{a.value&&_()})}</script><label class="sr-only" for="part-jump">Jump to part</label><select id="part-jump" class="part-jump" data-part-jump><option value="">Parts</option><option value="1">1. What it is and when you need it</option><option value="2">2. In plain English</option><option value="3">3. Key words</option><option value="4">4. The problem (the painful version)</option><option value="5">5. The solution, step by step</option><option value="6">6. How it really works</option><option value="7">7. Example and hand trace</option><option value="8">8. Try it yourself</option><option value="9">9. Common confusion</option><option value="10">10. Where it shows up in real projects</option><option value="11">11. Pitfalls and interview questions</option><option value="12">12. How to say it in an interview</option><option value="13">13. Practice exercise</option><option value="14">14. Flashcards and quick quiz</option><option value="15">15. Related topics</option></select></div><section class="part" data-part="1" id="part-1" aria-labelledby="part-1-h"><div class="mark-read-slot" data-pagefind-ignore=""><astro-island uid="1xe3UL" prefix="r55" component-url="/_astro/MarkRead.CpI-KrmY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,1],&quot;title&quot;:[0,&quot;What it is and when you need it&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkRead&quot;,&quot;value&quot;:true}" await-children><button type="button" class="mark-read" data-pagefind-ignore="" disabled="" aria-label="Mark as read, Part 1: What it is and when you need it"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg><span class="mark-read-text">Mark as read</span></button><!--astro:end--></astro-island></div><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <circle cx="12" cy="12" r="6" />
+  <circle cx="12" cy="12" r="2" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 1</span><h2 id="part-1-h">What it is and when you need it</h2></span></summary><div class="part-body prose" data-part-body><p class="text-lg"><strong>In one line:</strong> Build a 10M DAU news feed with hybrid push/pull fanout, lightweight cached post-ID lists, 5-layer caching, and CDN media delivery that stays fast even when 5M-follower celebrities post.</p><p><strong>When you need it:</strong> Whenever users publish posts and read a reverse-chronological home timeline aggregated from hundreds or thousands of followed accounts.</p></div></details></section><section class="part" data-part="2" id="part-2" aria-labelledby="part-2-h"><div class="mark-read-slot" data-pagefind-ignore=""><astro-island uid="Z2kJaLC" prefix="r26" component-url="/_astro/MarkRead.CpI-KrmY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,2],&quot;title&quot;:[0,&quot;In plain English&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkRead&quot;,&quot;value&quot;:true}" await-children><button type="button" class="mark-read" data-pagefind-ignore="" disabled="" aria-label="Mark as read, Part 2: In plain English"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg><span class="mark-read-text">Mark as read</span></button><!--astro:end--></astro-island></div><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 2</span><h2 id="part-2-h">In plain English</h2></span></summary><div class="part-body prose" data-part-body><p>Imagine a neighborhood newsletter club. When a neighbor with 50 friends writes a short update, slipping a copy into all 50 friends’ mailboxes right away (<span class="term" tabindex="0" data-term="fanout-on-write" aria-describedby="tip-fanout-on-write-nl06dp">fanout-on-write<span class="tip" role="tooltip" id="tip-fanout-on-write-nl06dp"><strong>Fanout-on-write (push model):</strong> Pre-computing followers’ news feeds at publish time by pushing the new post ID into each follower’s cache. Fast reads, but suffers celebrity hotkey storms.</span></span>) is fast and cheap. Whenever any friend walks outside and opens their mailbox, every recent note is already sitting there waiting to be read in milliseconds.</p><p>Now imagine the mayor — who has 5 million citizens following her — posts a one-line announcement. Trying to stuff 5 million mailboxes immediately jams the entire post office for hours and delays every ordinary neighbor’s mail. Instead, the post office hangs the mayor’s note on the town bulletin board (<span class="term" tabindex="0" data-term="fanout-on-read" aria-describedby="tip-fanout-on-read-196zxo">fanout-on-read<span class="tip" role="tooltip" id="tip-fanout-on-read-196zxo"><strong>Fanout-on-read (pull model):</strong> Assembling a user’s news feed on demand when they load the page. Avoids celebrity hotkey writes, at the cost of slower reads.</span></span>) so citizens glance at it only when they actually walk past. Combining mailboxes for normal neighbors with the bulletin board for mega-celebrities gives you <strong>hybrid fanout</strong>.</p><p><strong>Where this analogy breaks down:</strong> a real news feed never copies full multi-kilobyte posts or photos into every follower’s mailbox — it drops tiny <code>&lt;post_id, user_id&gt;</code> index cards into Redis and hydrates the actual post text, avatars, and CDN media only when you open the app.</p></div></details></section>
+<section class="part" data-part="3" id="part-3" aria-labelledby="part-3-h"><div class="mark-read-slot" data-pagefind-ignore=""><astro-island uid="1b5Ytw" prefix="r27" component-url="/_astro/MarkRead.CpI-KrmY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,3],&quot;title&quot;:[0,&quot;Key words&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkRead&quot;,&quot;value&quot;:true}" await-children><button type="button" class="mark-read" data-pagefind-ignore="" disabled="" aria-label="Mark as read, Part 3: Key words"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg><span class="mark-read-text">Mark as read</span></button><!--astro:end--></astro-island></div><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 3</span><h2 id="part-3-h">Key words</h2></span></summary><div class="part-body prose" data-part-body><dl class="not-prose grid gap-3 sm:grid-cols-2" data-keywords><div class="panel" data-keyword="fanout-on-write"><dt class="font-semibold">Fanout-on-write (push model)</dt><dd class="mt-1 text-[15px] leading-relaxed">Pre-computing followers’ news feeds at publish time by pushing the new post ID into each follower’s cache. Fast reads, but suffers celebrity hotkey storms.</dd></div><div class="panel" data-keyword="fanout-on-read"><dt class="font-semibold">Fanout-on-read (pull model)</dt><dd class="mt-1 text-[15px] leading-relaxed">Assembling a user’s news feed on demand when they load the page. Avoids celebrity hotkey writes, at the cost of slower reads.</dd></div><div class="panel" data-keyword="cache"><dt class="font-semibold">Cache</dt><dd class="mt-1 text-[15px] leading-relaxed">A small, fast store of answers that were expensive to get, kept so the next request for the same thing is answered quickly. A cache can hold out-of-date data, so it needs a rule for when to forget.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: A whiteboard of the most-asked answers next to the counter, so staff do not walk to the stock room each time.</span></dd></div><div class="panel" data-keyword="cdn"><dt class="font-semibold">CDN (content delivery network)</dt><dd class="mt-1 text-[15px] leading-relaxed">A network of servers in many places that keep copies of your static files (images, scripts, styles, video) and send each user the copy from the server closest to them. It also takes that traffic away from your own servers.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: Printed menus hung on street corners, so people do not walk to the shop only to read the menu.</span></dd></div><div class="panel" data-keyword="message-queue"><dt class="font-semibold">Message queue</dt><dd class="mt-1 text-[15px] leading-relaxed">A buffer between two parts of a system. Producers put messages in, and consumers take them out and do the work later. The two sides do not have to be up or fast at the same moment, and each can be scaled on its own.</dd><dd class="mt-2 flex gap-2 text-[13.5px] muted"><span class="mt-0.5 shrink-0">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span>Think of it as: The order tickets on a rail between the counter and the kitchen.</span></dd></div></dl><p class="mt-3 text-sm muted">Every underlined word on this page has a tooltip. Hover over it, or move to it with Tab. All terms are also on the <a href="/glossary/">Glossary</a> page.</p></div></details></section>
+<section class="part" data-part="4" id="part-4" aria-labelledby="part-4-h"><div class="mark-read-slot" data-pagefind-ignore=""><astro-island uid="Z1xUM7F" prefix="r29" component-url="/_astro/MarkRead.CpI-KrmY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,4],&quot;title&quot;:[0,&quot;The problem (the painful version)&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkRead&quot;,&quot;value&quot;:true}" await-children><button type="button" class="mark-read" data-pagefind-ignore="" disabled="" aria-label="Mark as read, Part 4: The problem (the painful version)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg><span class="mark-read-text">Mark as read</span></button><!--astro:end--></astro-island></div><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 20v-9" />
+  <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" />
+  <path d="M14.12 3.88 16 2" />
+  <path d="M21 21a4 4 0 0 0-3.81-4" />
+  <path d="M21 5a4 4 0 0 1-3.55 3.97" />
+  <path d="M22 13h-4" />
+  <path d="M3 21a4 4 0 0 1 3.81-4" />
+  <path d="M3 5a4 4 0 0 0 3.55 3.97" />
+  <path d="M6 13H2" />
+  <path d="m8 2 1.88 1.88" />
+  <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 4</span><h2 id="part-4-h">The problem (the painful version)</h2></span></summary><div class="part-body prose" data-part-body><p>Pure push (fanout-on-write) breaks on celebrities with millions of followers (the <strong>hotkey problem</strong>) and wastes CPU updating feeds of inactive users. Pure pull (fanout-on-read) avoids hotkeys, but querying and sorting posts from 500 friends on every home-screen refresh slows feed loads past 400 ms.</p><script>(function(){let e=(e,t,n)=>{let r=async()=>{await(await e())()},i=typeof t.value==`object`?t.value:void 0,a={rootMargin:i==null?void 0:i.rootMargin},o=new IntersectionObserver(e=>{for(let t of e)if(t.isIntersecting){o.disconnect(),r();break}},a);for(let e of n.children)o.observe(e)};(self.Astro||(self.Astro={})).visible=e,window.dispatchEvent(new Event(`astro:visible`))})();</script><astro-island uid="Z1hTFmh" prefix="r44" component-url="/_astro/Predict.DDB-6v0i.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;system-design/news-feed&quot;],&quot;n&quot;:[0,1],&quot;question&quot;:[0,&quot;Why do production social feeds use a HYBRID fanout model instead of pure push or pure pull?&quot;],&quot;options&quot;:[1,[[0,&quot;Push keeps reads fast (~20–30 ms) for normal users while pull prevents celebrity posts from stalling fanout workers&quot;],[0,&quot;Hybrid fanout eliminates the need for a database&quot;],[0,&quot;Hybrid fanout stores images inside Redis&quot;]]],&quot;answer&quot;:[0,0]}" ssr client="visible" opts="{&quot;name&quot;:&quot;Predict&quot;,&quot;value&quot;:true}" await-children><div class="not-prose predict" data-predict="1" data-answered="false"><p class="label flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-question-mark lucide-help-circle lucide-circle-help" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"></path><path d="M12 17h.01"></path></svg>Predict before you read on</p><p class="mt-1.5 font-semibold leading-snug" style="color:var(--text)">Why do production social feeds use a HYBRID fanout model instead of pure push or pure pull?</p><div class="mt-3 grid gap-2 sm:grid-cols-2" role="group" aria-label="Your prediction"><button type="button" class="btn predict-opt !h-auto justify-start py-2.5 text-left font-normal leading-snug  " aria-pressed="false"><span class="predict-mark" aria-hidden="true">A</span><span>Push keeps reads fast (~20–30 ms) for normal users while pull prevents celebrity posts from stalling fanout workers</span></button><button type="button" class="btn predict-opt !h-auto justify-start py-2.5 text-left font-normal leading-snug  " aria-pressed="false"><span class="predict-mark" aria-hidden="true">B</span><span>Hybrid fanout eliminates the need for a database</span></button><button type="button" class="btn predict-opt !h-auto justify-start py-2.5 text-left font-normal leading-snug  " aria-pressed="false"><span class="predict-mark" aria-hidden="true">C</span><span>Hybrid fanout stores images inside Redis</span></button></div><p class="mt-3 flex items-center gap-1.5 text-[13px] muted"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>The explanation opens after you choose.</p><div class="predict-why" hidden="" role="status"><div class="prose mt-1"><astro-slot><p>Hybrid combines fast pre-computed feeds for 99% of authors with on-demand read merging for high-follower celebrities.</p></astro-slot></div></div></div><!--astro:end--></astro-island></div></details></section>
+<section class="part" data-part="5" id="part-5" aria-labelledby="part-5-h"><div class="mark-read-slot" data-pagefind-ignore=""><astro-island uid="2cw1mf" prefix="r30" component-url="/_astro/MarkRead.CpI-KrmY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,5],&quot;title&quot;:[0,&quot;The solution, step by step&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkRead&quot;,&quot;value&quot;:true}" await-children><button type="button" class="mark-read" data-pagefind-ignore="" disabled="" aria-label="Mark as read, Part 5: The solution, step by step"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg><span class="mark-read-text">Mark as read</span></button><!--astro:end--></astro-island></div><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 5</span><h2 id="part-5-h">The solution, step by step</h2></span></summary><div class="part-body prose" data-part-body><p>Follow the 4-step interview framework:</p><ol>
+<li><strong>Step 1 — Scope:</strong> Mobile + web, <strong>10M DAU</strong>, up to 5,000 friends per user, reverse-chronological feed supporting text, images, and video.</li>
+<li><strong>Step 2 — High-level design (two flows):</strong>
+<ul>
+<li><strong>Feed publishing (<code>POST /v1/me/feed</code>):</strong> Web server (auth + rate limit) → Post Service (Post DB + Post Cache) → Fanout Service → News Feed Cache + Notification Service.</li>
+<li><strong>Feed retrieval (<code>GET /v1/me/feed</code>):</strong> Web server → News Feed Service → reads IDs from News Feed Cache → hydrates from User/Post caches + <span class="term" tabindex="0" data-term="cdn" aria-describedby="tip-cdn-85frn7">CDN<span class="tip" role="tooltip" id="tip-cdn-85frn7"><strong>CDN (content delivery network):</strong> A network of servers in many places that keep copies of your static files (images, scripts, styles, video) and send each user the copy from the server closest to them. It also takes that traffic away from your own servers.</span></span> media.</li>
+</ul>
+</li>
+<li><strong>Step 3 — Deep dive:</strong>
+<ul>
+<li><strong>Hybrid fanout:</strong> Graph DB fetches friend IDs → User Cache filters muted/blocked users → Message Queue decouples Fanout Workers → append <code>&lt;post_id, user_id&gt;</code> (capped list) to News Feed Cache. Celebrities skip push and are merged on read.</li>
+<li><strong>5-layer cache:</strong> News Feed (IDs), Content (hot/normal posts), Social Graph, Action (likes/replies), and Counters.</li>
+</ul>
+</li>
+<li><strong>Step 4 — Wrap-up:</strong> Stateless web tier, database sharding/read replicas, multi-region CDN for media, and monitoring feed refresh p99 and fanout queue lag.</li>
+</ol></div></details></section>
+<section class="part" data-part="6" id="part-6" aria-labelledby="part-6-h"><div class="mark-read-slot" data-pagefind-ignore=""><astro-island uid="Z2ilnV1" prefix="r32" component-url="/_astro/MarkRead.CpI-KrmY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,6],&quot;title&quot;:[0,&quot;How it really works&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkRead&quot;,&quot;value&quot;:true}" await-children><button type="button" class="mark-read" data-pagefind-ignore="" disabled="" aria-label="Mark as read, Part 6: How it really works"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg><span class="mark-read-text">Mark as read</span></button><!--astro:end--></astro-island></div><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 10.27 7 3.34" />
+  <path d="m11 13.73-4 6.93" />
+  <path d="M12 22v-2" />
+  <path d="M12 2v2" />
+  <path d="M14 12h8" />
+  <path d="m17 20.66-1-1.73" />
+  <path d="m17 3.34-1 1.73" />
+  <path d="M2 12h2" />
+  <path d="m20.66 17-1.73-1" />
+  <path d="m20.66 7-1.73 1" />
+  <path d="m3.34 17 1.73-1" />
+  <path d="m3.34 7 1.73 1" />
+  <circle cx="12" cy="12" r="2" />
+  <circle cx="12" cy="12" r="8" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 6</span><h2 id="part-6-h">How it really works</h2></span></summary><div class="part-body prose" data-part-body><figure class="mermaid-wrap" data-mermaid-figure><pre class="mermaid" data-src="flowchart LR
+A[&quot;Author POST /v1/me/feed&quot;] --> PS[&quot;Post Service<br/>(DB + Cache)&quot;]
+PS --> FO[&quot;Fanout Service<br/>(Graph DB + Queue)&quot;]
+FO -->|&quot;normal users (push)&quot;| FC[&quot;News Feed Cache<br/>(post_id, user_id)&quot;]
+FC --> NS[&quot;News Feed Service<br/>(Hydrate + Celeb Pull)&quot;]
+NS --> U[&quot;Reader GET /v1/me/feed&quot;]" aria-hidden="true">flowchart LR
+A[&quot;Author POST /v1/me/feed&quot;] --&gt; PS[&quot;Post Service&lt;br/&gt;(DB + Cache)&quot;]
+PS --&gt; FO[&quot;Fanout Service&lt;br/&gt;(Graph DB + Queue)&quot;]
+FO --&gt;|&quot;normal users (push)&quot;| FC[&quot;News Feed Cache&lt;br/&gt;(post_id, user_id)&quot;]
+FC --&gt; NS[&quot;News Feed Service&lt;br/&gt;(Hydrate + Celeb Pull)&quot;]
+NS --&gt; U[&quot;Reader GET /v1/me/feed&quot;]</pre><figcaption class="mt-2 text-sm muted">Hybrid publishing and retrieval flow: push for normal authors, on-demand pull merge for celebrities.</figcaption></figure><script type="module" src="/_astro/Mermaid.astro_astro_type_script_index_0_lang.DhFEHiPJ.js"></script><astro-island uid="Zg1Uyc" prefix="r45" component-url="/_astro/Predict.DDB-6v0i.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;system-design/news-feed&quot;],&quot;n&quot;:[0,2],&quot;question&quot;:[0,&quot;Why does News Feed Cache store only &lt;post_id, user_id&gt; pairs instead of full post objects?&quot;],&quot;options&quot;:[1,[[0,&quot;To keep RAM usage small and avoid duplicating post text/images across thousands of follower caches&quot;],[0,&quot;Because Redis lists cannot store JSON strings&quot;],[0,&quot;So browsers can query Graph DB directly&quot;]]],&quot;answer&quot;:[0,0]}" ssr client="visible" opts="{&quot;name&quot;:&quot;Predict&quot;,&quot;value&quot;:true}" await-children><div class="not-prose predict" data-predict="2" data-answered="false"><p class="label flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-question-mark lucide-help-circle lucide-circle-help" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"></path><path d="M12 17h.01"></path></svg>Predict before you read on</p><p class="mt-1.5 font-semibold leading-snug" style="color:var(--text)">Why does News Feed Cache store only &lt;post_id, user_id&gt; pairs instead of full post objects?</p><div class="mt-3 grid gap-2 sm:grid-cols-2" role="group" aria-label="Your prediction"><button type="button" class="btn predict-opt !h-auto justify-start py-2.5 text-left font-normal leading-snug  " aria-pressed="false"><span class="predict-mark" aria-hidden="true">A</span><span>To keep RAM usage small and avoid duplicating post text/images across thousands of follower caches</span></button><button type="button" class="btn predict-opt !h-auto justify-start py-2.5 text-left font-normal leading-snug  " aria-pressed="false"><span class="predict-mark" aria-hidden="true">B</span><span>Because Redis lists cannot store JSON strings</span></button><button type="button" class="btn predict-opt !h-auto justify-start py-2.5 text-left font-normal leading-snug  " aria-pressed="false"><span class="predict-mark" aria-hidden="true">C</span><span>So browsers can query Graph DB directly</span></button></div><p class="mt-3 flex items-center gap-1.5 text-[13px] muted"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>The explanation opens after you choose.</p><div class="predict-why" hidden="" role="status"><div class="prose mt-1"><astro-slot><p>Storing compact IDs lets millions of user timelines fit in RAM; full content is fetched once from Post/User caches during hydration.</p></astro-slot></div></div></div><!--astro:end--></astro-island></div></details></section>
+<section class="part" data-part="7" id="part-7" aria-labelledby="part-7-h"><div class="mark-read-slot" data-pagefind-ignore=""><astro-island uid="2dKIwz" prefix="r33" component-url="/_astro/MarkRead.CpI-KrmY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,7],&quot;title&quot;:[0,&quot;Example and hand trace&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkRead&quot;,&quot;value&quot;:true}" await-children><button type="button" class="mark-read" data-pagefind-ignore="" disabled="" aria-label="Mark as read, Part 7: Example and hand trace"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg><span class="mark-read-text">Mark as read</span></button><!--astro:end--></astro-island></div><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m16 18 6-6-6-6" />
+  <path d="m8 6-6 6 6 6" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 7</span><h2 id="part-7-h">Example and hand trace</h2></span></summary><div class="part-body prose" data-part-body><astro-island uid="Z1W6CjT" prefix="r41" component-url="/_astro/TraceStepper.B1u5jG__.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;steps&quot;:[1,[[0,{&quot;code&quot;:[0,&quot;var postId = await postService.SaveAsync(authorId, content);&quot;],&quot;note&quot;:[0,&quot;Persist the new post in Post DB and Post Cache.&quot;],&quot;vars&quot;:[0,{&quot;authorId&quot;:[0,&quot;u-42&quot;],&quot;postId&quot;:[0,&quot;p-9012&quot;],&quot;followers&quot;:[0,&quot;400&quot;]}]}],[0,{&quot;code&quot;:[0,&quot;if (followerCount &lt; CelebrityThreshold) await fanoutQueue.EnqueueAsync(postId, friendIds);&quot;],&quot;note&quot;:[0,&quot;Hybrid fanout: push normal users to fanout workers; skip push for 5M-follower celebrities.&quot;],&quot;vars&quot;:[0,{&quot;mode&quot;:[0,&quot;hybrid-push&quot;],&quot;pushedTo&quot;:[0,&quot;400&quot;]}]}],[0,{&quot;code&quot;:[0,&quot;foreach (var fid in friendIds) feedCache.Prepend(fid, postId);&quot;],&quot;note&quot;:[0,&quot;Store only lightweight &lt;post_id, user_id&gt; pairs in News Feed Cache to keep memory small.&quot;],&quot;vars&quot;:[0,{&quot;cachedEntry&quot;:[0,&quot;p-9012:u-42&quot;],&quot;capPerUser&quot;:[0,&quot;500&quot;]}]}],[0,{&quot;code&quot;:[0,&quot;var ids = feedCache.Get(viewerId).Concat(PullFollowedCelebrities(viewerId));&quot;],&quot;note&quot;:[0,&quot;On GET /v1/me/feed, merge pre-computed IDs with on-demand celebrity posts, then hydrate from User/Post caches.&quot;],&quot;vars&quot;:[0,{&quot;readP99Ms&quot;:[0,&quot;28&quot;],&quot;hydrated&quot;:[0,&quot;true&quot;]}]}]]]}" ssr client="visible" opts="{&quot;name&quot;:&quot;TraceStepper&quot;,&quot;value&quot;:true}" await-children><div class="not-prose card demo" data-trace="true"><div class="demo-head"><p class="demo-title"></p><div class="flex gap-1.5"><button class="btn text-sm" disabled="" aria-label="Back to the first step">⏮</button><button class="btn text-sm" disabled="" data-testid="trace-prev">◀ Back</button><button class="btn btn-primary text-sm" data-testid="trace-next">Next ▶</button></div></div><div class="flex items-center gap-3"><p class="shrink-0 text-sm muted tabular-nums">Step <!-- -->1<!-- --> of <!-- -->4</p><div class="h-1 flex-1 overflow-hidden rounded-full" style="background:var(--surface-2)" aria-hidden="true"><div class="h-full origin-left rounded-full transition-transform duration-300" style="background:var(--color-brand-500);transform:scaleX(0.25);transition-timing-function:var(--ease-out)"></div></div></div><pre class="overflow-x-auto rounded-md p-3 font-mono text-sm leading-6" tabindex="0" aria-label="Code for this step" style="background:var(--surface-2)"><code class="reveal block">var postId = await postService.SaveAsync(authorId, content);</code></pre><p class="reveal" aria-live="polite">Persist the new post in Post DB and Post Cache.</p><div class="panel py-2"><table class="w-full text-sm"><thead><tr class="muted"><th class="py-1 text-left font-semibold" scope="col">Name</th><th class="py-1 text-left font-semibold" scope="col">Value now</th></tr></thead><tbody><tr class="border-t" style="border-color:var(--border)"><td class="py-1.5 pr-3 font-mono">authorId</td><td class="py-1.5 font-mono"><span class="">u-42</span></td></tr><tr class="border-t" style="border-color:var(--border)"><td class="py-1.5 pr-3 font-mono">postId</td><td class="py-1.5 font-mono"><span class="">p-9012</span></td></tr><tr class="border-t" style="border-color:var(--border)"><td class="py-1.5 pr-3 font-mono">followers</td><td class="py-1.5 font-mono"><span class="">400</span></td></tr></tbody></table></div></div><!--astro:end--></astro-island><figure class="code-window not-prose my-5" data-tested-code="examples/csharp/src/StackGuru.SystemDesign/ClassicDesigns/NewsFeedExample.cs"><div class="code-head"><img src="/icons/brands/c-sharp.svg" alt="" width="14" height="14" class="brand"><span class="code-file" title="examples/csharp/src/StackGuru.SystemDesign/ClassicDesigns/NewsFeedExample.cs">NewsFeedExample.cs</span><span class="code-lang">C#</span><button type="button" class="code-copy" data-copy-code aria-label="Copy NewsFeedExample.cs">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+<span data-copy-label>Copy</span></button></div><pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="csharp"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> StackGuru</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Examples</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">SystemDesign</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> sealed</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> record</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FeedPost</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">long</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> PostId</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">long</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AuthorId</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">string</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Content</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/// &#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">summary</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">></span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/// Hybrid news-feed fanout: pushes normal authors' post IDs into followers' caches,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/// while merging celebrity posts on read to prevent hotkey storms.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/// &#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">summary</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">></span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> sealed</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HybridNewsFeedService</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> int</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> _celebrityThreshold</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Dictionary</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">long</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">HashSet</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">long</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>> </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">_followers</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Dictionary</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">long</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">HashSet</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">long</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>> </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">_following</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Dictionary</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">long</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">List</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">long</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>> </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">_feedCache</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Dictionary</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">long</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">List</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">FeedPost</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>> </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">_authorPosts</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> int</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> PushOperations</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HybridNewsFeedService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">int</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> celebrityThreshold</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 1000</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> _celebrityThreshold </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> celebrityThreshold;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Follow</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">long</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> followerId</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">long</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> authorId</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">_followers.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">TryGetValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(authorId, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">out</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> var</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> f</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) _followers[authorId] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> f </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        f.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Add</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(followerId);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">_following.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">TryGetValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(followerId, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">out</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> var</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> fl</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) _following[followerId] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fl </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        fl.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Add</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(authorId);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Publish</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">FeedPost</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> post</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">_authorPosts.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">TryGetValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(post.AuthorId, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">out</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> var</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> list</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) _authorPosts[post.AuthorId] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> list </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        list.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Add</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(post);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">_followers.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">TryGetValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(post.AuthorId, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">out</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> var</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> followers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (followers.Count </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">>=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> _celebrityThreshold) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Celebrity: pull on read</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        foreach</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">var</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> fid</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> in</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> followers)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">            if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">_feedCache.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">TryGetValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(fid, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">out</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> var</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> cache</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) _feedCache[fid] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> cache </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            cache.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Add</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(post.PostId);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            PushOperations</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">++</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> IReadOnlyList</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">long</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">> </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">GetFeedPostIds</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">long</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> viewerId</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        var</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ids</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HashSet</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">long</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>(_feedCache.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">GetValueOrDefault</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(viewerId) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> []);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        foreach</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">var</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> authorId</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> in</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> _following.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">GetValueOrDefault</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(viewerId) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [])</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">            var</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> isCelebrity</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (_followers.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">GetValueOrDefault</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(authorId)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.Count </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">>=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> _celebrityThreshold;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">            if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">isCelebrity) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">continue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">            foreach</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">var</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> p</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> in</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> _authorPosts.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">GetValueOrDefault</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(authorId) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [])</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">                ids.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Add</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(p.PostId);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ids.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">OrderByDescending</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> id).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ToList</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre><figcaption class="code-foot">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg>
+<span class="[overflow-wrap:anywhere]">Tested by <code></code> · <code>examples/csharp/src/StackGuru.SystemDesign/ClassicDesigns/NewsFeedExample.cs</code></span></figcaption></figure></div></details></section>
+<section class="part" data-part="8" id="part-8" aria-labelledby="part-8-h"><div class="mark-read-slot" data-pagefind-ignore=""><astro-island uid="Z1VWXJm" prefix="r34" component-url="/_astro/MarkRead.CpI-KrmY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,8],&quot;title&quot;:[0,&quot;Try it yourself&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkRead&quot;,&quot;value&quot;:true}" await-children><button type="button" class="mark-read" data-pagefind-ignore="" disabled="" aria-label="Mark as read, Part 8: Try it yourself"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg><span class="mark-read-text">Mark as read</span></button><!--astro:end--></astro-island></div><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 8</span><h2 id="part-8-h">Try it yourself</h2></span></summary><div class="part-body prose" data-part-body><p>In the simulator above, keep <strong>Fanout on write (push)</strong> selected and click <strong>Publish celebrity post (5M)</strong> to trigger a hotkey storm (5,000,000 fanout ops). Switch to <strong>Fanout on read (pull)</strong> to see reads slow to 420 ms, then pick <strong>Hybrid (push + celeb pull)</strong> to get 28 ms reads with zero hotkey overload.</p></div></details></section>
+<section class="part" data-part="9" id="part-9" aria-labelledby="part-9-h"><div class="mark-read-slot" data-pagefind-ignore=""><astro-island uid="IEQfh" prefix="r35" component-url="/_astro/MarkRead.CpI-KrmY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,9],&quot;title&quot;:[0,&quot;Common confusion&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkRead&quot;,&quot;value&quot;:true}" await-children><button type="button" class="mark-read" data-pagefind-ignore="" disabled="" aria-label="Mark as read, Part 9: Common confusion"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg><span class="mark-read-text">Mark as read</span></button><!--astro:end--></astro-island></div><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 3h5v5" />
+  <path d="M8 3H3v5" />
+  <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+  <path d="m15 9 6-6" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 9</span><h2 id="part-9-h">Common confusion</h2></span></summary><div class="part-body prose" data-part-body><div class="card not-prose my-4 !p-0 overflow-hidden" data-confusion><div class="flex items-center gap-3 border-b px-5 py-3.5" style="border-color: var(--border)"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 3h5v5" />
+  <path d="M8 3H3v5" />
+  <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+  <path d="m15 9 6-6" />
+</svg>
+</span><p class="font-semibold" style="color: var(--text)">Fanout-on-write (Push) <span class="muted font-normal">vs</span> Fanout-on-read (Pull)</p></div><div class="overflow-x-auto"><table class="confusion-table w-full text-sm"><thead><tr><th scope="col">Question</th><th scope="col">Fanout-on-write (Push)</th><th scope="col">Fanout-on-read (Pull)</th></tr></thead><tbody><tr><th scope="row">When feed is built</th><td>Pre-computed at publish time</td><td>Computed on demand when user loads feed</td></tr><tr><th scope="row">Read latency</th><td>Very fast (~18 ms from cache)</td><td>Slower (~400+ ms merging friends)</td></tr><tr><th scope="row">Celebrity hotkey risk</th><td>High (millions of writes per post)</td><td>None (1 write per post)</td></tr></tbody></table></div></div></div></details></section>
+<section class="part" data-part="10" id="part-10" aria-labelledby="part-10-h"><div class="mark-read-slot" data-pagefind-ignore=""><astro-island uid="Z1KEg96" prefix="r36" component-url="/_astro/MarkRead.CpI-KrmY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,10],&quot;title&quot;:[0,&quot;Where it shows up in real projects&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkRead&quot;,&quot;value&quot;:true}" await-children><button type="button" class="mark-read" data-pagefind-ignore="" disabled="" aria-label="Mark as read, Part 10: Where it shows up in real projects"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg><span class="mark-read-text">Mark as read</span></button><!--astro:end--></astro-island></div><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 12h.01" />
+  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+  <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+  <rect width="20" height="14" x="2" y="6" rx="2" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 10</span><h2 id="part-10-h">Where it shows up in real projects</h2></span></summary><div class="part-body prose" data-part-body><ul>
+<li><strong>X / Twitter &amp; Instagram:</strong> Classic hybrid fanout where normal accounts push into Redis timeline lists and mega-accounts merge at read time.</li>
+<li><strong>Activity streams (GitHub, LinkedIn):</strong> Lightweight ID lists hydrated from separate entity caches and CDN media.</li>
+</ul></div></details></section>
+<section class="part" data-part="11" id="part-11" aria-labelledby="part-11-h"><div class="mark-read-slot" data-pagefind-ignore=""><astro-island uid="ZBEo0F" prefix="r37" component-url="/_astro/MarkRead.CpI-KrmY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,11],&quot;title&quot;:[0,&quot;Pitfalls and interview questions&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkRead&quot;,&quot;value&quot;:true}" await-children><button type="button" class="mark-read" data-pagefind-ignore="" disabled="" aria-label="Mark as read, Part 11: Pitfalls and interview questions"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg><span class="mark-read-text">Mark as read</span></button><!--astro:end--></astro-island></div><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 11</span><h2 id="part-11-h">Pitfalls and interview questions</h2></span></summary><div class="part-body prose" data-part-body><ul>
+<li><strong>Dormant users wasting fanout CPU:</strong> Skip push fanout for users who haven’t logged in for 30+ days; rebuild their feed on read when they return.</li>
+<li><strong>Unbounded feed lists:</strong> Always cap cached timeline length (e.g., newest 500–800 IDs) and fall back to DB pagination only if a user scrolls deeper.</li>
+</ul></div></details></section>
+<section class="part" data-part="12" id="part-12" aria-labelledby="part-12-h"><div class="mark-read-slot" data-pagefind-ignore=""><astro-island uid="1kqDmy" prefix="r38" component-url="/_astro/MarkRead.CpI-KrmY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,12],&quot;title&quot;:[0,&quot;How to say it in an interview&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkRead&quot;,&quot;value&quot;:true}" await-children><button type="button" class="mark-read" data-pagefind-ignore="" disabled="" aria-label="Mark as read, Part 12: How to say it in an interview"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg><span class="mark-read-text">Mark as read</span></button><!--astro:end--></astro-island></div><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 19v3" />
+  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+  <rect x="9" y="2" width="6" height="13" rx="3" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 12</span><h2 id="part-12-h">How to say it in an interview</h2></span></summary><div class="part-body prose" data-part-body><p><strong>30-second answer</strong></p><blockquote>
+<p>“I split a 10M DAU news feed into publishing and retrieval flows. Publishing saves the post, checks follower count, and uses hybrid fanout — pushing compact <code>&lt;post_id, user_id&gt;</code> pairs via a message queue into followers’ Redis feed caches for normal users while skipping push for celebrities to avoid the hotkey problem. Retrieval reads the cached IDs, merges followed celebrities on demand, and hydrates full objects from User/Post caches with media served from a CDN.”</p>
+</blockquote><p><strong>2-minute answer</strong></p><blockquote>
+<p>“A 10M DAU reverse-chronological news feed separates feed publishing from feed retrieval. When a user posts, authenticated rate-limited web servers persist the post via Post Service and trigger Fanout Service. Pure fanout-on-write stalls on 5M-follower celebrities (the hotkey problem) and wastes CPU on dormant users, while pure fanout-on-read makes every refresh scan hundreds of friends slowly. Hybrid fanout pushes compact <code>&lt;post_id, user_id&gt;</code> pairs through a message queue into followers’ capped Redis feed lists for normal accounts, while celebrities are pulled on demand at read time. On GET /v1/me/feed, News Feed Service merges cached IDs with followed celebrity posts and hydrates full objects across a 5-layer cache (News Feed, Content, Social Graph, Action, Counters) plus CDN media.”</p>
+</blockquote><astro-island uid="TLr42" prefix="r42" component-url="/_astro/SpeakTimer.B-Ie0Ls3.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="visible" opts="{&quot;name&quot;:&quot;SpeakTimer&quot;,&quot;value&quot;:true}" await-children><div class="not-prose my-3 flex flex-wrap items-center gap-2"><button class="btn">Start 30-second timer</button><button class="btn">Start 2-minute timer</button></div><!--astro:end--></astro-island><astro-island uid="2hYTQ3" prefix="r43" component-url="/_astro/SelfCheck.CWzccvsI.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;system-design/news-feed&quot;],&quot;items&quot;:[1,[[0,&quot;I can compare push, pull, and hybrid fanout and explain the celebrity hotkey problem.&quot;],[0,&quot;I can explain why News Feed Cache stores only IDs and hydrates from User/Post caches.&quot;],[0,&quot;I can name the 5 cache layers in a news feed architecture.&quot;]]]}" ssr client="visible" opts="{&quot;name&quot;:&quot;SelfCheck&quot;,&quot;value&quot;:true}" await-children><ul class="not-prose space-y-2" data-selfcheck="true"><li><label class="flex items-start gap-2"><input type="checkbox" class="mt-1.5"/><span>I can compare push, pull, and hybrid fanout and explain the celebrity hotkey problem.</span></label></li><li><label class="flex items-start gap-2"><input type="checkbox" class="mt-1.5"/><span>I can explain why News Feed Cache stores only IDs and hydrates from User/Post caches.</span></label></li><li><label class="flex items-start gap-2"><input type="checkbox" class="mt-1.5"/><span>I can name the 5 cache layers in a news feed architecture.</span></label></li></ul><!--astro:end--></astro-island></div></details></section>
+<section class="part" data-part="13" id="part-13" aria-labelledby="part-13-h"><div class="mark-read-slot" data-pagefind-ignore=""><astro-island uid="2kS7An" prefix="r40" component-url="/_astro/MarkRead.CpI-KrmY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,13],&quot;title&quot;:[0,&quot;Practice exercise&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkRead&quot;,&quot;value&quot;:true}" await-children><button type="button" class="mark-read" data-pagefind-ignore="" disabled="" aria-label="Mark as read, Part 13: Practice exercise"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg><span class="mark-read-text">Mark as read</span></button><!--astro:end--></astro-island></div><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" />
+  <path d="m2.5 21.5 1.4-1.4" />
+  <path d="m20.1 3.9 1.4-1.4" />
+  <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" />
+  <path d="m9.6 14.4 4.8-4.8" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 13</span><h2 id="part-13-h">Practice exercise</h2></span></summary><div class="part-body prose" data-part-body><div data-exercise><div class="not-prose my-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]"><div class="panel flex items-start gap-3"><span class="muted mt-0.5">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />
+</svg>
+</span><div class="min-w-0"><p class="label">Folder</p><code class="text-[13px] [overflow-wrap:anywhere]" style="color: var(--text)">exercises/csharp/StackGuru.Exercises/SystemDesign/NewsFeed/FanoutRouterExercise.cs</code></div></div><div class="panel flex items-start gap-3"><span class="muted mt-0.5">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m7 11 2-2-2-2" />
+  <path d="M11 13h4" />
+  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="label">Run the tests (they fail until you finish)</p><code class="text-[13px] [overflow-wrap:anywhere]" style="color: var(--text)">dotnet test exercises/csharp --filter BatchE2ExerciseTests</code></div><button type="button" class="btn btn-sm shrink-0" data-copy="dotnet test exercises/csharp --filter BatchE2ExerciseTests" aria-label="Copy the test command">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+<span data-copy-label>Copy</span></button></div></div><p class="muted">Try for at least 15 minutes before opening a hint. Open them in order.</p><div class="hint-list not-prose my-3"><details data-hint="1"><summary><span class="hint-n" aria-hidden="true">1</span><span><span class="sr-only">Hint 1: </span>A question</span><span class="ml-auto muted" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg>
+</span></summary><p>Hybrid fanout uses push for normal users and pull for celebrities.</p></details><details data-hint="2"><summary><span class="hint-n" aria-hidden="true">2</span><span><span class="sr-only">Hint 2: </span>The concept</span><span class="ml-auto muted" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg>
+</span></summary><p>Compare followerCount against celebrityThreshold.</p></details><details data-hint="3"><summary><span class="hint-n" aria-hidden="true">3</span><span><span class="sr-only">Hint 3: </span>The shape of the answer</span><span class="ml-auto muted" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg>
+</span></summary><p>If followerCount &gt;= celebrityThreshold, return &quot;pull&quot;.</p></details><details data-hint="4"><summary><span class="hint-n" aria-hidden="true">4</span><span><span class="sr-only">Hint 4: </span>A tiny example on a different problem</span><span class="ml-auto muted" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg>
+</span></summary><p>Otherwise return &quot;push&quot;: followerCount &gt;= celebrityThreshold ? &quot;pull&quot; : &quot;push&quot;.</p></details></div><h3>Think about</h3><ul><li>What happens when a user edits or deletes a post that was already pushed into 500 followers’ feed caches?</li></ul><astro-island uid="ZUJiEc" prefix="r39" component-url="/_astro/ExerciseSolved.zIM70hUH.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;ExerciseSolved&quot;,&quot;value&quot;:true}" await-children><div class="panel not-prose my-4 flex flex-wrap items-center gap-3" data-solved-panel="true" data-pagefind-ignore=""><p class="min-w-0 flex-1 text-[14px]" style="color:var(--text-2)">Passed all the tests on your own machine? Tick it so the tracker knows. The site cannot see your editor.</p><button type="button" class="btn btn-primary pointer-coarse:min-h-11" disabled="" aria-label="I solved it"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>I solved it</button></div><!--astro:end--></astro-island></div></div></details></section><section class="part drill" id="interview-drill" aria-labelledby="drill-h"><div class="drill-head"><h2 id="drill-h" class="flex items-center gap-2"><span class="icon-tile icon-tile--sm icon-tile--accent">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 19v3" />
+  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+  <rect x="9" y="2" width="6" height="13" rx="3" />
+</svg>
+</span>Interview drill</h2><p><strong>The hard part of this question.</strong> Deciding who does the work: the writer (copy to all followers) or the reader (collect when opening).</p></div><h3>Do not mix it up with</h3><ul class="drill-list"><li><a href="/topics/system-design/chat/">Design a chat system</a><span>Chat sends one message to a few known people, in order. A feed ranks posts from many people.</span></li><li><a href="/topics/system-design/notifications/">Design a notification system</a><span>A feed waits until you open it. A notification comes to you.</span></li><li><a href="/topics/system-design/leaderboard/">Design a real-time leaderboard</a><span>Everyone sees the same ranking there. Here everyone has their own.</span></li></ul><h3>Ask first</h3><ul class="drill-plain"><li>Newest first, or ranked?</li><li>How many people does someone follow, and how many followers has the biggest account?</li><li>How soon must a post appear?</li><li>Photos and videos?</li></ul><h3>Numbers to say out loud</h3><ul class="drill-plain"><li>10M users × 2 posts = 20M a day, about 230 a second. × 200 followers = about 46,000 copies a second.</li><li>One post of an account with 5M followers = 5M copies, almost two minutes of all that work.</li><li>500 entries × 16 bytes × 10M users = 80 GB of feed lists. Ids only, never whole posts.</li></ul><p class="text-[13.5px] muted">The inputs are assumptions. Agree on them with the interviewer first.</p><h3>API</h3><dl class="drill-table"><div><dt><code>POST /posts</code></dt><dd>201 with the post id</dd></div><div><dt><code>GET /feed?cursor=…&amp;limit=20</code></dt><dd>posts and the next cursor</dd></div></dl><h3>Data</h3><dl class="drill-table"><div><dt>posts (key: postId)</dt><dd>author, text, media links, time</dd></div><div><dt>follows</dt><dd>follower and followed, readable in both directions</dd></div><div><dt>feed lists (Redis, per user)</dt><dd>the newest few hundred post ids with their score</dd></div></dl><h3>The interviewer pushes back</h3><p class="muted text-[14.5px]">Answer out loud first, then open it.</p><div class="drill-push"><details><summary>Why a cursor and not page numbers?</summary><p>New posts arrive at the top while I scroll, so page 2 would repeat items from page 1. A cursor says &quot;older than this post&quot; and stays correct.</p></details><details><summary>Somebody deletes a post that is in five million lists.</summary><p>I do not clean the lists. The lists hold ids, and when a feed is opened, deleted or hidden posts are dropped. Cleaning can happen later, or never.</p></details><details><summary>I follow someone new. Where are the old posts?</summary><p>I merge the last posts of that person into my list in the background. When I unfollow, I filter them at read time.</p></details><details><summary>A user has not opened the app for a year.</summary><p>I do not copy posts for inactive people. When they return, I build the feed by reading once.</p></details></div><h3>Other questions this lesson helps with</h3><ul class="drill-list"><li><strong>Design Twitter or X</strong><span>Fan-out with famous accounts, plus search over fresh posts.</span></li><li><strong>Design Instagram</strong><span>A feed where the photos are the heavy part: upload straight to storage, make several sizes, serve from the edge.</span></li><li><strong>Design TikTok</strong><span>Ranking for each person, and loading the next video before the thumb moves.</span></li></ul></section><section class="part" data-part="14" id="part-14" aria-labelledby="part-14-h"><div class="mark-read-slot" data-pagefind-ignore=""><astro-island uid="1RpqY1" prefix="r56" component-url="/_astro/MarkRead.CpI-KrmY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,14],&quot;title&quot;:[0,&quot;Flashcards and quick quiz&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkRead&quot;,&quot;value&quot;:true}" await-children><button type="button" class="mark-read" data-pagefind-ignore="" disabled="" aria-label="Mark as read, Part 14: Flashcards and quick quiz"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg><span class="mark-read-text">Mark as read</span></button><!--astro:end--></astro-island></div><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 14</span><h2 id="part-14-h">Flashcards and quick quiz</h2></span></summary><div class="part-body prose" data-part-body><astro-island uid="25bFkE" prefix="r7" component-url="/_astro/Flashcards.BJ8LfeVq.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;system-design/news-feed&quot;],&quot;topicTitle&quot;:[0,&quot;Design a news feed&quot;],&quot;cards&quot;:[1,[[0,{&quot;q&quot;:[0,&quot;Compare fanout-on-write (push) vs fanout-on-read (pull).&quot;],&quot;a&quot;:[0,&quot;Push pre-computes followers&#39; feeds on publish (very fast reads, but causes celebrity hotkey storms and wastes work on inactive users). Pull builds the feed on demand (no hotkey storm, but slower reads).&quot;]}],[0,{&quot;q&quot;:[0,&quot;How does hybrid fanout solve the celebrity hotkey problem?&quot;],&quot;a&quot;:[0,&quot;Use fanout-on-write (push) for normal users so feeds load in ~20 ms, and fanout-on-read (pull) for celebrities with huge follower counts, merging their recent posts at read time.&quot;]}],[0,{&quot;q&quot;:[0,&quot;Why does the News Feed Cache store only &lt;post_id, user_id&gt; pairs instead of full post JSON?&quot;],&quot;a&quot;:[0,&quot;Storing only IDs keeps memory tiny and avoids duplicating text/avatars across thousands of followers; full objects are hydrated from Post and User caches on read.&quot;]}],[0,{&quot;q&quot;:[0,&quot;What are the 5 cache layers in a scalable news feed architecture?&quot;],&quot;a&quot;:[0,&quot;News Feed (IDs), Content (hot/normal posts), Social Graph (followers/following), Action (likes/replies), and Counters (like/reply/follower counts).&quot;]}],[0,{&quot;q&quot;:[0,&quot;Why cap the number of post IDs stored per user in News Feed Cache?&quot;],&quot;a&quot;:[0,&quot;Users rarely scroll past the newest few hundred posts, so capping list length bounds Redis memory while keeping cache hit rates very high.&quot;]}]]]}" ssr client="visible" opts="{&quot;name&quot;:&quot;Flashcards&quot;,&quot;value&quot;:true}" await-children><div data-flashcards="true" data-ready="false" class="not-prose"><div class="mb-3 flex flex-wrap items-center gap-2"><button class="btn btn-primary" data-testid="add-to-queue">Add all 5 to my review queue</button><span class="text-sm muted">Intervals: <!-- -->1, 3, 7, 21, 60<!-- --> days. A wrong answer resets to 1 day.</span></div><div class="card" aria-live="polite"><p class="text-sm muted">Card <!-- -->1<!-- --> of <!-- -->5</p><p class="reveal mt-2 text-lg font-semibold">Compare fanout-on-write (push) vs fanout-on-read (pull).</p><div class="mt-3 flex flex-wrap gap-2"><button class="btn btn-primary" data-testid="card-show">Show answer</button><button class="btn">Skip</button></div></div></div><!--astro:end--></astro-island><h3>Quick quiz</h3><astro-island uid="Buenw" prefix="r8" component-url="/_astro/Quiz.CEYgCuxY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;system-design/news-feed&quot;],&quot;questions&quot;:[1,[[0,{&quot;q&quot;:[0,&quot;A celebrity with 5 million followers publishes a post under pure fanout-on-write (push). What goes wrong?&quot;],&quot;options&quot;:[1,[[0,&quot;Fanout workers stall trying to write 5 million cache entries (the hotkey problem)&quot;],[0,&quot;The celebrity cannot upload images to CDN&quot;],[0,&quot;SQL databases delete old posts&quot;]]],&quot;answer&quot;:[0,0],&quot;why&quot;:[0,&quot;Pushing one post to millions of follower feeds floods the fanout queue and delays everyone else&#39;s posts.&quot;]}],[0,{&quot;q&quot;:[0,&quot;Why does the News Feed Service hydrate post text and author avatars from separate User and Post caches?&quot;],&quot;options&quot;:[1,[[0,&quot;Because the News Feed Cache only stores compact &lt;post_id, user_id&gt; pairs to save memory&quot;],[0,&quot;Because Redis cannot store strings&quot;],[0,&quot;Because CDNs require hydration&quot;]]],&quot;answer&quot;:[0,0],&quot;why&quot;:[0,&quot;Keeping only IDs in per-user feed lists avoids storing thousands of redundant copies of the same post.&quot;]}],[0,{&quot;q&quot;:[0,&quot;Which users benefit most from fanout-on-read (pull)?&quot;],&quot;options&quot;:[1,[[0,&quot;Celebrities with huge follower counts and inactive users who rarely log in&quot;],[0,&quot;Users with 10 friends who open the app every hour&quot;],[0,&quot;Anonymous logged-out visitors only&quot;]]],&quot;answer&quot;:[0,0],&quot;why&quot;:[0,&quot;Pull avoids both massive celebrity fanout writes and wasted pre-computation for dormant accounts.&quot;]}]]]}" ssr client="visible" opts="{&quot;name&quot;:&quot;Quiz&quot;,&quot;value&quot;:true}" await-children><div class="not-prose space-y-4" data-quiz="true"><fieldset class="card min-w-0" data-quiz-question="0"><legend class="px-1 font-semibold">1<!-- -->. <!-- -->A celebrity with 5 million followers publishes a post under pure fanout-on-write (push). What goes wrong?</legend><div class="mt-2 grid gap-2"><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">Fanout workers stall trying to write 5 million cache entries (the hotkey problem)</button><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">The celebrity cannot upload images to CDN</button><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">SQL databases delete old posts</button></div></fieldset><fieldset class="card min-w-0" data-quiz-question="1"><legend class="px-1 font-semibold">2<!-- -->. <!-- -->Why does the News Feed Service hydrate post text and author avatars from separate User and Post caches?</legend><div class="mt-2 grid gap-2"><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">Because the News Feed Cache only stores compact &lt;post_id, user_id&gt; pairs to save memory</button><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">Because Redis cannot store strings</button><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">Because CDNs require hydration</button></div></fieldset><fieldset class="card min-w-0" data-quiz-question="2"><legend class="px-1 font-semibold">3<!-- -->. <!-- -->Which users benefit most from fanout-on-read (pull)?</legend><div class="mt-2 grid gap-2"><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">Celebrities with huge follower counts and inactive users who rarely log in</button><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">Users with 10 friends who open the app every hour</button><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">Anonymous logged-out visitors only</button></div></fieldset></div><!--astro:end--></astro-island></div></details></section><section class="part" data-part="15" id="part-15" aria-labelledby="part-15-h"><div class="mark-read-slot" data-pagefind-ignore=""><astro-island uid="Zg80zf" prefix="r57" component-url="/_astro/MarkRead.CpI-KrmY.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,15],&quot;title&quot;:[0,&quot;Related topics&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkRead&quot;,&quot;value&quot;:true}" await-children><button type="button" class="mark-read" data-pagefind-ignore="" disabled="" aria-label="Mark as read, Part 15: Related topics"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg><span class="mark-read-text">Mark as read</span></button><!--astro:end--></astro-island></div><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />
+  <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />
+  <path d="m9 15 6-6" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 15</span><h2 id="part-15-h">Related topics</h2></span></summary><div class="part-body prose" data-part-body><ul class="not-prose grid gap-2 sm:grid-cols-2"><li><a href="/topics/system-design/notifications/" class="card card-link flex items-center gap-3 !px-4 !py-3">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+<span class="flex-1 font-medium" style="color: var(--text)">Design a notification system</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li><a href="/topics/system-design/caching/" class="card card-link flex items-center gap-3 !px-4 !py-3">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+<span class="flex-1 font-medium" style="color: var(--text)">Caching</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li><a href="/labs/social-realtime/" class="card card-link flex items-center gap-3 !px-4 !py-3">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+<span class="flex-1 font-medium" style="color: var(--text)">Lab: Real-time social platform</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li></ul><h3>Sources used to check facts</h3><ul class="text-sm"><li>ByteByteGo System Design Interview, Chapter 12: Design A News Feed System (used for facts and structure; explained here in our own words)</li><li><a href="https://redis.io/docs/latest/develop/data-types/lists/">https://redis.io/docs/latest/develop/data-types/lists/</a></li></ul></div></details></section><nav class="journey-cards" aria-label="Previous and next step" data-journey-cards><a href="/topics/system-design/notifications/" class="card card-link journey-card no-underline"><span class="label flex items-center gap-1.5">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+Previous</span><span class="journey-card-title">Design a notification system</span><span class="text-[13px] muted">Classic designs</span></a><a href="/topics/system-design/chat/" class="card card-link journey-card text-right no-underline"><span class="label flex items-center justify-end gap-1.5">Next
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span class="journey-card-title">Design a chat system</span><span class="text-[13px] muted">Classic designs</span></a></nav></article><aside class="hidden xl:block" aria-label="On this page"><div class="sticky top-[calc(var(--nav-h)+24px)] mt-0 space-y-5"><div class="find" data-find data-find-root="#lesson" data-find-mode="text" role="search"><span class="find-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 5H3" />
+  <path d="M10 12H3" />
+  <path d="M10 19H3" />
+  <circle cx="17" cy="15" r="3" />
+  <path d="m21 19-1.9-1.9" />
+</svg>
+</span><input type="search" class="find-input" placeholder="Find in lesson" aria-label="Find in this lesson (side panel)" autocomplete="off" spellcheck="false" enterkeyhint="search" data-find-input><span class="find-count" aria-live="polite" data-find-count></span><span class="find-nav"><button type="button" class="find-btn" aria-label="Previous match" title="Previous (Shift+Enter)" data-find-prev disabled>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m18 15-6-6-6 6" />
+</svg>
+</button><button type="button" class="find-btn" aria-label="Next match" title="Next (Enter)" data-find-next disabled>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</button></span></div><nav class="toc" data-toc><p class="label mb-2 flex items-center gap-2 px-2.5">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 5H3" />
+  <path d="M15 12H3" />
+  <path d="M17 19H3" />
+</svg>
+On this page</p><ol><li><a href="#part-1" data-toc-link="1"><span class="n">01</span><span>What it is and when you need it</span></a></li><li><a href="#part-2" data-toc-link="2"><span class="n">02</span><span>In plain English</span></a></li><li><a href="#part-3" data-toc-link="3"><span class="n">03</span><span>Key words</span></a></li><li><a href="#part-4" data-toc-link="4"><span class="n">04</span><span>The problem (the painful version)</span></a></li><li><a href="#part-5" data-toc-link="5"><span class="n">05</span><span>The solution, step by step</span></a></li><li><a href="#part-6" data-toc-link="6"><span class="n">06</span><span>How it really works</span></a></li><li><a href="#part-7" data-toc-link="7"><span class="n">07</span><span>Example and hand trace</span></a></li><li><a href="#part-8" data-toc-link="8"><span class="n">08</span><span>Try it yourself</span></a></li><li><a href="#part-9" data-toc-link="9"><span class="n">09</span><span>Common confusion</span></a></li><li><a href="#part-10" data-toc-link="10"><span class="n">10</span><span>Where it shows up in real projects</span></a></li><li><a href="#part-11" data-toc-link="11"><span class="n">11</span><span>Pitfalls and interview questions</span></a></li><li><a href="#part-12" data-toc-link="12"><span class="n">12</span><span>How to say it in an interview</span></a></li><li><a href="#part-13" data-toc-link="13"><span class="n">13</span><span>Practice exercise</span></a></li><li><a href="#part-14" data-toc-link="14"><span class="n">14</span><span>Flashcards and quick quiz</span></a></li><li><a href="#part-15" data-toc-link="15"><span class="n">15</span><span>Related topics</span></a></li></ol><div class="mt-4 px-2.5"><div class="progress" aria-hidden="true"><span data-read-progress style="transform: scaleX(0)"></span></div><p class="mt-2 text-[12px] muted" data-read-label>0% read</p></div></nav></div></aside></div><script type="module">var e=new Map([...document.querySelectorAll(`[data-toc-link]`)].map(e=>[e.dataset.tocLink,e]));if(e.size){let t=[...document.querySelectorAll(`[data-part]`)],n=!1,r=()=>{n=!1;let r=innerHeight*.3,i=t[0]?.dataset.part;for(let e of t)e.getBoundingClientRect().top<=r&&(i=e.dataset.part);for(let[t,n]of e)n.setAttribute(`aria-current`,String(t===i));let a=document.getElementById(`lesson`);if(a){let e=a.getBoundingClientRect(),t=Math.min(1,Math.max(0,(innerHeight-e.top)/e.height)),n=document.querySelector(`[data-read-progress]`),r=document.querySelector(`[data-read-label]`);n&&(n.style.transform=`scaleX(${t})`),r&&(r.textContent=`${Math.round(t*100)}% read`)}};addEventListener(`scroll`,()=>{n||(n=!0,requestAnimationFrame(r))},{passive:!0}),r();for(let t of e.values())t.addEventListener(`click`,()=>{let e=document.querySelector(`${t.getAttribute(`href`)} > details`);e&&(e.open=!0)})}document.querySelector(`[data-part-jump]`)?.addEventListener(`change`,e=>{let t=e.currentTarget,n=document.getElementById(`part-${t.value}`);if(!n)return;let r=n.querySelector(`details`);r&&(r.open=!0),n.scrollIntoView({behavior:matchMedia(`(prefers-reduced-motion: reduce)`).matches?`auto`:`smooth`,block:`start`}),t.value=``});var t=document.querySelector(`[data-toggle-parts]`);t?.addEventListener(`click`,()=>{let e=[...document.querySelectorAll(`.part > details`)],n=e.some(e=>e.open);e.forEach(e=>e.open=!n),t.querySelector(`[data-toggle-label]`).textContent=n?`Expand all`:`Collapse all`,t.setAttribute(`aria-label`,n?`Expand all parts`:`Collapse all parts`)});</script></main><footer class="border-t" style="border-color: var(--border);"><div class="wrap flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between"><p class="flex items-center gap-2 muted"><span class="logo-mark !h-6 !w-6 !rounded-md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg>
+</span>Private study site. Your progress stays in this browser unless the owner signs in to sync it. No analytics. Every explanation is original.</p><p class="muted text-[13px]">Product names and logos are trademarks of their owners.</p></div></footer><p id="read-live" class="sr-only" role="status" aria-live="polite"></p><script type="module" src="/_astro/ReadTracker.astro_astro_type_script_index_0_lang.BtZDuVqU.js"></script><astro-island uid="ZjroxF" prefix="r52" component-url="/_astro/CommandPalette.1zInoXJR.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;CommandPalette&quot;,&quot;value&quot;:true}" await-children><dialog class="cp-dialog" aria-label="Search"></dialog><!--astro:end--></astro-island><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.CSlpJTgf.js"></script></body></html>

@@ -4,7 +4,7 @@
         var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         if (dark) document.documentElement.classList.add('dark');
       })();
-    </script><link rel="stylesheet" href="/_astro/BaseLayout.CL1H50tq.css"><style>@layer components{.find{border-radius:var(--r-sm);border:1px solid var(--border-strong);background:var(--surface);align-items:center;gap:4px;min-width:0;height:40px;padding:0 4px 0 10px;transition:border-color .14s,box-shadow .14s;display:flex;position:relative}.find:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.find-icon{color:var(--muted);flex:none;display:inline-grid}.find-input{background:0 0;flex:1;min-width:0;height:100%;padding:0 4px;font-size:14px;box-shadow:none!important;border:0!important}.find-input::-webkit-search-cancel-button{cursor:pointer}.find-count{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:4px;font-size:12px}.find-count:empty{display:none}.find-nav{border-left:1px solid var(--border);padding-left:2px;display:inline-flex}.find-btn{width:30px;height:30px;color:var(--text);cursor:pointer;background:0 0;border:0;border-radius:6px;place-items:center;display:inline-grid}.find-btn:disabled{color:var(--muted);opacity:.5;cursor:default}@media (hover:hover) and (pointer:fine){.find-btn:hover:not(:disabled){background:var(--surface-2)}}@media (pointer:coarse){.find{height:44px}.find-btn{width:40px;height:40px}}}
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.B63PHSQA.css"><style>@layer components{.find{border-radius:var(--r-sm);border:1px solid var(--border-strong);background:var(--surface);align-items:center;gap:4px;min-width:0;height:40px;padding:0 4px 0 10px;transition:border-color .14s,box-shadow .14s;display:flex;position:relative}.find:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.find-icon{color:var(--muted);flex:none;display:inline-grid}.find-input{background:0 0;flex:1;min-width:0;height:100%;padding:0 4px;font-size:14px;box-shadow:none!important;border:0!important}.find-input::-webkit-search-cancel-button{cursor:pointer}.find-count{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:4px;font-size:12px}.find-count:empty{display:none}.find-nav{border-left:1px solid var(--border);padding-left:2px;display:inline-flex}.find-btn{width:30px;height:30px;color:var(--text);cursor:pointer;background:0 0;border:0;border-radius:6px;place-items:center;display:inline-grid}.find-btn:disabled{color:var(--muted);opacity:.5;cursor:default}@media (hover:hover) and (pointer:fine){.find-btn:hover:not(:disabled){background:var(--surface-2)}}@media (pointer:coarse){.find{height:44px}.find-btn{width:40px;height:40px}}}
 </style></head><body class="flex min-h-screen flex-col"><p id="db-blocked" class="muted text-center text-[13px]" role="status" hidden>Close other Stack Guru tabs to finish an update.</p><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] btn">Skip to content</a><header class="site-header"><div class="wrap"><a href="/" class="logo" aria-label="Stack Guru home"><span class="logo-mark" aria-hidden="true">
 <svg class="icon " aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
@@ -68,7 +68,21 @@ Tracks</a><a href="/labs/" class="nav-link">
   <path d="M6.453 15h11.094" />
   <path d="M8.5 2h7" />
 </svg>
-Labs</a><a href="/review/" class="nav-link">
+Labs</a><a href="/simulations/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg>
+Simulations</a><a href="/review/" class="nav-link">
 <svg class="icon " aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="16"
@@ -199,7 +213,7 @@ SQL</a></nav><div class="ml-auto flex items-center gap-1.5"><button type="button
   <path d="m6.34 17.66-1.41 1.41" />
   <path d="m19.07 4.93-1.41 1.41" />
 </svg>
-</span></button><button id="menu-toggle" type="button" class="icon-btn min-[900px]:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span data-when="closed">
+</span></button><button id="menu-toggle" type="button" class="icon-btn min-[1000px]:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span data-when="closed">
 <svg class="icon " aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="20"
@@ -306,6 +320,34 @@ SQL</a></nav><div class="ml-auto flex items-center gap-1.5"><button type="button
   <path d="M8.5 2h7" />
 </svg>
 </span>Labs<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/simulations/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg>
+</span>Simulations<span class="ml-auto muted">
 <svg class="icon " aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="18"
@@ -564,7 +606,7 @@ Tracks</a><span aria-hidden="true">
   <circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-10 written</li><li class="chip">
+30 written</li><li class="chip">
 <svg class="icon " aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="14"
@@ -608,8 +650,8 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   <path d="M6 12h12" />
   <path d="M9 19h6" />
 </svg>
-</span><input type="search" class="find-input" placeholder="Filter topics" aria-label="Filter topics" autocomplete="off" spellcheck="false" enterkeyhint="search" data-find-input><span class="find-count" aria-live="polite" data-find-count></span></div><script type="module">var e=typeof CSS<`u`&&`highlights`in CSS,t=`script, style, noscript, svg, .tip, [data-find-skip], [data-find], .sr-only, template`;function n(e,n){let r=[];if(!n.length)return r;let i=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,{acceptNode:e=>e.parentElement?.closest(t)||!e.nodeValue?.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});for(let e=i.nextNode();e;e=i.nextNode()){let t=e.nodeValue.toLowerCase();for(let i of n){let n=t.indexOf(i);for(;n!==-1;){let a=new Range;a.setStart(e,n),a.setEnd(e,n+i.length),r.push(a),n=t.indexOf(i,n+i.length)}}}return r.sort((e,t)=>e.compareBoundaryPoints(Range.START_TO_START,t))}function r(t){if(!e)return;let n=CSS.highlights;if(!t||!t.ranges.length){n.delete(`sg-find`),n.delete(`sg-find-current`);return}let r=window.Highlight;n.set(`sg-find`,new r(...t.ranges));let i=t.ranges[t.current];i?n.set(`sg-find-current`,new r(i)):n.delete(`sg-find-current`)}function i(e){let t=e.startContainer.parentElement;if(!t)return;for(let e=t.closest(`details`);e;e=e.parentElement?.closest(`details`)??null)e.open||(e.open=!0);let n=e.getBoundingClientRect(),r=document.querySelector(`.site-header`)?.offsetHeight??0,i=document.querySelector(`[data-findbar]`),a=r+(i&&getComputedStyle(i).position===`sticky`&&i.offsetParent?i.offsetHeight:0),o=n.top+scrollY-a-Math.max(80,(innerHeight-a)*.3),s=matchMedia(`(prefers-reduced-motion: reduce)`).matches;scrollTo({top:o,behavior:s?`auto`:`smooth`})}for(let e of document.querySelectorAll(`[data-find]`)){let t=document.querySelector(e.dataset.findRoot),a=e.querySelector(`[data-find-input]`),o=e.querySelector(`[data-find-count]`),s=e.querySelector(`[data-find-prev]`),c=e.querySelector(`[data-find-next]`),l=e.dataset.findMode===`filter`;if(!t)continue;let u=null,d=0,f=l?[...t.querySelectorAll(`[data-filter-item]`)]:[],p=l?[...t.querySelectorAll(`[data-filter-group]`)]:[],m=l?t.querySelector(`[data-filter-empty]`):null,h=new Map(f.map(e=>[e,(e.dataset.filterText??e.textContent??``).toLowerCase()])),g=e=>{u&&u.ranges.length&&(u.current=(u.current+e+u.ranges.length)%u.ranges.length,r(u),i(u.ranges[u.current]),o.textContent=`${u.current+1} of ${u.ranges.length}`)},_=()=>{let e=a.value.trim().toLowerCase(),i=e.split(/\s+/).filter(e=>e.length>=(l?1:2));if(l){let e=0;for(let t of f){let n=!i.length||i.every(e=>h.get(t).includes(e));t.hidden=!n,n&&e++}for(let e of p)e.hidden=!!i.length&&!e.querySelector(`[data-filter-item]:not([hidden])`);m&&(m.hidden=e>0),o.textContent=i.length?`${e} of ${f.length}`:``,u={ranges:n(t,i).filter(e=>!e.startContainer.parentElement?.closest(`[hidden]`)),current:-1},r(u);return}if(!i.length){u=null,r(null),o.textContent=``,s.disabled=c.disabled=!0;return}let d=n(t,e.length>=2&&i.length>1?[e]:i);u={ranges:d,current:-1},s.disabled=c.disabled=d.length===0,o.textContent=d.length?`${d.length} found`:`No match`,r(u)};a.addEventListener(`input`,()=>{clearTimeout(d),d=window.setTimeout(_,l?60:140)}),a.addEventListener(`keydown`,e=>{e.key===`Enter`&&!l&&(e.preventDefault(),clearTimeout(d),u||_(),g(e.shiftKey?-1:1)),e.key===`Escape`&&(a.value=``,_())}),a.addEventListener(`search`,()=>{a.value||_()}),s?.addEventListener(`click`,()=>g(-1)),c?.addEventListener(`click`,()=>g(1)),a.addEventListener(`focus`,()=>{a.value&&_()})}</script></div><ul class="topic-list"><li data-topic-slug="scale-from-zero" id="topic-scale-from-zero" data-filter-item><span class="topic-row"><span class="topic-n">01</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><input type="search" class="find-input" placeholder="Filter topics" aria-label="Filter topics" autocomplete="off" spellcheck="false" enterkeyhint="search" data-find-input><span class="find-count" aria-live="polite" data-find-count></span></div><script type="module">var e=typeof CSS<`u`&&`highlights`in CSS,t=`script, style, noscript, svg, .tip, [data-find-skip], [data-find], .sr-only, template`;function n(e,n){let r=[];if(!n.length)return r;let i=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,{acceptNode:e=>e.parentElement?.closest(t)||!e.nodeValue?.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});for(let e=i.nextNode();e;e=i.nextNode()){let t=e.nodeValue.toLowerCase();for(let i of n){let n=t.indexOf(i);for(;n!==-1;){let a=new Range;a.setStart(e,n),a.setEnd(e,n+i.length),r.push(a),n=t.indexOf(i,n+i.length)}}}return r.sort((e,t)=>e.compareBoundaryPoints(Range.START_TO_START,t))}function r(t){if(!e)return;let n=CSS.highlights;if(!t||!t.ranges.length){n.delete(`sg-find`),n.delete(`sg-find-current`);return}let r=window.Highlight;n.set(`sg-find`,new r(...t.ranges));let i=t.ranges[t.current];i?n.set(`sg-find-current`,new r(i)):n.delete(`sg-find-current`)}function i(e){let t=e.startContainer.parentElement;if(!t)return;for(let e=t.closest(`details`);e;e=e.parentElement?.closest(`details`)??null)e.open||(e.open=!0);let n=e.getBoundingClientRect(),r=document.querySelector(`.site-header`)?.offsetHeight??0,i=document.querySelector(`[data-findbar]`),a=r+(i&&getComputedStyle(i).position===`sticky`&&i.offsetParent?i.offsetHeight:0),o=n.top+scrollY-a-Math.max(80,(innerHeight-a)*.3),s=matchMedia(`(prefers-reduced-motion: reduce)`).matches;scrollTo({top:o,behavior:s?`auto`:`smooth`})}for(let e of document.querySelectorAll(`[data-find]`)){let t=document.querySelector(e.dataset.findRoot),a=e.querySelector(`[data-find-input]`),o=e.querySelector(`[data-find-count]`),s=e.querySelector(`[data-find-prev]`),c=e.querySelector(`[data-find-next]`),l=e.dataset.findMode===`filter`;if(!t)continue;let u=null,d=0,f=l?[...t.querySelectorAll(`[data-filter-item]`)]:[],p=l?[...t.querySelectorAll(`[data-filter-group]`)]:[],m=l?t.querySelector(`[data-filter-empty]`):null,h=new Map(f.map(e=>[e,(e.dataset.filterText??e.textContent??``).toLowerCase()])),g=e=>{u&&u.ranges.length&&(u.current=(u.current+e+u.ranges.length)%u.ranges.length,r(u),i(u.ranges[u.current]),o.textContent=`${u.current+1} of ${u.ranges.length}`)},_=()=>{let e=a.value.trim().toLowerCase(),i=e.split(/\s+/).filter(e=>e.length>=(l?1:2));if(l){let e=0;for(let t of f){let n=!i.length||i.every(e=>h.get(t).includes(e));t.hidden=!n,n&&e++}for(let e of p)e.hidden=!!i.length&&!e.querySelector(`[data-filter-item]:not([hidden])`);m&&(m.hidden=e>0),o.textContent=i.length?`${e} of ${f.length}`:``,u={ranges:n(t,i).filter(e=>!e.startContainer.parentElement?.closest(`[hidden]`)),current:-1},r(u);return}if(!i.length){u=null,r(null),o.textContent=``,s.disabled=c.disabled=!0;return}let d=n(t,e.length>=2&&i.length>1?[e]:i);u={ranges:d,current:-1},s.disabled=c.disabled=d.length===0,o.textContent=d.length?`${d.length} found`:`No match`,r(u)};a.addEventListener(`input`,()=>{clearTimeout(d),d=window.setTimeout(_,l?60:140)}),a.addEventListener(`keydown`,e=>{e.key===`Enter`&&!l&&(e.preventDefault(),clearTimeout(d),u||_(),g(e.shiftKey?-1:1)),e.key===`Escape`&&(a.value=``,_())}),a.addEventListener(`search`,()=>{a.value||_()}),s?.addEventListener(`click`,()=>g(-1)),c?.addEventListener(`click`,()=>g(1)),a.addEventListener(`focus`,()=>{a.value&&_()})}</script></div><ul class="topic-list"><li data-topic-slug="scale-from-zero" id="topic-scale-from-zero" data-filter-item><a href="/topics/system-design/scale-from-zero/" class="topic-row topic-row--link"><span class="topic-n">01</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -620,17 +662,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Scaling from zero to millions of users</span><span class="block text-[13px] muted">Resume: PX-2, SK-2, SD-1 · Coming in milestone 11</span></span><span class="badge badge-core">core</span></span></li><li data-topic-slug="estimation" id="topic-estimation" data-filter-item><span class="topic-row"><span class="topic-n">02</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Scaling from zero to millions of users</span><span class="block text-[13px] muted">Resume: PX-2, SK-2, SD-1</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="estimation" id="topic-estimation" data-filter-item><a href="/topics/system-design/estimation/" class="topic-row topic-row--link"><span class="topic-n">02</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -641,17 +692,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Back-of-the-envelope estimation</span><span class="block text-[13px] muted">Resume: PX-1, PX-2, SD-1 · Coming in milestone 11</span></span><span class="badge badge-core">core</span></span></li><li data-topic-slug="framework" id="topic-framework" data-filter-item><span class="topic-row"><span class="topic-n">03</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Back-of-the-envelope estimation</span><span class="block text-[13px] muted">Resume: PX-1, PX-2, SD-1</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="framework" id="topic-framework" data-filter-item><a href="/topics/system-design/framework/" class="topic-row topic-row--link"><span class="topic-n">03</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -662,17 +722,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">A framework for system design interviews</span><span class="block text-[13px] muted">Resume: UH-2, SD-1, PX-1 · Coming in milestone 11</span></span><span class="badge badge-core">core</span></span></li><li data-topic-slug="rate-limiter" id="topic-rate-limiter" data-filter-item><span class="topic-row"><span class="topic-n">04</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">A framework for system design interviews</span><span class="block text-[13px] muted">Resume: UH-2, SD-1, PX-1</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="rate-limiter" id="topic-rate-limiter" data-filter-item><a href="/topics/system-design/rate-limiter/" class="topic-row topic-row--link"><span class="topic-n">04</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -683,17 +752,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Rate limiter</span><span class="block text-[13px] muted">Resume: PX-1, SK-2 · Coming in milestone 11</span></span><span class="badge badge-core">core</span></span></li><li data-topic-slug="consistent-hashing" id="topic-consistent-hashing" data-filter-item><span class="topic-row"><span class="topic-n">05</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Rate limiter</span><span class="block text-[13px] muted">Resume: PX-1, SK-2</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="consistent-hashing" id="topic-consistent-hashing" data-filter-item><a href="/topics/system-design/consistent-hashing/" class="topic-row topic-row--link"><span class="topic-n">05</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -704,16 +782,25 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Consistent hashing</span><span class="block text-[13px] muted">Resume: SD-1 · Coming in milestone 11</span></span><span class="badge badge-core">core</span></span></li><li data-topic-slug="caching" id="topic-caching" data-filter-item><a href="/topics/system-design/caching/" class="topic-row topic-row--link"><span class="topic-n">06</span><span style="color: var(--ok)">
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Consistent hashing</span><span class="block text-[13px] muted">Resume: SD-1</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="caching" id="topic-caching" data-filter-item><a href="/topics/system-design/caching/" class="topic-row topic-row--link"><span class="topic-n">06</span><span style="color: var(--ok)">
 <svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
@@ -1013,8 +1100,8 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   <path d="M5 12h14" />
   <path d="m12 5 7 7-7 7" />
 </svg>
-</span></a></li><li data-topic-slug="unique-id" id="topic-unique-id" data-filter-item><span class="topic-row"><span class="topic-n">16</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span></a></li><li data-topic-slug="unique-id" id="topic-unique-id" data-filter-item><a href="/topics/system-design/unique-id/" class="topic-row topic-row--link"><span class="topic-n">16</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -1025,17 +1112,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Design a unique ID generator</span><span class="block text-[13px] muted">Coming in milestone 11</span></span><span class="badge badge-important">important</span></span></li><li data-topic-slug="url-shortener" id="topic-url-shortener" data-filter-item><span class="topic-row"><span class="topic-n">17</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Design a unique ID generator</span></span><span class="badge badge-important">important</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="url-shortener" id="topic-url-shortener" data-filter-item><a href="/topics/system-design/url-shortener/" class="topic-row topic-row--link"><span class="topic-n">17</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -1046,17 +1142,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Design a URL shortener</span><span class="block text-[13px] muted">Coming in milestone 11</span></span><span class="badge badge-core">core</span></span></li><li data-topic-slug="web-crawler" id="topic-web-crawler" data-filter-item><span class="topic-row"><span class="topic-n">18</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Design a URL shortener</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="web-crawler" id="topic-web-crawler" data-filter-item><a href="/topics/system-design/web-crawler/" class="topic-row topic-row--link"><span class="topic-n">18</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -1067,17 +1172,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Design a web crawler</span><span class="block text-[13px] muted">Coming in milestone 11</span></span><span class="badge badge-important">important</span></span></li><li data-topic-slug="notifications" id="topic-notifications" data-filter-item><span class="topic-row"><span class="topic-n">19</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Design a web crawler</span></span><span class="badge badge-important">important</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="notifications" id="topic-notifications" data-filter-item><a href="/topics/system-design/notifications/" class="topic-row topic-row--link"><span class="topic-n">19</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -1088,17 +1202,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Design a notification system</span><span class="block text-[13px] muted">Coming in milestone 11</span></span><span class="badge badge-core">core</span></span></li><li data-topic-slug="news-feed" id="topic-news-feed" data-filter-item><span class="topic-row"><span class="topic-n">20</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Design a notification system</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="news-feed" id="topic-news-feed" data-filter-item><a href="/topics/system-design/news-feed/" class="topic-row topic-row--link"><span class="topic-n">20</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -1109,17 +1232,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Design a news feed</span><span class="block text-[13px] muted">Coming in milestone 11</span></span><span class="badge badge-core">core</span></span></li><li data-topic-slug="chat" id="topic-chat" data-filter-item><span class="topic-row"><span class="topic-n">21</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Design a news feed</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="chat" id="topic-chat" data-filter-item><a href="/topics/system-design/chat/" class="topic-row topic-row--link"><span class="topic-n">21</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -1130,17 +1262,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Design a chat system</span><span class="block text-[13px] muted">Coming in milestone 11</span></span><span class="badge badge-core">core</span></span></li><li data-topic-slug="autocomplete" id="topic-autocomplete" data-filter-item><span class="topic-row"><span class="topic-n">22</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Design a chat system</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="autocomplete" id="topic-autocomplete" data-filter-item><a href="/topics/system-design/autocomplete/" class="topic-row topic-row--link"><span class="topic-n">22</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -1151,17 +1292,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Design search autocomplete</span><span class="block text-[13px] muted">Coming in milestone 11</span></span><span class="badge badge-important">important</span></span></li><li data-topic-slug="video-streaming" id="topic-video-streaming" data-filter-item><span class="topic-row"><span class="topic-n">23</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Design search autocomplete</span></span><span class="badge badge-important">important</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="video-streaming" id="topic-video-streaming" data-filter-item><a href="/topics/system-design/video-streaming/" class="topic-row topic-row--link"><span class="topic-n">23</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -1172,17 +1322,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Design video streaming (YouTube-like)</span><span class="block text-[13px] muted">Resume: PX-1, PX-2 · Coming in milestone 11</span></span><span class="badge badge-core">core</span></span></li><li data-topic-slug="file-storage" id="topic-file-storage" data-filter-item><span class="topic-row"><span class="topic-n">24</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Design video streaming (YouTube-like)</span><span class="block text-[13px] muted">Resume: PX-1, PX-2</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="file-storage" id="topic-file-storage" data-filter-item><a href="/topics/system-design/file-storage/" class="topic-row topic-row--link"><span class="topic-n">24</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -1193,17 +1352,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Design file storage (Drive-like)</span><span class="block text-[13px] muted">Coming in milestone 11</span></span><span class="badge badge-core">core</span></span></li><li data-topic-slug="payments" id="topic-payments" data-filter-item><span class="topic-row"><span class="topic-n">25</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Design file storage (Drive-like)</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="payments" id="topic-payments" data-filter-item><a href="/topics/system-design/payments/" class="topic-row topic-row--link"><span class="topic-n">25</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -1214,17 +1382,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Design a payment system</span><span class="block text-[13px] muted">Coming in milestone 11</span></span><span class="badge badge-core">core</span></span></li><li data-topic-slug="distributed-queue" id="topic-distributed-queue" data-filter-item><span class="topic-row"><span class="topic-n">26</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Design a payment system</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="distributed-queue" id="topic-distributed-queue" data-filter-item><a href="/topics/system-design/distributed-queue/" class="topic-row topic-row--link"><span class="topic-n">26</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -1235,17 +1412,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Design a distributed message queue</span><span class="block text-[13px] muted">Coming in milestone 11</span></span><span class="badge badge-important">important</span></span></li><li data-topic-slug="metrics-monitoring" id="topic-metrics-monitoring" data-filter-item><span class="topic-row"><span class="topic-n">27</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Design a distributed message queue</span></span><span class="badge badge-important">important</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="metrics-monitoring" id="topic-metrics-monitoring" data-filter-item><a href="/topics/system-design/metrics-monitoring/" class="topic-row topic-row--link"><span class="topic-n">27</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -1256,17 +1442,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Design metrics monitoring and alerting</span><span class="block text-[13px] muted">Coming in milestone 11</span></span><span class="badge badge-important">important</span></span></li><li data-topic-slug="hotel-reservation" id="topic-hotel-reservation" data-filter-item><span class="topic-row"><span class="topic-n">28</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Design metrics monitoring and alerting</span></span><span class="badge badge-important">important</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="hotel-reservation" id="topic-hotel-reservation" data-filter-item><a href="/topics/system-design/hotel-reservation/" class="topic-row topic-row--link"><span class="topic-n">28</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -1277,17 +1472,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Design a hotel reservation system</span><span class="block text-[13px] muted">Coming in milestone 11</span></span><span class="badge badge-important">important</span></span></li><li data-topic-slug="object-storage" id="topic-object-storage" data-filter-item><span class="topic-row"><span class="topic-n">29</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Design a hotel reservation system</span></span><span class="badge badge-important">important</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="object-storage" id="topic-object-storage" data-filter-item><a href="/topics/system-design/object-storage/" class="topic-row topic-row--link"><span class="topic-n">29</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -1298,17 +1502,26 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Design S3-like object storage</span><span class="block text-[13px] muted">Coming in milestone 11</span></span><span class="badge badge-important">important</span></span></li><li data-topic-slug="leaderboard" id="topic-leaderboard" data-filter-item><span class="topic-row"><span class="topic-n">30</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Design S3-like object storage</span></span><span class="badge badge-important">important</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="leaderboard" id="topic-leaderboard" data-filter-item><a href="/topics/system-design/leaderboard/" class="topic-row topic-row--link"><span class="topic-n">30</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -1319,16 +1532,25 @@ Run all 30 systems under load</a></header><div id="track-topics"><div class="mb-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Design a real-time leaderboard</span><span class="block text-[13px] muted">Coming in milestone 11</span></span><span class="badge badge-important">important</span></span></li></ul><p class="panel mt-6 muted" data-filter-empty hidden>No topic matches. Press Ctrl K to search every page.</p></div><section class="mt-12" aria-labelledby="differ-h"><h2 id="differ-h" class="section-title">What makes each question different</h2><p class="mt-1 max-w-[68ch] muted">Many system designs share the same boxes. In an interview you score with the one hard problem that is special to the question. Learn this list first.</p><dl class="drill-table mt-4"><div><dt><a href="/topics/system-design/caching/">Caching</a></dt><dd>Keeping copies that may be wrong for a moment, and surviving the moment when the copies are gone.</dd></div><div><dt><a href="/topics/system-design/load-balancing/">Load balancing</a></dt><dd>Choosing a healthy server for each request with little information, and removing sick ones quickly.</dd></div><div><dt><a href="/topics/system-design/sharding/">Sharding</a></dt><dd>Choosing the key that splits the data. It decides which questions are cheap for years.</dd></div><div><dt><a href="/topics/system-design/replication/">Replication</a></dt><dd>Keeping copies that are a little behind, and choosing what happens to the difference when the main one dies.</dd></div><div><dt><a href="/topics/system-design/cap/">CAP theorem and consistency</a></dt><dd>What to give up while the network is cut: answers, or agreement.</dd></div><div><dt><a href="/topics/system-design/queues/">Message queues</a></dt><dd>Letting slow work happen later, and making it safe when a message comes twice or never succeeds.</dd></div><div><dt><a href="/topics/system-design/cdn/">CDN</a></dt><dd>Beating distance: an answer from the same city, and what happens when the far original changes.</dd></div><div><dt><a href="/topics/system-design/search/">Search systems</a></dt><dd>Turning text into an index from word to documents, and ranking the hits, while documents keep changing.</dd></div><div><dt><a href="/topics/system-design/observability/">Observability (logs, metrics, traces)</a></dt><dd>Finding out quickly that users suffer, where it breaks and why, without being woken for nothing.</dd></div><div><dt><a href="/topics/system-design/key-value-store/">Design a key-value store</a></dt><dd>A store without a leader that keeps accepting writes, and has to sort out different versions afterwards.</dd></div></dl></section><section class="mt-12" aria-labelledby="qmap-h"><h2 id="qmap-h" class="section-title">Other questions, built from these lessons</h2><p class="mt-1 max-w-[68ch] muted">Nobody can learn every question. Find the hard part, then reuse the lessons that solve it.</p><dl class="drill-table mt-4"><div><dt>Design Yelp or &quot;places near me&quot;</dt><dd>The same grid, but places hardly move, so it can be read from an index and cached.<span class="drill-use">Use: <a href="/topics/system-design/search/">Search systems</a>, <a href="/topics/system-design/caching/">Caching</a>, <a href="/topics/system-design/sharding/">Sharding</a></span></dd></div><div><dt>Design a feature-flag or config service</dt><dd>Read by every server on every request, so it lives in local memory and changes are pushed. It must work when the service is down.<span class="drill-use">Use: <a href="/topics/system-design/caching/">Caching</a>, <a href="/topics/system-design/cap/">CAP theorem and consistency</a>, <a href="/topics/system-design/cdn/">CDN</a></span></dd></div></dl></section></main><footer class="border-t" style="border-color: var(--border);"><div class="wrap flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between"><p class="flex items-center gap-2 muted"><span class="logo-mark !h-6 !w-6 !rounded-md" aria-hidden="true">
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Design a real-time leaderboard</span></span><span class="badge badge-important">important</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li></ul><p class="panel mt-6 muted" data-filter-empty hidden>No topic matches. Press Ctrl K to search every page.</p></div><section class="mt-12" aria-labelledby="differ-h"><h2 id="differ-h" class="section-title">What makes each question different</h2><p class="mt-1 max-w-[68ch] muted">Many system designs share the same boxes. In an interview you score with the one hard problem that is special to the question. Learn this list first.</p><dl class="drill-table mt-4"><div><dt><a href="/topics/system-design/scale-from-zero/">Scaling from zero to millions of users</a></dt><dd>Finding the current bottleneck and adding the smallest part that removes it, in the right order.</dd></div><div><dt><a href="/topics/system-design/estimation/">Back-of-the-envelope estimation</a></dt><dd>Turning vague scale into a decision: one database or many, disk or object storage, 5 servers or 500.</dd></div><div><dt><a href="/topics/system-design/framework/">A framework for system design interviews</a></dt><dd>Using 45 minutes well. The design matters less than whether the interviewer can follow how you reach it.</dd></div><div><dt><a href="/topics/system-design/rate-limiter/">Rate limiter</a></dt><dd>Counting correctly across many servers, in about a millisecond, without becoming the thing that takes the site down.</dd></div><div><dt><a href="/topics/system-design/consistent-hashing/">Consistent hashing</a></dt><dd>Changing the number of servers without moving nearly all of the data.</dd></div><div><dt><a href="/topics/system-design/caching/">Caching</a></dt><dd>Keeping copies that may be wrong for a moment, and surviving the moment when the copies are gone.</dd></div><div><dt><a href="/topics/system-design/load-balancing/">Load balancing</a></dt><dd>Choosing a healthy server for each request with little information, and removing sick ones quickly.</dd></div><div><dt><a href="/topics/system-design/sharding/">Sharding</a></dt><dd>Choosing the key that splits the data. It decides which questions are cheap for years.</dd></div><div><dt><a href="/topics/system-design/replication/">Replication</a></dt><dd>Keeping copies that are a little behind, and choosing what happens to the difference when the main one dies.</dd></div><div><dt><a href="/topics/system-design/cap/">CAP theorem and consistency</a></dt><dd>What to give up while the network is cut: answers, or agreement.</dd></div><div><dt><a href="/topics/system-design/queues/">Message queues</a></dt><dd>Letting slow work happen later, and making it safe when a message comes twice or never succeeds.</dd></div><div><dt><a href="/topics/system-design/cdn/">CDN</a></dt><dd>Beating distance: an answer from the same city, and what happens when the far original changes.</dd></div><div><dt><a href="/topics/system-design/search/">Search systems</a></dt><dd>Turning text into an index from word to documents, and ranking the hits, while documents keep changing.</dd></div><div><dt><a href="/topics/system-design/observability/">Observability (logs, metrics, traces)</a></dt><dd>Finding out quickly that users suffer, where it breaks and why, without being woken for nothing.</dd></div><div><dt><a href="/topics/system-design/key-value-store/">Design a key-value store</a></dt><dd>A store without a leader that keeps accepting writes, and has to sort out different versions afterwards.</dd></div><div><dt><a href="/topics/system-design/unique-id/">Design a unique ID generator</a></dt><dd>Many machines creating ids at the same time without asking each other, and never the same one twice.</dd></div><div><dt><a href="/topics/system-design/url-shortener/">Design a URL shortener</a></dt><dd>Creating billions of short codes that never clash, and answering a read-heavy stream of clicks from a few hot links.</dd></div><div><dt><a href="/topics/system-design/web-crawler/">Design a web crawler</a></dt><dd>Going through a huge graph fast while being slow and polite to each single website.</dd></div><div><dt><a href="/topics/system-design/notifications/">Design a notification system</a></dt><dd>Delivering through outside companies that fail, limit you and do not tell you what happened, without annoying people.</dd></div><div><dt><a href="/topics/system-design/news-feed/">Design a news feed</a></dt><dd>Deciding who does the work: the writer (copy to all followers) or the reader (collect when opening).</dd></div><div><dt><a href="/topics/system-design/chat/">Design a chat system</a></dt><dd>Millions of connections that stay open, and messages that arrive in order, once, on every device, even after being offline.</dd></div><div><dt><a href="/topics/system-design/autocomplete/">Design search autocomplete</a></dt><dd>Useful suggestions between two key presses, while the ranking data comes from billions of old searches.</dd></div><div><dt><a href="/topics/system-design/video-streaming/">Design video streaming (YouTube-like)</a></dt><dd>Turning one upload into many small files in several qualities, and sending enormous amounts of data cheaply.</dd></div><div><dt><a href="/topics/system-design/file-storage/">Design file storage (Drive-like)</a></dt><dd>Keeping the same changing files on many devices, sending only what changed, and never losing somebody&#39;s edit.</dd></div><div><dt><a href="/topics/system-design/payments/">Design a payment system</a></dt><dd>Working with an outside bank that may take the money and never tell you. Every step must be safe to repeat.</dd></div><div><dt><a href="/topics/system-design/distributed-queue/">Design a distributed message queue</a></dt><dd>Building the broker itself: an ordered log on disk, split into partitions, copied, and read by groups at their own speed.</dd></div><div><dt><a href="/topics/system-design/metrics-monitoring/">Design metrics monitoring and alerting</a></dt><dd>Writing millions of tiny numbers a second and still drawing a chart over months, while the number of series stays under control.</dd></div><div><dt><a href="/topics/system-design/hotel-reservation/">Design a hotel reservation system</a></dt><dd>Many people wanting the same few things at once, and money involved. Traffic is small, correctness is everything.</dd></div><div><dt><a href="/topics/system-design/object-storage/">Design S3-like object storage</a></dt><dd>Keeping huge amounts of unchanging data for years while disks break every day, at the lowest price.</dd></div><div><dt><a href="/topics/system-design/leaderboard/">Design a real-time leaderboard</a></dt><dd>Knowing the place of any one player among millions, while scores change all the time.</dd></div></dl></section><section class="mt-12" aria-labelledby="qmap-h"><h2 id="qmap-h" class="section-title">Other questions, built from these lessons</h2><p class="mt-1 max-w-[68ch] muted">Nobody can learn every question. Find the hard part, then reuse the lessons that solve it.</p><dl class="drill-table mt-4"><div><dt>Design Uber or a taxi app</dt><dd>Finding drivers near a point while they move: a grid of cells (geohash, H3) in memory, updated every few seconds. Matching must not give one driver to two riders.<span class="drill-use">Use: <a href="/topics/system-design/chat/">Design a chat system</a>, <a href="/topics/system-design/sharding/">Sharding</a>, <a href="/topics/system-design/hotel-reservation/">Design a hotel reservation system</a></span></dd></div><div><dt>Design Yelp or &quot;places near me&quot;</dt><dd>The same grid, but places hardly move, so it can be read from an index and cached.<span class="drill-use">Use: <a href="/topics/system-design/search/">Search systems</a>, <a href="/topics/system-design/caching/">Caching</a>, <a href="/topics/system-design/sharding/">Sharding</a></span></dd></div><div><dt>Design Ticketmaster</dt><dd>Everybody wants the same seats at 10:00. A waiting room, holds with an end time, and one row per seat.<span class="drill-use">Use: <a href="/topics/system-design/hotel-reservation/">Design a hotel reservation system</a>, <a href="/topics/system-design/rate-limiter/">Rate limiter</a>, <a href="/topics/system-design/payments/">Design a payment system</a></span></dd></div><div><dt>Design Google Docs</dt><dd>Many people type in one document. Changes are merged with operational transformation or CRDTs, and one server per document keeps the order.<span class="drill-use">Use: <a href="/topics/system-design/chat/">Design a chat system</a>, <a href="/topics/system-design/file-storage/">Design file storage (Drive-like)</a>, <a href="/topics/system-design/replication/">Replication</a></span></dd></div><div><dt>Design Twitter or X</dt><dd>Fan-out with famous accounts, plus search over fresh posts.<span class="drill-use">Use: <a href="/topics/system-design/news-feed/">Design a news feed</a>, <a href="/topics/system-design/search/">Search systems</a>, <a href="/topics/system-design/unique-id/">Design a unique ID generator</a></span></dd></div><div><dt>Design Instagram</dt><dd>A feed where the photos are the heavy part: upload straight to storage, make several sizes, serve from the edge.<span class="drill-use">Use: <a href="/topics/system-design/news-feed/">Design a news feed</a>, <a href="/topics/system-design/object-storage/">Design S3-like object storage</a>, <a href="/topics/system-design/cdn/">CDN</a></span></dd></div><div><dt>Design TikTok</dt><dd>Ranking for each person, and loading the next video before the thumb moves.<span class="drill-use">Use: <a href="/topics/system-design/video-streaming/">Design video streaming (YouTube-like)</a>, <a href="/topics/system-design/news-feed/">Design a news feed</a>, <a href="/topics/system-design/cdn/">CDN</a></span></dd></div><div><dt>Design Netflix</dt><dd>Few videos and many viewers, so files are placed near people before the evening starts.<span class="drill-use">Use: <a href="/topics/system-design/video-streaming/">Design video streaming (YouTube-like)</a>, <a href="/topics/system-design/cdn/">CDN</a>, <a href="/topics/system-design/observability/">Observability (logs, metrics, traces)</a></span></dd></div><div><dt>Design a job scheduler or cron</dt><dd>A job runs at its time, and only once although several schedulers watch. Leases, and jobs that may safely run twice.<span class="drill-use">Use: <a href="/topics/system-design/queues/">Message queues</a>, <a href="/topics/system-design/distributed-queue/">Design a distributed message queue</a>, <a href="/topics/system-design/hotel-reservation/">Design a hotel reservation system</a></span></dd></div><div><dt>Design an ad click counter</dt><dd>Counting a huge stream by minute: late events, repeated events and a total that must match the bill.<span class="drill-use">Use: <a href="/topics/system-design/distributed-queue/">Design a distributed message queue</a>, <a href="/topics/system-design/metrics-monitoring/">Design metrics monitoring and alerting</a>, <a href="/topics/system-design/payments/">Design a payment system</a></span></dd></div><div><dt>Design a distributed lock</dt><dd>A lock holder may be frozen and still believe it has the lock. Leases with an end, and a growing number (fencing token) that the store checks.<span class="drill-use">Use: <a href="/topics/system-design/cap/">CAP theorem and consistency</a>, <a href="/topics/system-design/replication/">Replication</a>, <a href="/topics/system-design/rate-limiter/">Rate limiter</a></span></dd></div><div><dt>Design a distributed cache</dt><dd>Placing keys, throwing out old ones, copies, and hot keys.<span class="drill-use">Use: <a href="/topics/system-design/caching/">Caching</a>, <a href="/topics/system-design/consistent-hashing/">Consistent hashing</a>, <a href="/topics/system-design/key-value-store/">Design a key-value store</a></span></dd></div><div><dt>Design Amazon or an online shop</dt><dd>Browsing can be old and fast, the last item and the payment must be right. Two halves with different rules.<span class="drill-use">Use: <a href="/topics/system-design/search/">Search systems</a>, <a href="/topics/system-design/hotel-reservation/">Design a hotel reservation system</a>, <a href="/topics/system-design/payments/">Design a payment system</a>, <a href="/topics/system-design/caching/">Caching</a></span></dd></div><div><dt>Design food delivery</dt><dd>An order is a long process with three parties, so write down its states. Plus the moving drivers from the taxi question.<span class="drill-use">Use: <a href="/topics/system-design/payments/">Design a payment system</a>, <a href="/topics/system-design/notifications/">Design a notification system</a>, <a href="/topics/system-design/queues/">Message queues</a></span></dd></div><div><dt>Design a stock exchange or trading app</dt><dd>One order book for each stock, handled in strict order by one thread, with a log to repeat it. Prices then go out to millions.<span class="drill-use">Use: <a href="/topics/system-design/distributed-queue/">Design a distributed message queue</a>, <a href="/topics/system-design/leaderboard/">Design a real-time leaderboard</a>, <a href="/topics/system-design/chat/">Design a chat system</a></span></dd></div><div><dt>Design Pastebin</dt><dd>A URL shortener whose value is text: large pastes go to object storage.<span class="drill-use">Use: <a href="/topics/system-design/url-shortener/">Design a URL shortener</a>, <a href="/topics/system-design/object-storage/">Design S3-like object storage</a></span></dd></div><div><dt>Design Zoom or video calls</dt><dd>Live media over UDP. A server forwards the streams (SFU), because everyone sending to everyone does not scale.<span class="drill-use">Use: <a href="/topics/system-design/video-streaming/">Design video streaming (YouTube-like)</a>, <a href="/topics/system-design/chat/">Design a chat system</a>, <a href="/topics/system-design/load-balancing/">Load balancing</a></span></dd></div><div><dt>Design a log search system</dt><dd>Mostly writes and few reads: buffer, index by time, throw old data away cheaply.<span class="drill-use">Use: <a href="/topics/system-design/distributed-queue/">Design a distributed message queue</a>, <a href="/topics/system-design/search/">Search systems</a>, <a href="/topics/system-design/observability/">Observability (logs, metrics, traces)</a></span></dd></div><div><dt>Design an online judge like LeetCode</dt><dd>Running code from strangers: isolated containers with limits on time and memory, behind a queue.<span class="drill-use">Use: <a href="/topics/system-design/queues/">Message queues</a>, <a href="/topics/system-design/leaderboard/">Design a real-time leaderboard</a>, <a href="/topics/system-design/rate-limiter/">Rate limiter</a></span></dd></div><div><dt>Design a feature-flag or config service</dt><dd>Read by every server on every request, so it lives in local memory and changes are pushed. It must work when the service is down.<span class="drill-use">Use: <a href="/topics/system-design/caching/">Caching</a>, <a href="/topics/system-design/cap/">CAP theorem and consistency</a>, <a href="/topics/system-design/cdn/">CDN</a></span></dd></div></dl></section></main><footer class="border-t" style="border-color: var(--border);"><div class="wrap flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between"><p class="flex items-center gap-2 muted"><span class="logo-mark !h-6 !w-6 !rounded-md" aria-hidden="true">
 <svg class="icon " aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="13"
