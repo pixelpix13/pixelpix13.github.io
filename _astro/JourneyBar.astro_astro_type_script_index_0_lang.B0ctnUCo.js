@@ -1,0 +1,1 @@
+import{t as e}from"./pathProgress.DxQDpgmh.js";var t=()=>{let t=e();for(let e of document.querySelectorAll(`[data-journey]`)){let n=0;for(let r of e.querySelectorAll(`.journey-seg`)){let e=t.has(r.dataset.key);r.classList.toggle(`is-done`,e),e&&n++}let r=e.querySelector(`[data-journey-done]`);r&&(r.textContent=String(n))}};t(),document.addEventListener(`sg-progress`,t);
