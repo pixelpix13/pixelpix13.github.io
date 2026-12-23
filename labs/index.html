@@ -4,7 +4,7 @@
         var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         if (dark) document.documentElement.classList.add('dark');
       })();
-    </script><link rel="stylesheet" href="/_astro/BaseLayout.B63PHSQA.css"></head><body class="flex min-h-screen flex-col"><p id="db-blocked" class="muted text-center text-[13px]" role="status" hidden>Close other Stack Guru tabs to finish an update.</p><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] btn">Skip to content</a><header class="site-header"><div class="wrap"><a href="/" class="logo" aria-label="Stack Guru home"><span class="logo-mark" aria-hidden="true">
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.CV4kaccP.css"></head><body class="flex min-h-screen flex-col"><p id="db-blocked" class="muted text-center text-[13px]" role="status" hidden>Close other Stack Guru tabs to finish an update.</p><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] btn">Skip to content</a><header class="site-header"><div class="wrap"><a href="/" class="logo" aria-label="Stack Guru home"><span class="logo-mark" aria-hidden="true">
 <svg class="icon " aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="16"
@@ -1584,7 +1584,390 @@ State</li><li class="chip !text-[12.5px]" data-lab-lesson="design-patterns/chain
   <circle cx="12" cy="12" r="10" />
   <path d="M12 6v6l4 2" />
 </svg>
-Chain of Responsibility</li></ul><div class="mt-auto pt-1"><p class="text-[13px] muted">Planned for a later batch.</p></div></li></ul><p class="mt-6 text-[13.5px] muted">Labs are always open. A lab is marked "ready" once you have marked every lesson it combines as studied.</p></main><footer class="border-t" style="border-color: var(--border);"><div class="wrap flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between"><p class="flex items-center gap-2 muted"><span class="logo-mark !h-6 !w-6 !rounded-md" aria-hidden="true">
+Chain of Responsibility</li></ul><div class="mt-auto pt-1"><p class="text-[13px] muted">Planned for a later batch.</p></div></li><li id="lab-objects-in-memory" class="card lab-card flex flex-col gap-3 p-5" data-lab="objects-in-memory" data-lab-keys="csharp/how-dotnet-runs csharp/types csharp/classes-objects csharp/inheritance-interfaces"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md " aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <polyline points="3.29 7 12 12 20.71 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-2"><span class="font-semibold" style="color: var(--text)">Objects in memory</span><span class="badge">coming</span></p><p class="mt-1 text-[14px] leading-relaxed">One small shop program. Follow each value and each object from the source code to the output, and find the three bugs.</p></div></div><p class="text-[12.5px] font-semibold">Combines</p><ul class="flex flex-wrap gap-1.5"><li class="chip !text-[12.5px]" data-lab-lesson="csharp/how-dotnet-runs">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</svg>
+How .NET runs your code (IL, CLR, JIT)</li><li class="chip !text-[12.5px]" data-lab-lesson="csharp/types">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</svg>
+Value types vs reference types</li><li class="chip !text-[12.5px]" data-lab-lesson="csharp/classes-objects">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</svg>
+Classes, objects and encapsulation</li><li class="chip !text-[12.5px]" data-lab-lesson="csharp/inheritance-interfaces">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</svg>
+Inheritance, interfaces and abstract classes</li></ul><div class="mt-auto pt-1"><p class="text-[13px] muted">Planned for a later batch.</p></div></li><li id="lab-typed-toolbox" class="card lab-card flex flex-col gap-3 p-5" data-lab="typed-toolbox" data-lab-keys="csharp/generics csharp/delegates-events csharp/records csharp/pattern-matching"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md " aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" />
+  <path d="m18 15 4-4" />
+  <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-2"><span class="font-semibold" style="color: var(--text)">The typed toolbox</span><span class="badge">coming</span></p><p class="mt-1 text-[14px] leading-relaxed">Build one generic, null-safe event log out of records, delegates and pattern matching.</p></div></div><p class="text-[12.5px] font-semibold">Combines</p><ul class="flex flex-wrap gap-1.5"><li class="chip !text-[12.5px]" data-lab-lesson="csharp/generics">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Generics and constraints</li><li class="chip !text-[12.5px]" data-lab-lesson="csharp/delegates-events">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Delegates and events</li><li class="chip !text-[12.5px]" data-lab-lesson="csharp/records">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Records</li><li class="chip !text-[12.5px]" data-lab-lesson="csharp/pattern-matching">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Pattern matching</li></ul><div class="mt-auto pt-1"><p class="text-[13px] muted">Planned for a later batch.</p></div></li><li id="lab-async-control-room" class="card lab-card flex flex-col gap-3 p-5" data-lab="async-control-room" data-lab-keys="csharp/async-await-task csharp/threads-locks csharp/cancellation csharp/deadlocks"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md " aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-2"><span class="font-semibold" style="color: var(--text)">Async control room</span><span class="badge">coming</span></p><p class="mt-1 text-[14px] leading-relaxed">Many calls in flight at once. Cancel some, protect shared data, and get out of a deadlock.</p></div></div><p class="text-[12.5px] font-semibold">Combines</p><ul class="flex flex-wrap gap-1.5"><li class="chip !text-[12.5px]" data-lab-lesson="csharp/async-await-task">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+async/await and Task</li><li class="chip !text-[12.5px]" data-lab-lesson="csharp/threads-locks">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Threads, locks and thread safety</li><li class="chip !text-[12.5px]" data-lab-lesson="csharp/cancellation">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Cancellation tokens</li><li class="chip !text-[12.5px]" data-lab-lesson="csharp/deadlocks">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Async deadlocks and how to avoid them</li></ul><div class="mt-auto pt-1"><p class="text-[13px] muted">Planned for a later batch.</p></div></li><li id="lab-api-from-zero" class="card lab-card flex flex-col gap-3 p-5" data-lab="api-from-zero" data-lab-keys="aspnet-core/middleware-pipeline aspnet-core/routing aspnet-core/model-binding-validation aspnet-core/di-lifetimes"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md " aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-2"><span class="font-semibold" style="color: var(--text)">One API request, end to end</span><span class="badge">coming</span></p><p class="mt-1 text-[14px] leading-relaxed">Send a request through middleware, routing, binding, validation and dependency injection, and break each stop on the way.</p></div></div><p class="text-[12.5px] font-semibold">Combines</p><ul class="flex flex-wrap gap-1.5"><li class="chip !text-[12.5px]" data-lab-lesson="aspnet-core/middleware-pipeline">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Middleware pipeline</li><li class="chip !text-[12.5px]" data-lab-lesson="aspnet-core/routing">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Routing</li><li class="chip !text-[12.5px]" data-lab-lesson="aspnet-core/model-binding-validation">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Model binding and validation</li><li class="chip !text-[12.5px]" data-lab-lesson="aspnet-core/di-lifetimes">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Dependency injection lifetimes</li></ul><div class="mt-auto pt-1"><p class="text-[13px] muted">Planned for a later batch.</p></div></li><li id="lab-slow-endpoint" class="card lab-card flex flex-col gap-3 p-5" data-lab="slow-endpoint" data-lab-keys="ef-core/change-tracking ef-core/include-vs-projection ef-core/n-plus-one ef-core/query-performance"><div class="flex items-start gap-3"><span class="icon-tile icon-tile--md " aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-2"><span class="font-semibold" style="color: var(--text)">Rescue the slow endpoint</span><span class="badge">coming</span></p><p class="mt-1 text-[14px] leading-relaxed">An endpoint takes seconds. Read the SQL it sends, then fix tracking, N+1 queries and missing pages one by one.</p></div></div><p class="text-[12.5px] font-semibold">Combines</p><ul class="flex flex-wrap gap-1.5"><li class="chip !text-[12.5px]" data-lab-lesson="ef-core/change-tracking">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Change tracking</li><li class="chip !text-[12.5px]" data-lab-lesson="ef-core/include-vs-projection">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Include vs projection</li><li class="chip !text-[12.5px]" data-lab-lesson="ef-core/n-plus-one">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+The N+1 query problem</li><li class="chip !text-[12.5px]" data-lab-lesson="ef-core/query-performance">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+Finding and fixing slow queries</li></ul><div class="mt-auto pt-1"><p class="text-[13px] muted">Planned for a later batch.</p></div></li></ul><p class="mt-6 text-[13.5px] muted">Labs are always open. A lab is marked "ready" once you have marked every lesson it combines as studied.</p></main><footer class="border-t" style="border-color: var(--border);"><div class="wrap flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between"><p class="flex items-center gap-2 muted"><span class="logo-mark !h-6 !w-6 !rounded-md" aria-hidden="true">
 <svg class="icon " aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="13"
