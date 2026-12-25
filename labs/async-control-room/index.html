@@ -1,0 +1,809 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Stack Guru — private interview study site"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>Async control room · lab · Stack Guru</title><script>
+      (function () {
+        var saved = localStorage.getItem('sg-theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.DFtDMGZ0.css"><style>@layer components{.journey{border:1px solid var(--border);background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--highlight);padding:12px 14px 10px}.journey-head{justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;display:flex}.journey-title{min-width:0;color:var(--text);align-items:center;gap:6px;font-weight:550;display:flex}.journey-title .icon{color:var(--accent-text);flex:none}.journey-count{white-space:nowrap;font-variant-numeric:tabular-nums}.journey-rail{align-items:center;gap:3px;margin-top:10px;display:flex}.journey-seg{flex:1 1 0;min-width:0}.journey-seg>a{background:var(--surface-3);height:6px;transition:background-color .18s ease, transform .12s var(--ease-out);border-radius:3px;display:block}.journey-seg.is-planned>a{background:color-mix(in srgb, var(--surface-3) 60%, transparent)}.journey-seg.is-done>a{background:var(--accent)}.journey-seg.is-lab{flex:0 0 12px}.journey-seg.is-lab>a{background:var(--surface);border:1.5px solid var(--muted);border-radius:2px;width:10px;height:10px;margin-inline:auto;transform:rotate(45deg)}.journey-seg.is-lab.is-done>a{background:var(--accent);border-color:var(--accent)}.journey-seg.is-current>a{background:var(--text);height:10px}.journey-seg.is-lab.is-current>a{background:var(--text);border-color:var(--text);width:12px;height:12px}.journey-seg.is-current.is-done>a{background:var(--accent);box-shadow:0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent)}@media (hover:hover) and (pointer:fine){.journey-seg:not(.is-lab)>a:hover{background:var(--muted);transform:scaleY(1.6)}.journey-seg.is-done:not(.is-lab)>a:hover{background:var(--accent-hover)}}.journey-nav{justify-content:space-between;gap:12px;margin-top:6px;display:flex}.journey-link{min-width:0;max-width:48%;min-height:32px;transition:color var(--m-out) ease;align-items:center;gap:6px;font-size:13px;display:inline-flex;color:var(--muted)!important}.journey-link--next{font-weight:550;color:var(--text)!important}@media (hover:hover) and (pointer:fine){.journey-link:hover{color:var(--text)!important}}@media (pointer:coarse){.journey-link{min-height:44px}.journey-seg>a{height:10px}}.journey-cards{gap:12px;margin-top:40px;display:grid}@media (width>=640px){.journey-cards{grid-template-columns:1fr 1fr}}.journey-card{flex-direction:column;gap:4px;display:flex}.journey-card-title{color:var(--text);font-size:16px;font-weight:600;line-height:1.35}.journey-card--lab{border-color:color-mix(in srgb, var(--accent) 40%, var(--border));background:linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface)}@media (width<=639px){.journey-card.text-right{text-align:left}.journey-card .justify-end{justify-content:flex-start}}}
+</style></head><body class="flex min-h-screen flex-col"><p id="db-blocked" class="muted text-center text-[13px]" role="status" hidden>Close other Stack Guru tabs to finish an update.</p><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] btn">Skip to content</a><header class="site-header"><div class="wrap"><a href="/" class="logo" aria-label="Stack Guru home"><span class="logo-mark" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg>
+</span><span>Stack Guru</span></a><nav aria-label="Main" class="nav-links"><a href="/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg>
+Home</a><a href="/tracks/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+Tracks</a><a href="/labs/" class="nav-link" aria-current="page">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>
+Labs</a><a href="/simulations/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg>
+Simulations</a><a href="/review/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+</svg>
+Review</a><a href="/tracker/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />
+</svg>
+Progress</a><a href="/glossary/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+  <path d="m8 13 4-7 4 7" />
+  <path d="M9.1 11h5.7" />
+</svg>
+Glossary</a><a href="/playground/sql/" class="nav-link">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg>
+SQL</a></nav><div class="ml-auto flex items-center gap-1.5"><button type="button" class="search-trigger" data-open-search aria-label="Search the site" aria-keyshortcuts="Control+K">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<span class="hidden pr-6 sm:inline lg:pr-10">Search…</span><kbd class="hidden sm:inline-flex" data-kbd-mod>Ctrl K</kbd></button><a href="/settings/" class="icon-btn" aria-label="Settings" title="Settings">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+</a><button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch between light and dark theme" title="Light or dark"><span class="dark:hidden">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+</span><span class="hidden dark:inline">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+</span></button><button id="menu-toggle" type="button" class="icon-btn min-[1000px]:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span data-when="closed">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</span><span data-when="open" hidden>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span></button></div></div></header><div id="mobile-menu" class="sheet" hidden><nav aria-label="Main (mobile)"><a href="/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg>
+</span>Home<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/tracks/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+</span>Tracks<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/labs/" aria-current="page"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>
+</span>Labs<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/simulations/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg>
+</span>Simulations<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/review/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+</svg>
+</span>Review<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/tracker/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />
+</svg>
+</span>Progress<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/glossary/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+  <path d="m8 13 4-7 4 7" />
+  <path d="M9.1 11h5.7" />
+</svg>
+</span>Glossary<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/playground/sql/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg>
+</span>SQL<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a><a href="/settings/"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+</span>Settings<span class="ml-auto muted">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span></a></nav></div><main id="main" class="wrap flex-1 pt-8 pb-20 sm:pt-10" data-pagefind-body><div class="mb-6"><nav class="journey" aria-label="Learning path" data-journey data-current="lab:async-control-room"><div class="journey-head"><p class="journey-title">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" />
+  <circle cx="18" cy="19" r="3" />
+  <circle cx="6" cy="5" r="3" />
+</svg>
+<span class="truncate">.NET backend</span><span class="muted">·</span><span class="muted truncate">Async and threads 5 of 5</span></p><p class="journey-count muted"><span data-journey-done>0</span> of 68 done</p></div><ol class="journey-rail"><li class="journey-seg" data-key="csharp/how-dotnet-runs"><a href="/topics/csharp/how-dotnet-runs/" aria-label="1. How .NET runs your code (IL, CLR, JIT)" title="How .NET runs your code (IL, CLR, JIT)" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/types"><a href="/topics/csharp/types/" aria-label="2. Value types vs reference types" title="Value types vs reference types" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/classes-objects"><a href="/topics/csharp/classes-objects/" aria-label="3. Classes, objects and encapsulation" title="Classes, objects and encapsulation" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/inheritance-interfaces"><a href="/topics/csharp/inheritance-interfaces/" aria-label="4. Inheritance, interfaces and abstract classes" title="Inheritance, interfaces and abstract classes" class="no-underline"></a></li><li class="journey-seg is-lab" data-key="lab:objects-in-memory"><a href="/labs/objects-in-memory/" aria-label="5. Objects in memory (lab)" title="Objects in memory" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/strings"><a href="/topics/csharp/strings/" aria-label="6. Strings and StringBuilder" title="Strings and StringBuilder" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/exceptions"><a href="/topics/csharp/exceptions/" aria-label="7. Exceptions and error handling" title="Exceptions and error handling" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/nullable-references"><a href="/topics/csharp/nullable-references/" aria-label="8. Nullable reference types" title="Nullable reference types" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/generics"><a href="/topics/csharp/generics/" aria-label="9. Generics and constraints" title="Generics and constraints" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/delegates-events"><a href="/topics/csharp/delegates-events/" aria-label="10. Delegates and events" title="Delegates and events" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/records"><a href="/topics/csharp/records/" aria-label="11. Records" title="Records" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/pattern-matching"><a href="/topics/csharp/pattern-matching/" aria-label="12. Pattern matching" title="Pattern matching" class="no-underline"></a></li><li class="journey-seg is-lab" data-key="lab:typed-toolbox"><a href="/labs/typed-toolbox/" aria-label="13. The typed toolbox (lab)" title="The typed toolbox" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/collections"><a href="/topics/csharp/collections/" aria-label="14. Collections (List, Dictionary, HashSet…)" title="Collections (List, Dictionary, HashSet…)" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/iterators"><a href="/topics/csharp/iterators/" aria-label="15. IEnumerable, iterators and yield" title="IEnumerable, iterators and yield" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/idisposable-gc"><a href="/topics/csharp/idisposable-gc/" aria-label="16. IDisposable and garbage collection" title="IDisposable and garbage collection" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/reflection-attributes"><a href="/topics/csharp/reflection-attributes/" aria-label="17. Attributes and reflection" title="Attributes and reflection" class="no-underline"></a></li><li class="journey-seg" data-key="linq/deferred-execution"><a href="/topics/linq/deferred-execution/" aria-label="18. Deferred execution" title="Deferred execution" class="no-underline"></a></li><li class="journey-seg" data-key="linq/projection"><a href="/topics/linq/projection/" aria-label="19. Projection (Select)" title="Projection (Select)" class="no-underline"></a></li><li class="journey-seg" data-key="linq/grouping"><a href="/topics/linq/grouping/" aria-label="20. Grouping" title="Grouping" class="no-underline"></a></li><li class="journey-seg" data-key="linq/joins"><a href="/topics/linq/joins/" aria-label="21. Joins" title="Joins" class="no-underline"></a></li><li class="journey-seg" data-key="linq/iqueryable-vs-ienumerable"><a href="/topics/linq/iqueryable-vs-ienumerable/" aria-label="22. IQueryable vs IEnumerable" title="IQueryable vs IEnumerable" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/async-await-task"><a href="/topics/csharp/async-await-task/" aria-label="23. async/await and Task" title="async/await and Task" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/threads-locks"><a href="/topics/csharp/threads-locks/" aria-label="24. Threads, locks and thread safety" title="Threads, locks and thread safety" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/cancellation"><a href="/topics/csharp/cancellation/" aria-label="25. Cancellation tokens" title="Cancellation tokens" class="no-underline"></a></li><li class="journey-seg" data-key="csharp/deadlocks"><a href="/topics/csharp/deadlocks/" aria-label="26. Async deadlocks and how to avoid them" title="Async deadlocks and how to avoid them" class="no-underline"></a></li><li class="journey-seg is-lab is-current" data-key="lab:async-control-room"><a href="/labs/async-control-room/" aria-label="27. Async control room (lab)" aria-current="step" title="Async control room" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="rest-api/verbs"><a href="/tracks/rest-api/#topic-verbs" aria-label="28. HTTP verbs (coming)" title="HTTP verbs" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="rest-api/status-codes"><a href="/tracks/rest-api/#topic-status-codes" aria-label="29. Status codes (coming)" title="Status codes" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="rest-api/idempotency"><a href="/tracks/rest-api/#topic-idempotency" aria-label="30. Idempotency (coming)" title="Idempotency" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="rest-api/pagination-filtering"><a href="/tracks/rest-api/#topic-pagination-filtering" aria-label="31. Pagination and filtering (coming)" title="Pagination and filtering" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="rest-api/http-caching"><a href="/tracks/rest-api/#topic-http-caching" aria-label="32. HTTP caching and ETags (coming)" title="HTTP caching and ETags" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="rest-api/contracts-openapi"><a href="/tracks/rest-api/#topic-contracts-openapi" aria-label="33. API contracts and OpenAPI (coming)" title="API contracts and OpenAPI" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/request-lifecycle"><a href="/tracks/aspnet-core/#topic-request-lifecycle" aria-label="34. From HTTP request to response (Kestrel and the host) (coming)" title="From HTTP request to response (Kestrel and the host)" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/middleware-pipeline"><a href="/tracks/aspnet-core/#topic-middleware-pipeline" aria-label="35. Middleware pipeline (coming)" title="Middleware pipeline" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/routing"><a href="/tracks/aspnet-core/#topic-routing" aria-label="36. Routing (coming)" title="Routing" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/minimal-apis-vs-controllers"><a href="/tracks/aspnet-core/#topic-minimal-apis-vs-controllers" aria-label="37. Minimal APIs vs controllers (coming)" title="Minimal APIs vs controllers" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/model-binding-validation"><a href="/tracks/aspnet-core/#topic-model-binding-validation" aria-label="38. Model binding and validation (coming)" title="Model binding and validation" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/di-lifetimes"><a href="/tracks/aspnet-core/#topic-di-lifetimes" aria-label="39. Dependency injection lifetimes (coming)" title="Dependency injection lifetimes" class="no-underline"></a></li><li class="journey-seg is-lab is-planned" data-key="lab:api-from-zero"><a href="/labs/#lab-api-from-zero" aria-label="40. One API request, end to end (lab) (coming)" title="One API request, end to end" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/configuration-options"><a href="/tracks/aspnet-core/#topic-configuration-options" aria-label="41. Configuration and the options pattern (coming)" title="Configuration and the options pattern" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/logging"><a href="/tracks/aspnet-core/#topic-logging" aria-label="42. Logging (coming)" title="Logging" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/problem-details"><a href="/tracks/aspnet-core/#topic-problem-details" aria-label="43. ProblemDetails error responses (coming)" title="ProblemDetails error responses" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/filters"><a href="/tracks/aspnet-core/#topic-filters" aria-label="44. Filters and endpoint filters (coming)" title="Filters and endpoint filters" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/cors"><a href="/tracks/aspnet-core/#topic-cors" aria-label="45. CORS in ASP.NET Core (coming)" title="CORS in ASP.NET Core" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/pagination"><a href="/tracks/aspnet-core/#topic-pagination" aria-label="46. Pagination (coming)" title="Pagination" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/api-versioning"><a href="/tracks/aspnet-core/#topic-api-versioning" aria-label="47. API versioning (coming)" title="API versioning" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/httpclient-resilience"><a href="/tracks/aspnet-core/#topic-httpclient-resilience" aria-label="48. HttpClient, retries and timeouts (coming)" title="HttpClient, retries and timeouts" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/background-services"><a href="/tracks/aspnet-core/#topic-background-services" aria-label="49. Background services (coming)" title="Background services" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/caching-rate-limiting"><a href="/tracks/aspnet-core/#topic-caching-rate-limiting" aria-label="50. Output caching and rate limiting (coming)" title="Output caching and rate limiting" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="aspnet-core/health-checks"><a href="/tracks/aspnet-core/#topic-health-checks" aria-label="51. Health checks (coming)" title="Health checks" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="ef-core/dbcontext"><a href="/tracks/ef-core/#topic-dbcontext" aria-label="52. DbContext (coming)" title="DbContext" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="ef-core/migrations"><a href="/tracks/ef-core/#topic-migrations" aria-label="53. Migrations (coming)" title="Migrations" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="ef-core/relationships"><a href="/tracks/ef-core/#topic-relationships" aria-label="54. Relationships (coming)" title="Relationships" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="ef-core/change-tracking"><a href="/tracks/ef-core/#topic-change-tracking" aria-label="55. Change tracking (coming)" title="Change tracking" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="ef-core/include-vs-projection"><a href="/tracks/ef-core/#topic-include-vs-projection" aria-label="56. Include vs projection (coming)" title="Include vs projection" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="ef-core/n-plus-one"><a href="/tracks/ef-core/#topic-n-plus-one" aria-label="57. The N+1 query problem (coming)" title="The N+1 query problem" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="ef-core/query-performance"><a href="/tracks/ef-core/#topic-query-performance" aria-label="58. Finding and fixing slow queries (coming)" title="Finding and fixing slow queries" class="no-underline"></a></li><li class="journey-seg is-lab is-planned" data-key="lab:slow-endpoint"><a href="/labs/#lab-slow-endpoint" aria-label="59. Rescue the slow endpoint (lab) (coming)" title="Rescue the slow endpoint" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="ef-core/transactions"><a href="/tracks/ef-core/#topic-transactions" aria-label="60. Transactions (coming)" title="Transactions" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="ef-core/concurrency"><a href="/tracks/ef-core/#topic-concurrency" aria-label="61. Optimistic concurrency (coming)" title="Optimistic concurrency" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="ef-core/raw-sql"><a href="/tracks/ef-core/#topic-raw-sql" aria-label="62. Raw SQL (coming)" title="Raw SQL" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="ef-core/multi-tenant"><a href="/tracks/ef-core/#topic-multi-tenant" aria-label="63. Multi-tenant schemas and global query filters (coming)" title="Multi-tenant schemas and global query filters" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="architecture/clean-architecture"><a href="/tracks/architecture/#topic-clean-architecture" aria-label="64. Clean Architecture (layers and the dependency rule) (coming)" title="Clean Architecture (layers and the dependency rule)" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="architecture/cqrs-mediator"><a href="/tracks/architecture/#topic-cqrs-mediator" aria-label="65. CQRS and the Mediator pipeline basics (coming)" title="CQRS and the Mediator pipeline basics" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="testing/xunit"><a href="/tracks/testing/#topic-xunit" aria-label="66. xUnit (coming)" title="xUnit" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="testing/moq"><a href="/tracks/testing/#topic-moq" aria-label="67. Moq and test doubles (coming)" title="Moq and test doubles" class="no-underline"></a></li><li class="journey-seg is-planned" data-key="testing/webapplicationfactory"><a href="/tracks/testing/#topic-webapplicationfactory" aria-label="68. Integration tests with WebApplicationFactory (coming)" title="Integration tests with WebApplicationFactory" class="no-underline"></a></li></ol><div class="journey-nav"><a href="/topics/csharp/deadlocks/" class="journey-link no-underline" data-journey-prev>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+<span class="truncate">Async deadlocks and how to avoid them</span></a><a href="/tracks/rest-api/#topic-verbs" class="journey-link journey-link--next no-underline" data-journey-next><span class="truncate">HTTP verbs</span>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</a></div></nav><script type="module" src="/_astro/JourneyBar.astro_astro_type_script_index_0_lang.B0ctnUCo.js"></script></div><header class="page-header enter"><div class="flex items-start gap-4"><span class="icon-tile icon-tile--lg icon-tile--accent hidden sm:inline-grid" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="eyebrow">Combine your skills</p><h1 class="page-title">Async control room</h1><p class="lead mt-2 max-w-[62ch]">Many calls in flight at once. Cancel some, protect shared data, and get out of a deadlock.</p><div><p class="mt-4 text-[13px] font-semibold">Combines</p><ul class="lab-combines" data-lab-combines><li><a href="/topics/csharp/async-await-task/" class="chip no-underline" data-written="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</svg>
+async/await and Task</a></li><li><a href="/topics/csharp/threads-locks/" class="chip no-underline" data-written="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</svg>
+Threads, locks and thread safety</a></li><li><a href="/topics/csharp/cancellation/" class="chip no-underline" data-written="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</svg>
+Cancellation tokens</a></li><li><a href="/topics/csharp/deadlocks/" class="chip no-underline" data-written="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</svg>
+Async deadlocks and how to avoid them</a></li></ul></div></div></div></header><section aria-label="Live system" class="mt-8" data-topic="lab:async-control-room"><div class="play-guide" data-play-guide="lab:async-control-room"><section class="guide-step" aria-labelledby="guide-story" data-unit="part:lab:async-control-room#story"><p class="guide-num"><span>1</span>The story</p><h3 id="guide-story" class="guide-title">Six water stations</h3><div class="guide-prose"><p>A small town has six water stations. In the control room, one person sits at a screen. A click on Refresh asks each station for its number and shows the sum.</p><p>The first version froze the screen. So it was repaired. Then it was slow, and that was repaired too. After that, the sum was wrong.</p><p>You get the same four parts. Repair them in any order, and watch what each repair brings to light.</p><p>Where the story breaks: a person would call the stations by phone and notice that five numbers are missing. The screen shows 10, and looks very sure of it.</p></div><div class="guide-map" role="table" aria-label="How the story maps to the simulator"><div class="guide-map-row guide-map-head" role="row"><span role="columnheader">In the story</span><span aria-hidden="true"></span><span role="columnheader">In the simulator</span></div><div class="guide-map-row" role="row"><span role="cell">The person at the screen</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">The only thread of the window</span></div><div class="guide-map-row" role="row"><span role="cell">A call to a station</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">Ask, which takes 100 ms</span></div><div class="guide-map-row" role="row"><span role="cell">The sheet with the sum</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">The shared number sum</span></div><div class="guide-map-row" role="row"><span role="cell">Going home before the numbers are in</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">Close after 50 ms</span></div></div></section><section class="guide-step" aria-labelledby="guide-how" data-unit="part:lab:async-control-room#how"><p class="guide-num"><span>2</span>How the simulator works</p><h3 id="guide-how" class="guide-title">The controls, and what you will see</h3><div class="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2"><dl class="guide-controls"><div><dt>The four pieces</dt><dd>The weak and the good version of each. A change means a new build, so run it again.</dd></div><div><dt>Refresh, and wait for it</dt><dd>Asks the six stations and waits for the sum.</dd></div><div><dt>Refresh, and close after 50 ms</dt><dd>The user leaves before the first answer is here.</dd></div><div><dt>Start over</dt><dd>Puts the weak pieces back and clears everything.</dd></div></dl><div class="grid content-start gap-4"><div><p class="label">What it shows</p><ul class="guide-list mt-1.5"><li>When the page is ready, and what the sum is.</li><li>What each station answered, and when.</li><li>How many answers were loaded for nobody.</li></ul></div><div class="guide-try"><p class="label flex items-center gap-1.5">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+Try this first</p><ol class="guide-list guide-list--num mt-1.5"><li>Run the first version, and find out who waits for whom.</li><li>Then change one piece at a time, and run it after each change.</li></ol></div></div></div></section><section class="guide-step guide-step--sim" aria-labelledby="guide-sim" id="play" data-unit="part:lab:async-control-room#play"><p class="guide-num"><span>3</span>The live system</p><h3 id="guide-sim" class="sr-only">The live system</h3><div class="mt-2"><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="Z1DQP0F" prefix="r1" component-url="/_astro/AsyncControlRoomLab.CUFg5ngy.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;AsyncControlRoomLab&quot;,&quot;value&quot;:true}" await-children><div class="not-prose" data-control-room-lab="true"><div class="grid grid-cols-1 gap-4 lg:grid-cols-[340px_minmax(0,1fr)]"><div class="card op-controls min-w-0"><p class="label">The four pieces</p><p class="mt-1 text-[12.5px] muted">Changing a piece means a new build, so you have to run it again.</p><div class="mt-3 grid gap-4"><fieldset class="min-w-0"><legend class="text-sm font-semibold">The click waits with</legend><div class="mt-1 flex flex-wrap gap-2"><label class="filter-chip"><input type="radio" name="cr-wait" checked=""/><span>.Result</span></label><label class="filter-chip"><input type="radio" name="cr-wait"/><span>await</span></label></div><p class="mt-1.5 break-words font-mono text-[12px] muted">Show(RefreshAsync(token).Result);</p></fieldset><fieldset class="min-w-0"><legend class="text-sm font-semibold">The six calls</legend><div class="mt-1 flex flex-wrap gap-2"><label class="filter-chip"><input type="radio" name="cr-calls" checked=""/><span>one after the other</span></label><label class="filter-chip"><input type="radio" name="cr-calls"/><span>all at once</span></label></div><p class="mt-1.5 break-words font-mono text-[12px] muted">foreach (var id in ids) await AddAsync(id);</p></fieldset><fieldset class="min-w-0"><legend class="text-sm font-semibold">Adding to the sum</legend><div class="mt-1 flex flex-wrap gap-2"><label class="filter-chip"><input type="radio" name="cr-add" checked=""/><span>in one line</span></label><label class="filter-chip"><input type="radio" name="cr-add"/><span>wait first, then lock</span></label></div><p class="mt-1.5 break-words font-mono text-[12px] muted">sum += await Ask(id);</p></fieldset><fieldset class="min-w-0"><legend class="text-sm font-semibold">The token</legend><div class="mt-1 flex flex-wrap gap-2"><label class="filter-chip"><input type="radio" name="cr-token" checked=""/><span>not used</span></label><label class="filter-chip"><input type="radio" name="cr-token"/><span>passed on</span></label></div><p class="mt-1.5 break-words font-mono text-[12px] muted">Ask(id)</p></fieldset></div><div class="mt-5"><button type="button" class="btn btn-sm pointer-coarse:min-h-11" data-testid="cr-reset" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Start over</button></div></div><div class="grid min-w-0 grid-cols-1 content-start gap-4"><div class="card op-stage min-w-0"><p class="label">Click on Refresh</p><div class="mt-2 flex flex-wrap gap-2"><button type="button" class="btn btn-sm pointer-coarse:min-h-11" data-testid="cr-stay"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>Refresh, and wait for it</button><button type="button" class="btn btn-sm pointer-coarse:min-h-11" data-testid="cr-leave"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>Refresh, and close after 50 ms</button></div><p class="mt-3 min-h-[2.8em] text-[13.5px] leading-relaxed" role="status" data-testid="cr-note">Nothing was run yet. Start with the first button.</p></div><div class="card op-stage min-w-0"><p class="label">What the room should do</p><table class="sr-table mt-2"><caption class="sr-only">Expected and real values</caption><thead><tr><th scope="col">Line</th><th scope="col" class="whitespace-nowrap">Should be</th><th scope="col">Is</th></tr></thead><tbody><tr><th scope="row">The page is ready after</th><td class="whitespace-nowrap">100 ms</td><td class="whitespace-nowrap" data-testid="cr-is-ready">-</td></tr><tr><th scope="row">Sum of the six answers</th><td class="whitespace-nowrap">60</td><td class="whitespace-nowrap" data-testid="cr-is-sum">-</td></tr><tr><th scope="row">Answers loaded for nobody</th><td class="whitespace-nowrap">0</td><td class="whitespace-nowrap" data-testid="cr-is-late">-</td></tr></tbody></table></div><div class="card op-stage min-w-0"><p class="label">The window and its stations</p><div class="mt-2 min-w-0 [contain:inline-size]"><div class="op-svg-wrap" tabindex="0" role="group" aria-label="Picture of this step, scrolls sideways on small screens"><svg viewBox="0 0 760 452" role="img" aria-labelledby="async-control-room-t async-control-room-d" class="op-svg"><title id="async-control-room-t">The window and its six stations</title><desc id="async-control-room-d">The control room: Window (its only thread free, the user is here); Sum (value none); Token (canceled no, the calls know it no). Stations, 100 ms each: Station 1 (answer not asked); Station 2 (answer not asked); Station 3 (answer not asked); Station 4 (answer not asked); Station 5 (answer not asked); Station 6 (answer not asked)</desc><defs><marker id="async-control-room-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-2)"></path></marker></defs><text x="16" y="24" font-size="13" font-weight="600" fill="var(--text-2)">The control room</text><text x="416" y="24" font-size="13" font-weight="600" fill="var(--text-2)">Stations, 100 ms each</text><g opacity="1"><rect x="16" y="40" width="328" height="80" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="28" y="58" font-size="13" font-weight="600" fill="var(--text)">Window</text><g><rect x="22" y="67" width="316" height="21" rx="4" fill="var(--surface-2)"></rect><text x="28" y="82" font-size="12" fill="var(--text-2)">its only thread</text><text x="332" y="82" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)">free</text></g><g><rect x="22" y="91" width="316" height="21" rx="4" fill="var(--surface-2)"></rect><text x="28" y="106" font-size="12" fill="var(--text-2)">the user</text><text x="332" y="106" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)">is here</text></g></g><g opacity="1"><rect x="16" y="132" width="328" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="28" y="150" font-size="13" font-weight="600" fill="var(--text)">Sum</text><g><rect x="22" y="159" width="316" height="21" rx="4" fill="var(--surface-2)"></rect><text x="28" y="174" font-size="12" fill="var(--text-2)">value</text><text x="332" y="174" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)">none</text></g></g><g opacity="1"><rect x="16" y="200" width="328" height="80" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="28" y="218" font-size="13" font-weight="600" fill="var(--text)">Token</text><g><rect x="22" y="227" width="316" height="21" rx="4" fill="var(--surface-2)"></rect><text x="28" y="242" font-size="12" fill="var(--text-2)">canceled</text><text x="332" y="242" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)">no</text></g><g><rect x="22" y="251" width="316" height="21" rx="4" fill="var(--surface)"></rect><text x="28" y="266" font-size="12" fill="var(--text-2)">the calls know it</text><text x="332" y="266" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)">no</text></g></g><g opacity="1"><rect x="416" y="40" width="328" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="428" y="58" font-size="13" font-weight="600" fill="var(--text)">Station 1</text><g><rect x="422" y="67" width="316" height="21" rx="4" fill="var(--surface)"></rect><text x="428" y="82" font-size="12" fill="var(--text-2)">answer</text><text x="732" y="82" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)">not asked</text></g></g><g opacity="1"><rect x="416" y="108" width="328" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="428" y="126" font-size="13" font-weight="600" fill="var(--text)">Station 2</text><g><rect x="422" y="135" width="316" height="21" rx="4" fill="var(--surface)"></rect><text x="428" y="150" font-size="12" fill="var(--text-2)">answer</text><text x="732" y="150" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)">not asked</text></g></g><g opacity="1"><rect x="416" y="176" width="328" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="428" y="194" font-size="13" font-weight="600" fill="var(--text)">Station 3</text><g><rect x="422" y="203" width="316" height="21" rx="4" fill="var(--surface)"></rect><text x="428" y="218" font-size="12" fill="var(--text-2)">answer</text><text x="732" y="218" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)">not asked</text></g></g><g opacity="1"><rect x="416" y="244" width="328" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="428" y="262" font-size="13" font-weight="600" fill="var(--text)">Station 4</text><g><rect x="422" y="271" width="316" height="21" rx="4" fill="var(--surface)"></rect><text x="428" y="286" font-size="12" fill="var(--text-2)">answer</text><text x="732" y="286" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)">not asked</text></g></g><g opacity="1"><rect x="416" y="312" width="328" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="428" y="330" font-size="13" font-weight="600" fill="var(--text)">Station 5</text><g><rect x="422" y="339" width="316" height="21" rx="4" fill="var(--surface)"></rect><text x="428" y="354" font-size="12" fill="var(--text-2)">answer</text><text x="732" y="354" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)">not asked</text></g></g><g opacity="1"><rect x="416" y="380" width="328" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="428" y="398" font-size="13" font-weight="600" fill="var(--text)">Station 6</text><g><rect x="422" y="407" width="316" height="21" rx="4" fill="var(--surface)"></rect><text x="428" y="422" font-size="12" fill="var(--text-2)">answer</text><text x="732" y="422" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)">not asked</text></g></g></svg></div></div></div><div class="card op-log-card min-w-0"><p class="label">Step log</p><p class="mt-2 text-[13px] muted">Nothing yet.</p></div></div></div></div><!--astro:end--></astro-island></div></section><section class="guide-step" aria-labelledby="guide-missions" id="missions" data-unit="part:lab:async-control-room#missions"><p class="guide-num"><span>4</span>Break it, fix it</p><h3 id="guide-missions" class="sr-only">Missions</h3><div class="mt-2"><div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_300px]"><astro-island uid="Z1Kiw2D" prefix="r4" component-url="/_astro/Missions.D3aJwcDs.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;lab:async-control-room&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;Missions&quot;,&quot;value&quot;:true}" await-children><section class="card missions" aria-labelledby="missions-async-control-room" data-missions="lab:async-control-room"><div class="flex items-center justify-between gap-3"><h2 id="missions-async-control-room" class="demo-title flex items-center gap-2 !text-[15px]">Missions</h2><p class="text-[13px] muted tabular-nums" aria-live="polite"><span data-testid="missions-done">0</span> of <!-- -->3<!-- --> done</p></div><div class="progress mt-2 !h-1" aria-hidden="true"><span style="transform:scaleX(0);transition:transform 260ms cubic-bezier(.22,1,.36,1)"></span></div><ol class="mt-3 grid gap-2.5"><li class="mission" data-mission="cr-freeze" data-passed="false"><span class="mission-status" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="mission-kind mission-kind--break"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bug" aria-hidden="true"><path d="M12 20v-9"></path><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"></path><path d="M14.12 3.88 16 2"></path><path d="M21 21a4 4 0 0 0-3.81-4"></path><path d="M21 5a4 4 0 0 1-3.55 3.97"></path><path d="M22 13h-4"></path><path d="M3 21a4 4 0 0 1 3.81-4"></path><path d="M3 5a4 4 0 0 0 3.55 3.97"></path><path d="M6 13H2"></path><path d="m8 2 1.88 1.88"></path><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"></path></svg>Break it</span><span class="mission-title">1<!-- -->. <!-- -->Freeze the control room</span><span class="sr-only">(not yet)</span></p><p class="mt-1 text-[13.5px] leading-relaxed">Click on Refresh, and never get an answer.</p><button type="button" class="mission-hint-btn" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>Hint</button></div></li><li class="mission" data-mission="cr-lost" data-passed="false"><span class="mission-status" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="mission-kind mission-kind--explore"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-compass" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path></svg>Explore</span><span class="mission-title">2<!-- -->. <!-- -->Faster, and wrong</span><span class="sr-only">(not yet)</span></p><p class="mt-1 text-[13.5px] leading-relaxed">Get all six answers after 100 ms, and see the sum 10 where it should be 60.</p><button type="button" class="mission-hint-btn" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>Hint</button></div></li><li class="mission" data-mission="cr-good" data-passed="false"><span class="mission-status" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="mission-kind mission-kind--fix"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg>Fix it</span><span class="mission-title">3<!-- -->. <!-- -->The finished control room</span><span class="sr-only">(not yet)</span></p><p class="mt-1 text-[13.5px] leading-relaxed">Run both buttons with the same pieces, and get three right lines.</p><button type="button" class="mission-hint-btn" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>Hint</button></div></li></ol></section><!--astro:end--></astro-island><div class="card flex flex-col items-start justify-center gap-3 p-4"><p class="text-[13.5px]">Finished the missions? Mark the lab done to fill in your journey bar.</p><script>(function(){let e=(e,t)=>{let n=async()=>{await(await e())()},r=typeof t.value==`object`?t.value:void 0,i={timeout:r==null?void 0:r.timeout};`requestIdleCallback`in window?window.requestIdleCallback(n,i):setTimeout(n,i.timeout||200)};(self.Astro||(self.Astro={})).idle=e,window.dispatchEvent(new Event(`astro:idle`))})();</script><astro-island uid="Z2dq6vn" prefix="r5" component-url="/_astro/MarkStudied.BTBhVWP-.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;lab:async-control-room&quot;],&quot;title&quot;:[0,&quot;Async control room&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkStudied&quot;,&quot;value&quot;:true}" await-children><button class="btn btn-primary" disabled="" aria-busy="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>Mark as studied</button><!--astro:end--></astro-island></div></div></div></section></div></section><div class="prose mt-10 max-w-[68ch]"><h2>How the four pieces fit together</h2><ul><li><strong>await</strong> keeps the only thread of the window free. With <code>.Result</code>, the thread waits for work that only this thread can finish.</li><li><strong>Task.WhenAll</strong> lets six calls be under way at once. The time is that of one call, and not the sum.</li><li><strong>Wait first, then lock.</strong> A lock protects the sum. The waiting happens before it, because you cannot await inside a lock.</li><li><strong>The token</strong> tells the calls that nobody wants the answer any more. It helps only if it is passed on.</li></ul><h2>The finished room</h2><figure class="code-window not-prose my-5" data-tested-code="examples/csharp/src/StackGuru.Basics/ControlRoom/Room.cs"><p class="mb-2 font-semibold" style="color: var(--text)">All at once, safe to add, and it can be stopped</p><div class="code-head"><img src="/icons/brands/c-sharp.svg" alt="" width="14" height="14" class="brand"><span class="code-file" title="examples/csharp/src/StackGuru.Basics/ControlRoom/Room.cs">Room.cs</span><span class="code-lang">C#</span><button type="button" class="code-copy" data-copy-code aria-label="Copy Room.cs">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+<span data-copy-label>Copy</span></button></div><pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="csharp"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ControlRoom</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Func</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">CancellationToken</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Task</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>> </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ask</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Lock</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> _key</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> int</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> _sum</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> async</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Task</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">> </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">RefreshAsync</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">CancellationToken</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> token</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        _sum </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Task.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">WhenAll</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(Enumerable.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Range</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">6</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Select</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =></span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AddAsync</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(id, token)));</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> _sum;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> async</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Task</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AddAsync</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">int</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">CancellationToken</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> token</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        var</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> value</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ask</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(id, token);       </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// wait first, without the key</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        lock</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (_key) _sum </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">+=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> value;              </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// then change it, in one go</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre><figcaption class="code-foot">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg>
+<span class="[overflow-wrap:anywhere]">Tested by <code>ControlRoomTests.The_finished_room_asks_all_at_once_and_can_be_stopped</code> · <code>examples/csharp/src/StackGuru.Basics/ControlRoom/Room.cs</code></span></figcaption></figure><h2>Why is the sum 10, with only one thread?</h2><p><code>sum += await Ask(id)</code> reads the sum first, and waits after that. While it waits, the other five calls start, and they read 0 too. Later each of them writes 0 + 10. So a race does not need two threads. It needs two pieces of work that share data, with a pause between reading and writing.</p><p>In a window, all of this runs on one thread, and "wait first, then add" would be enough. On a server, the answers come back on several threads. There you need the lock as well.</p><h2>Go further</h2><ol><li>What should the room show if one station does not answer? Give each call its own time limit.</li><li>There are now 6,000 stations. Why should you not ask them all at once, and what would you use?</li><li>Can you do it with no shared sum at all? Look at what <code>Task.WhenAll</code> gives back for a list of <code>Task&lt;int&gt;</code>.</li></ol><h2>Say it in an interview</h2><p>"I start independent calls together and await Task.WhenAll, so the page takes as long as the slowest call. I never block with .Result, because it can deadlock an app with a main thread, and it wastes pool threads on a server. Shared data is the next risk: I wait first, and change it afterwards in a short lock. Better still, I share nothing and add up the results at the end. And I pass the cancellation token to every call, so that work stops when nobody needs it."</p></div><nav class="journey-cards" aria-label="Previous and next step" data-journey-cards><a href="/topics/csharp/deadlocks/" class="card card-link journey-card no-underline"><span class="label flex items-center gap-1.5">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+Previous</span><span class="journey-card-title">Async deadlocks and how to avoid them</span><span class="text-[13px] muted">Async and threads</span></a><a href="/tracks/rest-api/#topic-verbs" class="card card-link journey-card text-right no-underline"><span class="label flex items-center justify-end gap-1.5">Next
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span class="journey-card-title">HTTP verbs</span><span class="text-[13px] muted">HTTP and REST · coming</span></a></nav></main><footer class="border-t" style="border-color: var(--border);"><div class="wrap flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between"><p class="flex items-center gap-2 muted"><span class="logo-mark !h-6 !w-6 !rounded-md" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg>
+</span>Private study site. Your progress stays in this browser unless the owner signs in to sync it. No analytics. Every explanation is original.</p><p class="muted text-[13px]">Product names and logos are trademarks of their owners.</p></div></footer><p id="read-live" class="sr-only" role="status" aria-live="polite"></p><script type="module" src="/_astro/ReadTracker.astro_astro_type_script_index_0_lang.BtZDuVqU.js"></script><astro-island uid="ZjroxF" prefix="r7" component-url="/_astro/CommandPalette.1zInoXJR.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;CommandPalette&quot;,&quot;value&quot;:true}" await-children><dialog class="cp-dialog" aria-label="Search"></dialog><!--astro:end--></astro-island><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.CSlpJTgf.js"></script></body></html>
