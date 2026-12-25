@@ -604,7 +604,7 @@ Tracks</a><span aria-hidden="true">
   <circle cx="12" cy="12" r="10" />
   <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-0 written</li><li class="chip">
+5 written</li><li class="chip">
 <svg class="icon " aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="14"
@@ -634,8 +634,8 @@ Milestone 5</li></ul></header><div id="track-topics"><div class="mb-6 flex flex-
   <path d="M6 12h12" />
   <path d="M9 19h6" />
 </svg>
-</span><input type="search" class="find-input" placeholder="Filter topics" aria-label="Filter topics" autocomplete="off" spellcheck="false" enterkeyhint="search" data-find-input><span class="find-count" aria-live="polite" data-find-count></span></div><script type="module">var e=typeof CSS<`u`&&`highlights`in CSS,t=`script, style, noscript, svg, .tip, [data-find-skip], [data-find], .sr-only, template`;function n(e,n){let r=[];if(!n.length)return r;let i=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,{acceptNode:e=>e.parentElement?.closest(t)||!e.nodeValue?.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});for(let e=i.nextNode();e;e=i.nextNode()){let t=e.nodeValue.toLowerCase();for(let i of n){let n=t.indexOf(i);for(;n!==-1;){let a=new Range;a.setStart(e,n),a.setEnd(e,n+i.length),r.push(a),n=t.indexOf(i,n+i.length)}}}return r.sort((e,t)=>e.compareBoundaryPoints(Range.START_TO_START,t))}function r(t){if(!e)return;let n=CSS.highlights;if(!t||!t.ranges.length){n.delete(`sg-find`),n.delete(`sg-find-current`);return}let r=window.Highlight;n.set(`sg-find`,new r(...t.ranges));let i=t.ranges[t.current];i?n.set(`sg-find-current`,new r(i)):n.delete(`sg-find-current`)}function i(e){let t=e.startContainer.parentElement;if(!t)return;for(let e=t.closest(`details`);e;e=e.parentElement?.closest(`details`)??null)e.open||(e.open=!0);let n=e.getBoundingClientRect(),r=document.querySelector(`.site-header`)?.offsetHeight??0,i=document.querySelector(`[data-findbar]`),a=r+(i&&getComputedStyle(i).position===`sticky`&&i.offsetParent?i.offsetHeight:0),o=n.top+scrollY-a-Math.max(80,(innerHeight-a)*.3),s=matchMedia(`(prefers-reduced-motion: reduce)`).matches;scrollTo({top:o,behavior:s?`auto`:`smooth`})}for(let e of document.querySelectorAll(`[data-find]`)){let t=document.querySelector(e.dataset.findRoot),a=e.querySelector(`[data-find-input]`),o=e.querySelector(`[data-find-count]`),s=e.querySelector(`[data-find-prev]`),c=e.querySelector(`[data-find-next]`),l=e.dataset.findMode===`filter`;if(!t)continue;let u=null,d=0,f=l?[...t.querySelectorAll(`[data-filter-item]`)]:[],p=l?[...t.querySelectorAll(`[data-filter-group]`)]:[],m=l?t.querySelector(`[data-filter-empty]`):null,h=new Map(f.map(e=>[e,(e.dataset.filterText??e.textContent??``).toLowerCase()])),g=e=>{u&&u.ranges.length&&(u.current=(u.current+e+u.ranges.length)%u.ranges.length,r(u),i(u.ranges[u.current]),o.textContent=`${u.current+1} of ${u.ranges.length}`)},_=()=>{let e=a.value.trim().toLowerCase(),i=e.split(/\s+/).filter(e=>e.length>=(l?1:2));if(l){let e=0;for(let t of f){let n=!i.length||i.every(e=>h.get(t).includes(e));t.hidden=!n,n&&e++}for(let e of p)e.hidden=!!i.length&&!e.querySelector(`[data-filter-item]:not([hidden])`);m&&(m.hidden=e>0),o.textContent=i.length?`${e} of ${f.length}`:``,u={ranges:n(t,i).filter(e=>!e.startContainer.parentElement?.closest(`[hidden]`)),current:-1},r(u);return}if(!i.length){u=null,r(null),o.textContent=``,s.disabled=c.disabled=!0;return}let d=n(t,e.length>=2&&i.length>1?[e]:i);u={ranges:d,current:-1},s.disabled=c.disabled=d.length===0,o.textContent=d.length?`${d.length} found`:`No match`,r(u)};a.addEventListener(`input`,()=>{clearTimeout(d),d=window.setTimeout(_,l?60:140)}),a.addEventListener(`keydown`,e=>{e.key===`Enter`&&!l&&(e.preventDefault(),clearTimeout(d),u||_(),g(e.shiftKey?-1:1)),e.key===`Escape`&&(a.value=``,_())}),a.addEventListener(`search`,()=>{a.value||_()}),s?.addEventListener(`click`,()=>g(-1)),c?.addEventListener(`click`,()=>g(1)),a.addEventListener(`focus`,()=>{a.value&&_()})}</script></div><ul class="topic-list"><li data-topic-slug="deferred-execution" id="topic-deferred-execution" data-filter-item><span class="topic-row"><span class="topic-n">01</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><input type="search" class="find-input" placeholder="Filter topics" aria-label="Filter topics" autocomplete="off" spellcheck="false" enterkeyhint="search" data-find-input><span class="find-count" aria-live="polite" data-find-count></span></div><script type="module">var e=typeof CSS<`u`&&`highlights`in CSS,t=`script, style, noscript, svg, .tip, [data-find-skip], [data-find], .sr-only, template`;function n(e,n){let r=[];if(!n.length)return r;let i=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,{acceptNode:e=>e.parentElement?.closest(t)||!e.nodeValue?.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});for(let e=i.nextNode();e;e=i.nextNode()){let t=e.nodeValue.toLowerCase();for(let i of n){let n=t.indexOf(i);for(;n!==-1;){let a=new Range;a.setStart(e,n),a.setEnd(e,n+i.length),r.push(a),n=t.indexOf(i,n+i.length)}}}return r.sort((e,t)=>e.compareBoundaryPoints(Range.START_TO_START,t))}function r(t){if(!e)return;let n=CSS.highlights;if(!t||!t.ranges.length){n.delete(`sg-find`),n.delete(`sg-find-current`);return}let r=window.Highlight;n.set(`sg-find`,new r(...t.ranges));let i=t.ranges[t.current];i?n.set(`sg-find-current`,new r(i)):n.delete(`sg-find-current`)}function i(e){let t=e.startContainer.parentElement;if(!t)return;for(let e=t.closest(`details`);e;e=e.parentElement?.closest(`details`)??null)e.open||(e.open=!0);let n=e.getBoundingClientRect(),r=document.querySelector(`.site-header`)?.offsetHeight??0,i=document.querySelector(`[data-findbar]`),a=r+(i&&getComputedStyle(i).position===`sticky`&&i.offsetParent?i.offsetHeight:0),o=n.top+scrollY-a-Math.max(80,(innerHeight-a)*.3),s=matchMedia(`(prefers-reduced-motion: reduce)`).matches;scrollTo({top:o,behavior:s?`auto`:`smooth`})}for(let e of document.querySelectorAll(`[data-find]`)){let t=document.querySelector(e.dataset.findRoot),a=e.querySelector(`[data-find-input]`),o=e.querySelector(`[data-find-count]`),s=e.querySelector(`[data-find-prev]`),c=e.querySelector(`[data-find-next]`),l=e.dataset.findMode===`filter`;if(!t)continue;let u=null,d=0,f=l?[...t.querySelectorAll(`[data-filter-item]`)]:[],p=l?[...t.querySelectorAll(`[data-filter-group]`)]:[],m=l?t.querySelector(`[data-filter-empty]`):null,h=new Map(f.map(e=>[e,(e.dataset.filterText??e.textContent??``).toLowerCase()])),g=e=>{u&&u.ranges.length&&(u.current=(u.current+e+u.ranges.length)%u.ranges.length,r(u),i(u.ranges[u.current]),o.textContent=`${u.current+1} of ${u.ranges.length}`)},_=()=>{let e=a.value.trim().toLowerCase(),i=e.split(/\s+/).filter(e=>e.length>=(l?1:2));if(l){let e=0;for(let t of f){let n=!i.length||i.every(e=>h.get(t).includes(e));t.hidden=!n,n&&e++}for(let e of p)e.hidden=!!i.length&&!e.querySelector(`[data-filter-item]:not([hidden])`);m&&(m.hidden=e>0),o.textContent=i.length?`${e} of ${f.length}`:``,u={ranges:n(t,i).filter(e=>!e.startContainer.parentElement?.closest(`[hidden]`)),current:-1},r(u);return}if(!i.length){u=null,r(null),o.textContent=``,s.disabled=c.disabled=!0;return}let d=n(t,e.length>=2&&i.length>1?[e]:i);u={ranges:d,current:-1},s.disabled=c.disabled=d.length===0,o.textContent=d.length?`${d.length} found`:`No match`,r(u)};a.addEventListener(`input`,()=>{clearTimeout(d),d=window.setTimeout(_,l?60:140)}),a.addEventListener(`keydown`,e=>{e.key===`Enter`&&!l&&(e.preventDefault(),clearTimeout(d),u||_(),g(e.shiftKey?-1:1)),e.key===`Escape`&&(a.value=``,_())}),a.addEventListener(`search`,()=>{a.value||_()}),s?.addEventListener(`click`,()=>g(-1)),c?.addEventListener(`click`,()=>g(1)),a.addEventListener(`focus`,()=>{a.value&&_()})}</script></div><ul class="topic-list"><li data-topic-slug="deferred-execution" id="topic-deferred-execution" data-filter-item><a href="/topics/linq/deferred-execution/" class="topic-row topic-row--link"><span class="topic-n">01</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -646,17 +646,26 @@ Milestone 5</li></ul></header><div id="track-topics"><div class="mb-6 flex flex-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Deferred execution</span><span class="block text-[13px] muted">Coming in milestone 5</span></span><span class="badge badge-core">core</span></span></li><li data-topic-slug="joins" id="topic-joins" data-filter-item><span class="topic-row"><span class="topic-n">02</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Deferred execution</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="joins" id="topic-joins" data-filter-item><a href="/topics/linq/joins/" class="topic-row topic-row--link"><span class="topic-n">02</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -667,17 +676,26 @@ Milestone 5</li></ul></header><div id="track-topics"><div class="mb-6 flex flex-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Joins</span><span class="block text-[13px] muted">Coming in milestone 5</span></span><span class="badge badge-core">core</span></span></li><li data-topic-slug="grouping" id="topic-grouping" data-filter-item><span class="topic-row"><span class="topic-n">03</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Joins</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="grouping" id="topic-grouping" data-filter-item><a href="/topics/linq/grouping/" class="topic-row topic-row--link"><span class="topic-n">03</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -688,17 +706,26 @@ Milestone 5</li></ul></header><div id="track-topics"><div class="mb-6 flex flex-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Grouping</span><span class="block text-[13px] muted">Coming in milestone 5</span></span><span class="badge badge-important">important</span></span></li><li data-topic-slug="projection" id="topic-projection" data-filter-item><span class="topic-row"><span class="topic-n">04</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Grouping</span></span><span class="badge badge-important">important</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="projection" id="topic-projection" data-filter-item><a href="/topics/linq/projection/" class="topic-row topic-row--link"><span class="topic-n">04</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -709,17 +736,26 @@ Milestone 5</li></ul></header><div id="track-topics"><div class="mb-6 flex flex-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">Projection (Select)</span><span class="block text-[13px] muted">Coming in milestone 5</span></span><span class="badge badge-core">core</span></span></li><li data-topic-slug="iqueryable-vs-ienumerable" id="topic-iqueryable-vs-ienumerable" data-filter-item><span class="topic-row"><span class="topic-n">05</span><span class="muted">
-<svg class="icon " role="img" aria-label="Planned"
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">Projection (Select)</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li data-topic-slug="iqueryable-vs-ienumerable" id="topic-iqueryable-vs-ienumerable" data-filter-item><a href="/topics/linq/iqueryable-vs-ienumerable/" class="topic-row topic-row--link"><span class="topic-n">05</span><span style="color: var(--ok)">
+<svg class="icon " role="img" aria-label="Written"
   xmlns="http://www.w3.org/2000/svg"
   width="17"
   height="17"
@@ -730,16 +766,25 @@ Milestone 5</li></ul></header><div id="track-topics"><div class="mb-6 flex flex-
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
 </svg>
-</span><span class="min-w-0 flex-1"><span class="block" style="color: var(--text)">IQueryable vs IEnumerable</span><span class="block text-[13px] muted">Coming in milestone 5</span></span><span class="badge badge-core">core</span></span></li></ul><p class="panel mt-6 muted" data-filter-empty hidden>No topic matches. Press Ctrl K to search every page.</p></div></main><footer class="border-t" style="border-color: var(--border);"><div class="wrap flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between"><p class="flex items-center gap-2 muted"><span class="logo-mark !h-6 !w-6 !rounded-md" aria-hidden="true">
+</span><span class="min-w-0 flex-1"><span class="block font-medium" style="color: var(--text)">IQueryable vs IEnumerable</span></span><span class="badge badge-core">core</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li></ul><p class="panel mt-6 muted" data-filter-empty hidden>No topic matches. Press Ctrl K to search every page.</p></div></main><footer class="border-t" style="border-color: var(--border);"><div class="wrap flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between"><p class="flex items-center gap-2 muted"><span class="logo-mark !h-6 !w-6 !rounded-md" aria-hidden="true">
 <svg class="icon " aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="13"
