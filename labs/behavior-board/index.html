@@ -1,0 +1,696 @@
+<!DOCTYPE html><html lang="en" data-theme="blueprint" data-nav="closed" data-nav-kind="focused"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Stack Guru — private interview study site"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>Behavior board · lab · Stack Guru</title><script>(function(){const LOOKS = ["blueprint","hologram","daylight","workshop","hotrod","terminal","desktop","paper","comic","night","poster","arcade","notebook","mission","showroom","toybox","blueprint-dark"];
+const DARK_LOOKS = ["hologram","workshop","hotrod","terminal","night","arcade","mission","showroom","blueprint-dark"];
+
+      // Before the first paint, so the page never flashes in another look. The same rules are in src/data/themes.ts.
+      (function () {
+        var root = document.documentElement, get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+        var saved = get('sg-theme');
+        var look = LOOKS.indexOf(saved) >= 0 ? saved : saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'blueprint-dark' : 'blueprint';
+        root.dataset.look = look;
+        root.dataset.theme = look.replace('-dark', '');
+        root.classList.toggle('dark', DARK_LOOKS.indexOf(look) >= 0);
+        if (get('sg-motion') === 'off') root.dataset.motion = 'off';
+        if (get('sg-font') === 'plain') root.dataset.font = 'plain';
+        if (root.dataset.navKind === 'browse' && innerWidth >= 1280) root.dataset.nav = 'open';
+      })();
+    })();</script><link rel="stylesheet" href="/_astro/BaseLayout.DywFCkZG.css"><style>@layer components{.journey{border:1px solid var(--border);background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--highlight);padding:12px 14px 10px}.journey-head{justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;display:flex}.journey-title{min-width:0;color:var(--text);align-items:center;gap:6px;font-weight:550;display:flex}.journey-title .icon{color:var(--accent-text);flex:none}.journey-count{white-space:nowrap;font-variant-numeric:tabular-nums}.journey-rail{align-items:center;gap:3px;margin-top:10px;display:flex}.journey-seg{flex:1 1 0;min-width:0}.journey-seg>a{background:var(--surface-3);height:6px;transition:background-color .18s ease, transform .12s var(--ease-out);border-radius:3px;display:block}.journey-seg.is-planned>a{background:color-mix(in srgb, var(--surface-3) 60%, transparent)}.journey-seg.is-done>a{background:var(--accent)}.journey-seg.is-lab{flex:0 0 12px}.journey-seg.is-lab>a{background:var(--surface);border:1.5px solid var(--muted);border-radius:2px;width:10px;height:10px;margin-inline:auto;transform:rotate(45deg)}.journey-seg.is-lab.is-done>a{background:var(--accent);border-color:var(--accent)}.journey-seg.is-current>a{background:var(--text);height:10px}.journey-seg.is-lab.is-current>a{background:var(--text);border-color:var(--text);width:12px;height:12px}.journey-seg.is-current.is-done>a{background:var(--accent);box-shadow:0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent)}@media (hover:hover) and (pointer:fine){.journey-seg:not(.is-lab)>a:hover{background:var(--muted);transform:scaleY(1.6)}.journey-seg.is-done:not(.is-lab)>a:hover{background:var(--accent-hover)}}.journey-nav{justify-content:space-between;gap:12px;margin-top:6px;display:flex}.journey-link{min-width:0;max-width:48%;min-height:32px;transition:color var(--m-out) ease;align-items:center;gap:6px;font-size:13px;display:inline-flex;color:var(--muted)!important}.journey-link--next{font-weight:550;color:var(--text)!important}@media (hover:hover) and (pointer:fine){.journey-link:hover{color:var(--text)!important}}@media (pointer:coarse){.journey-link{min-height:44px}.journey-seg>a{height:10px}}.journey-cards{gap:12px;margin-top:40px;display:grid}@media (width>=640px){.journey-cards{grid-template-columns:1fr 1fr}}.journey-card{flex-direction:column;gap:4px;display:flex}.journey-card-title{color:var(--text);font-size:16px;font-weight:600;line-height:1.35}.journey-card--lab{border-color:color-mix(in srgb, var(--accent) 40%, var(--border));background:linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface)}@media (width<=639px){.journey-card.text-right{text-align:left}.journey-card .justify-end{justify-content:flex-start}}}
+</style></head><body><p id="db-blocked" class="muted text-center text-[13px]" role="status" hidden>Close other Stack Guru tabs to finish an update.</p><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] btn">Skip to content</a><nav id="side-nav" class="side" aria-label="Main" data-pagefind-ignore=""><div class="side-top"><button type="button" class="side-row" data-nav-toggle aria-expanded="false" aria-controls="side-nav" aria-label="Open the menu">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</button><a href="/" class="side-brand" aria-label="Stack Guru home">Stack Guru</a></div><div class="side-scroll"><a href="/" class="side-row" title="Home">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg>
+<span>Home</span></a><p class="side-label">Learn</p><a href="/tracks/" class="side-row" title="Tracks">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+<span>Tracks</span></a><div class="side-tree"><details><summary class="side-sub"><span>Backend</span>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</summary><a href="/tracks/design-patterns/" class="side-sub side-sub--deep"><span>Design Patterns</span></a><a href="/tracks/architecture/" class="side-sub side-sub--deep"><span>SOLID, Clean Architecture and CQRS</span></a><a href="/tracks/linq/" class="side-sub side-sub--deep"><span>LINQ</span></a><a href="/tracks/aspnet-core/" class="side-sub side-sub--deep"><span>.NET 9 and ASP.NET Core</span></a><a href="/tracks/ef-core/" class="side-sub side-sub--deep"><span>Entity Framework Core</span></a><a href="/tracks/rest-api/" class="side-sub side-sub--deep"><span>REST API Design</span></a></details><details><summary class="side-sub"><span>Languages</span>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</summary><a href="/tracks/csharp/" class="side-sub side-sub--deep"><span>C#</span></a></details><details><summary class="side-sub"><span>Frontend</span>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</summary><a href="/tracks/react/" class="side-sub side-sub--deep"><span>React</span></a></details><details><summary class="side-sub"><span>Security</span>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</summary><a href="/tracks/auth/" class="side-sub side-sub--deep"><span>Authentication and Security</span></a></details><details><summary class="side-sub"><span>System Design</span>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</summary><a href="/tracks/system-design/" class="side-sub side-sub--deep"><span>System Design</span></a></details></div><a href="/simulations/" class="side-row" title="Simulations">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg>
+<span>Simulations</span></a><a href="/labs/" class="side-row" aria-current="page" title="Labs">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>
+<span>Labs</span></a><a href="/playground/sql/" class="side-row" title="SQL playground">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg>
+<span>SQL playground</span></a><p class="side-label">Remember</p><a href="/review/" class="side-row" title="Review">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+</svg>
+<span>Review</span></a><a href="/tracker/" class="side-row" title="Progress">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />
+</svg>
+<span>Progress</span></a><a href="/glossary/" class="side-row" title="Glossary">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+  <path d="m8 13 4-7 4 7" />
+  <path d="M9.1 11h5.7" />
+</svg>
+<span>Glossary</span></a></div><div class="side-foot"><button type="button" class="side-row" popovertarget="theme-picker" title="Themes">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" />
+  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>
+<span>Themes</span></button><a href="/settings/" class="side-row" title="Settings">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+<span>Settings</span></a></div></nav><div class="side-scrim" data-nav-close aria-hidden="true"></div><script type="module" src="/_astro/SideNav.astro_astro_type_script_index_0_lang.DuAqHVED.js"></script><div class="page"><header class="topbar wrap"><button type="button" class="icon-btn topbar-menu" data-nav-toggle aria-expanded="false" aria-controls="side-nav" aria-label="Open the menu">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</button><a href="/" class="topbar-brand">Stack Guru</a><button type="button" class="search-trigger" data-open-search aria-label="Search the site" aria-keyshortcuts="Control+K">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<span>Find a lesson or a word</span><kbd data-kbd-mod>Ctrl K</kbd></button><button type="button" class="icon-btn" popovertarget="theme-picker" aria-label="Themes" title="Themes">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" />
+  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>
+</button></header><main id="main" class="wrap flex-1 pt-6 pb-20 sm:pt-8" data-pagefind-body><header class="head"><div class="enter min-w-0"><p class="eyebrow">Combine your skills</p><h1 class="page-title">Behavior board</h1><p class="lead mt-3 max-w-[62ch]">A text editor with undo (Command, Memento), modes (State) and plug-in filters (Chain of Responsibility).</p><div><p class="mt-4 text-[13px] font-semibold">Combines</p><ul class="lab-combines" data-lab-combines><li><a href="/topics/design-patterns/command/" class="chip no-underline" data-written="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</svg>
+Command</a></li><li><a href="/topics/design-patterns/memento/" class="chip no-underline" data-written="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</svg>
+Memento</a></li><li><a href="/topics/design-patterns/state/" class="chip no-underline" data-written="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</svg>
+State</a></li><li><a href="/topics/design-patterns/chain-of-responsibility/" class="chip no-underline" data-written="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</svg>
+Chain of Responsibility</a></li></ul></div></div><div class="head-scene"><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=(e,t)=>{let n=async()=>{await(await e())()},r=typeof t.value==`object`?t.value:void 0,i={timeout:r==null?void 0:r.timeout};`requestIdleCallback`in window?window.requestIdleCallback(n,i):setTimeout(n,i.timeout||200)};(self.Astro||(self.Astro={})).idle=e,window.dispatchEvent(new Event(`astro:idle`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="XEUzE" prefix="r9" component-url="/_astro/ThemeScene.BrlGlEEI.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;ThemeScene&quot;,&quot;value&quot;:true}" await-children><div class="scene" aria-hidden="true"></div><!--astro:end--></astro-island></div></header><div class="mb-6"><nav class="journey" aria-label="Learning path" data-journey data-current="lab:behavior-board"><div class="journey-head"><p class="journey-title">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" />
+  <circle cx="18" cy="19" r="3" />
+  <circle cx="6" cy="5" r="3" />
+</svg>
+<span class="truncate">SOLID and design patterns</span><span class="muted">·</span><span class="muted truncate">Behavioral 8 of 12</span></p><p class="journey-count muted"><span data-journey-done>0</span> of 34 done</p></div><ol class="journey-rail"><li class="journey-seg" data-key="architecture/single-responsibility"><a href="/topics/architecture/single-responsibility/" aria-label="1. S — Single Responsibility Principle" title="S — Single Responsibility Principle" class="no-underline"></a></li><li class="journey-seg" data-key="architecture/open-closed"><a href="/topics/architecture/open-closed/" aria-label="2. O — Open/Closed Principle" title="O — Open/Closed Principle" class="no-underline"></a></li><li class="journey-seg" data-key="architecture/liskov-substitution"><a href="/topics/architecture/liskov-substitution/" aria-label="3. L — Liskov Substitution Principle" title="L — Liskov Substitution Principle" class="no-underline"></a></li><li class="journey-seg" data-key="architecture/interface-segregation"><a href="/topics/architecture/interface-segregation/" aria-label="4. I — Interface Segregation Principle" title="I — Interface Segregation Principle" class="no-underline"></a></li><li class="journey-seg" data-key="architecture/dependency-inversion"><a href="/topics/architecture/dependency-inversion/" aria-label="5. D — Dependency Inversion Principle" title="D — Dependency Inversion Principle" class="no-underline"></a></li><li class="journey-seg is-lab" data-key="lab:solid-refactor"><a href="/labs/solid-refactor/" aria-label="6. Refactor a god class with SOLID (lab)" title="Refactor a god class with SOLID" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/factory-method"><a href="/topics/design-patterns/factory-method/" aria-label="7. Factory Method" title="Factory Method" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/abstract-factory"><a href="/topics/design-patterns/abstract-factory/" aria-label="8. Abstract Factory" title="Abstract Factory" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/builder"><a href="/topics/design-patterns/builder/" aria-label="9. Builder" title="Builder" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/prototype"><a href="/topics/design-patterns/prototype/" aria-label="10. Prototype" title="Prototype" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/singleton"><a href="/topics/design-patterns/singleton/" aria-label="11. Singleton" title="Singleton" class="no-underline"></a></li><li class="journey-seg is-lab" data-key="lab:object-kitchen"><a href="/labs/object-kitchen/" aria-label="12. The object kitchen (lab)" title="The object kitchen" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/adapter"><a href="/topics/design-patterns/adapter/" aria-label="13. Adapter" title="Adapter" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/decorator"><a href="/topics/design-patterns/decorator/" aria-label="14. Decorator" title="Decorator" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/facade"><a href="/topics/design-patterns/facade/" aria-label="15. Facade" title="Facade" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/proxy"><a href="/topics/design-patterns/proxy/" aria-label="16. Proxy" title="Proxy" class="no-underline"></a></li><li class="journey-seg is-lab" data-key="lab:wrapper-workshop"><a href="/labs/wrapper-workshop/" aria-label="17. Wrapper workshop (lab)" title="Wrapper workshop" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/composite"><a href="/topics/design-patterns/composite/" aria-label="18. Composite" title="Composite" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/bridge"><a href="/topics/design-patterns/bridge/" aria-label="19. Bridge" title="Bridge" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/flyweight"><a href="/topics/design-patterns/flyweight/" aria-label="20. Flyweight" title="Flyweight" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/strategy"><a href="/topics/design-patterns/strategy/" aria-label="21. Strategy" title="Strategy" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/observer"><a href="/topics/design-patterns/observer/" aria-label="22. Observer" title="Observer" class="no-underline"></a></li><li class="journey-seg is-lab" data-key="lab:order-pipeline"><a href="/labs/order-pipeline/" aria-label="23. Order pipeline: four patterns, one system (lab)" title="Order pipeline: four patterns, one system" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/command"><a href="/topics/design-patterns/command/" aria-label="24. Command" title="Command" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/memento"><a href="/topics/design-patterns/memento/" aria-label="25. Memento" title="Memento" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/state"><a href="/topics/design-patterns/state/" aria-label="26. State" title="State" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/chain-of-responsibility"><a href="/topics/design-patterns/chain-of-responsibility/" aria-label="27. Chain of Responsibility" title="Chain of Responsibility" class="no-underline"></a></li><li class="journey-seg is-lab is-current" data-key="lab:behavior-board"><a href="/labs/behavior-board/" aria-label="28. Behavior board (lab)" aria-current="step" title="Behavior board" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/template-method"><a href="/topics/design-patterns/template-method/" aria-label="29. Template Method" title="Template Method" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/iterator"><a href="/topics/design-patterns/iterator/" aria-label="30. Iterator" title="Iterator" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/mediator"><a href="/topics/design-patterns/mediator/" aria-label="31. Mediator" title="Mediator" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/visitor"><a href="/topics/design-patterns/visitor/" aria-label="32. Visitor" title="Visitor" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/code-smells"><a href="/topics/design-patterns/code-smells/" aria-label="33. Code smells catalog" title="Code smells catalog" class="no-underline"></a></li><li class="journey-seg" data-key="design-patterns/refactoring-techniques"><a href="/topics/design-patterns/refactoring-techniques/" aria-label="34. Refactoring techniques catalog" title="Refactoring techniques catalog" class="no-underline"></a></li></ol><div class="journey-nav"><a href="/topics/design-patterns/chain-of-responsibility/" class="journey-link no-underline" data-journey-prev>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+<span class="truncate">Chain of Responsibility</span></a><a href="/topics/design-patterns/template-method/" class="journey-link journey-link--next no-underline" data-journey-next><span class="truncate">Template Method</span>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</a></div></nav><script type="module" src="/_astro/JourneyBar.astro_astro_type_script_index_0_lang.C1PUPr7v.js"></script></div><section aria-label="Live system" class="mt-8" data-topic="lab:behavior-board"><div class="play-guide" data-play-guide="lab:behavior-board"><section class="guide-step" aria-labelledby="guide-story" data-unit="part:lab:behavior-board#story"><p class="guide-num"><span>1</span>The story</p><h3 id="guide-story" class="guide-title">The notebook of the shop</h3><div class="guide-prose"><p>In a tea shop, a notebook lies on the counter. Everybody writes into it. On the first page it says &quot;tea&quot;, with a small sign &quot;vip&quot;.</p><p>Somebody wipes out the page by mistake. Somebody adds a sign and can not remember which ones were there before. Somebody writes into a page that was closed long ago.</p><p>And a stranger writes &quot;buy my shoes&quot;. The next morning, it hangs in the window.</p><p>Where the story breaks: on paper, you still see what was wiped out. In memory, nothing is left, if no part of the program has kept it.</p></div><div class="guide-map" role="table" aria-label="How the story maps to the simulator"><div class="guide-map-row guide-map-head" role="row"><span role="columnheader">In the story</span><span aria-hidden="true"></span><span role="columnheader">In the simulator</span></div><div class="guide-map-row" role="row"><span role="cell">To wipe out the page</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">The Clear button (command)</span></div><div class="guide-map-row" role="row"><span role="cell">Which signs were there before?</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">Save the tags (memento)</span></div><div class="guide-map-row" role="row"><span role="cell">The closed page</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">A locked note (state)</span></div><div class="guide-map-row" role="row"><span role="cell">Who looks before it hangs in the window?</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">Before it is published (chain)</span></div></div></section><section class="guide-step" aria-labelledby="guide-how" data-unit="part:lab:behavior-board#how"><p class="guide-num"><span>2</span>How the simulator works</p><h3 id="guide-how" class="guide-title">The controls, and what you will see</h3><div class="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2"><dl class="guide-controls"><div><dt>The pieces</dt><dd>A weak and a good version of each of the four parts.</dd></div><div><dt>Try something</dt><dd>Four situations, one for each part.</dd></div><div><dt>Start over</dt><dd>Puts the weak pieces back and clears everything.</dd></div></dl><div class="grid content-start gap-4"><div><p class="label">What it shows</p><ul class="guide-list mt-1.5"><li>Which part of the editor is asked.</li><li>What happens to the text, the tags and the public page.</li><li>What the writers need, and what they get.</li></ul></div><div class="guide-try"><p class="label flex items-center gap-1.5">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+Try this first</p><ol class="guide-list guide-list--num mt-1.5"><li>Try all four buttons with the simple pieces.</li><li>Then put in one good part at a time.</li></ol></div></div></div></section><section class="guide-step guide-step--sim" aria-labelledby="guide-sim" id="play" data-unit="part:lab:behavior-board#play"><p class="guide-num"><span>3</span>The live system</p><h3 id="guide-sim" class="sr-only">The live system</h3><div class="mt-2"><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><astro-island uid="1Da6PC" prefix="r1" component-url="/_astro/BehaviorBoardLab.CfXPjB1W.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;BehaviorBoardLab&quot;,&quot;value&quot;:true}" await-children><div class="not-prose" data-pieces-lab="behavior-board"><div class="grid grid-cols-1 gap-4 lg:grid-cols-[340px_minmax(0,1fr)]"><div class="card op-controls min-w-0"><p class="label">The pieces</p><p class="mt-1 text-[12.5px] muted">A small editor for notes. It holds the text &quot;tea&quot; and one tag, &quot;vip&quot;. It works, as long as nobody makes a mistake and nobody wants to go back.</p><div class="mt-3 grid gap-4"><fieldset class="min-w-0"><legend class="text-sm font-semibold">The Clear button</legend><div class="mt-1 flex flex-wrap gap-2"><label class="filter-chip"><input type="radio" name="bb-command" checked=""/><span>just empty the text</span></label><label class="filter-chip"><input type="radio" name="bb-command"/><span>a command that remembers</span></label></div><p class="mt-1.5 break-words font-mono text-[12px] muted">text.Value = &quot;&quot;;</p></fieldset><fieldset class="min-w-0"><legend class="text-sm font-semibold">Save the tags</legend><div class="mt-1 flex flex-wrap gap-2"><label class="filter-chip"><input type="radio" name="bb-memento" checked=""/><span>save the list itself</span></label><label class="filter-chip"><input type="radio" name="bb-memento"/><span>a memento with a copy</span></label></div><p class="mt-1.5 break-words font-mono text-[12px] muted">object SaveLoose() =&gt; _tags;</p></fieldset><fieldset class="min-w-0"><legend class="text-sm font-semibold">A locked note</legend><div class="mt-1 flex flex-wrap gap-2"><label class="filter-chip"><input type="radio" name="bb-state" checked=""/><span>one way to type</span></label><label class="filter-chip"><input type="radio" name="bb-state"/><span>a state decides</span></label></div><p class="mt-1.5 break-words font-mono text-[12px] muted">text.Value += letters;</p></fieldset><fieldset class="min-w-0"><legend class="text-sm font-semibold">Before it is published</legend><div class="mt-1 flex flex-wrap gap-2"><label class="filter-chip"><input type="radio" name="bb-chain" checked=""/><span>no checks</span></label><label class="filter-chip"><input type="radio" name="bb-chain"/><span>a chain of checks</span></label></div><p class="mt-1.5 break-words font-mono text-[12px] muted">Filters.Run(text);</p></fieldset></div><div class="mt-5"><button type="button" class="btn btn-sm pointer-coarse:min-h-11" data-testid="bb-reset" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Start over</button></div></div><div class="grid min-w-0 grid-cols-1 content-start gap-4"><div class="card op-stage min-w-0"><p class="label">Try something</p><div class="mt-2 flex flex-wrap gap-2"><button type="button" class="btn btn-sm pointer-coarse:min-h-11" data-testid="bb-undo"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>Clear the text, then undo</button><button type="button" class="btn btn-sm pointer-coarse:min-h-11" data-testid="bb-back"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>Add a tag, then go back</button><button type="button" class="btn btn-sm pointer-coarse:min-h-11" data-testid="bb-locked"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>Type &quot;!&quot; into a locked note</button><button type="button" class="btn btn-sm pointer-coarse:min-h-11" data-testid="bb-publish"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>Publish &quot; buy &quot;</button></div><p class="mt-3 min-h-[2.8em] text-[13.5px] leading-relaxed" role="status" data-testid="bb-note">Nothing was run yet. Start with the first button.</p></div><div class="card op-stage min-w-0"><p class="label">What the writers need</p><table class="sr-table mt-2"><caption class="sr-only">Expected and real values</caption><thead><tr><th scope="col">Line</th><th scope="col" class="whitespace-nowrap">Should be</th><th scope="col">Is</th></tr></thead><tbody><tr><th scope="row">The text after Clear and undo</th><td class="sm:whitespace-nowrap">tea</td><td class="sm:whitespace-nowrap" data-testid="bb-is-command">-</td></tr><tr><th scope="row">Tags after going back</th><td class="sm:whitespace-nowrap">1</td><td class="sm:whitespace-nowrap" data-testid="bb-is-memento">-</td></tr><tr><th scope="row">The text of a locked note</th><td class="sm:whitespace-nowrap">tea</td><td class="sm:whitespace-nowrap" data-testid="bb-is-state">-</td></tr><tr><th scope="row">What happens to an ad</th><td class="sm:whitespace-nowrap">blocked</td><td class="sm:whitespace-nowrap" data-testid="bb-is-chain">-</td></tr></tbody></table></div><div class="card op-stage min-w-0"><p class="label">Who does what</p><div class="mt-2 min-w-0 [contain:inline-size]"><div class="op-svg-wrap" tabindex="0" role="group" aria-label="Picture of this step, scrolls sideways on small screens"><svg viewBox="0 0 760 316" role="img" aria-labelledby="behavior-board-t behavior-board-d" class="op-svg"><title id="behavior-board-t">Who does what</title><desc id="behavior-board-d">The writer: Writer (does nothing yet). Parts of the editor: Clear (keeps nothing to Text); Type (always adds letters to Text); Saved (has the same list to Tags); No checks (lets all through to Public page). The note: Text (now tea); Tags (now vip); Public page (shows nothing)</desc><defs><marker id="behavior-board-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-2)"></path></marker></defs><text x="16" y="24" font-size="13" font-weight="600" fill="var(--text-2)">The writer</text><text x="273.33333333333337" y="24" font-size="13" font-weight="600" fill="var(--text-2)">Parts of the editor</text><text x="530.6666666666667" y="24" font-size="13" font-weight="600" fill="var(--text-2)">The note</text><path d="M486.66666666666674,78 H500.66666666666674 V53 H529.6666666666667" fill="none" stroke="var(--text-2)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#behavior-board-m)"></path><path d="M486.66666666666674,146 H512.6666666666667 V65 H529.6666666666667" fill="none" stroke="var(--text-2)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#behavior-board-m)"></path><path d="M486.66666666666674,214 H524.6666666666667 V121 H529.6666666666667" fill="none" stroke="var(--text-2)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#behavior-board-m)"></path><path d="M486.66666666666674,282 H500.66666666666674 V189 H529.6666666666667" fill="none" stroke="var(--text-2)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#behavior-board-m)"></path><g opacity="1"><rect x="16" y="40" width="213.33333333333334" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="28" y="58" font-size="13" font-weight="600" fill="var(--text)">Writer</text><g><rect x="22" y="67" width="201.33333333333334" height="21" rx="4" fill="var(--surface-2)"></rect><text x="28" y="82" font-size="12" fill="var(--text-2)">does</text><text x="217.33333333333334" y="82" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)">nothing yet</text></g></g><g opacity="1"><rect x="273.33333333333337" y="40" width="213.33333333333334" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="285.33333333333337" y="58" font-size="13" font-weight="600" fill="var(--text)">Clear</text><g><rect x="279.33333333333337" y="67" width="201.33333333333334" height="21" rx="4" fill="var(--surface-2)"></rect><text x="285.33333333333337" y="82" font-size="12" fill="var(--text-2)">keeps nothing</text><text x="474.66666666666674" y="82" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)"></text></g></g><g opacity="1"><rect x="273.33333333333337" y="108" width="213.33333333333334" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="285.33333333333337" y="126" font-size="13" font-weight="600" fill="var(--text)">Type</text><g><rect x="279.33333333333337" y="135" width="201.33333333333334" height="21" rx="4" fill="var(--surface-2)"></rect><text x="285.33333333333337" y="150" font-size="12" fill="var(--text-2)">always adds letters</text><text x="474.66666666666674" y="150" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)"></text></g></g><g opacity="1"><rect x="273.33333333333337" y="176" width="213.33333333333334" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="285.33333333333337" y="194" font-size="13" font-weight="600" fill="var(--text)">Saved</text><g><rect x="279.33333333333337" y="203" width="201.33333333333334" height="21" rx="4" fill="var(--surface-2)"></rect><text x="285.33333333333337" y="218" font-size="12" fill="var(--text-2)">has the same list</text><text x="474.66666666666674" y="218" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)"></text></g></g><g opacity="1"><rect x="273.33333333333337" y="244" width="213.33333333333334" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="285.33333333333337" y="262" font-size="13" font-weight="600" fill="var(--text)">No checks</text><g><rect x="279.33333333333337" y="271" width="201.33333333333334" height="21" rx="4" fill="var(--surface-2)"></rect><text x="285.33333333333337" y="286" font-size="12" fill="var(--text-2)">lets all through</text><text x="474.66666666666674" y="286" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)"></text></g></g><g opacity="1"><rect x="530.6666666666667" y="40" width="213.33333333333334" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="542.6666666666667" y="58" font-size="13" font-weight="600" fill="var(--text)">Text</text><g><rect x="536.6666666666667" y="67" width="201.33333333333334" height="21" rx="4" fill="var(--surface-2)"></rect><text x="542.6666666666667" y="82" font-size="12" fill="var(--text-2)">now</text><text x="732.0000000000001" y="82" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)">tea</text></g></g><g opacity="1"><rect x="530.6666666666667" y="108" width="213.33333333333334" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="542.6666666666667" y="126" font-size="13" font-weight="600" fill="var(--text)">Tags</text><g><rect x="536.6666666666667" y="135" width="201.33333333333334" height="21" rx="4" fill="var(--surface-2)"></rect><text x="542.6666666666667" y="150" font-size="12" fill="var(--text-2)">now</text><text x="732.0000000000001" y="150" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)">vip</text></g></g><g opacity="1"><rect x="530.6666666666667" y="176" width="213.33333333333334" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="542.6666666666667" y="194" font-size="13" font-weight="600" fill="var(--text)">Public page</text><g><rect x="536.6666666666667" y="203" width="201.33333333333334" height="21" rx="4" fill="var(--surface-2)"></rect><text x="542.6666666666667" y="218" font-size="12" fill="var(--text-2)">shows</text><text x="732.0000000000001" y="218" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)">nothing</text></g></g></svg></div></div></div><div class="card op-log-card min-w-0"><p class="label">Step log</p><p class="mt-2 text-[13px] muted">Nothing yet.</p></div></div></div></div><!--astro:end--></astro-island></div></section><section class="guide-step" aria-labelledby="guide-missions" id="missions" data-unit="part:lab:behavior-board#missions"><p class="guide-num"><span>4</span>Break it, fix it</p><h3 id="guide-missions" class="sr-only">Missions</h3><div class="mt-2"><div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_300px]"><astro-island uid="Z156DvL" prefix="r4" component-url="/_astro/Missions.DncXaJ8s.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;lab:behavior-board&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;Missions&quot;,&quot;value&quot;:true}" await-children><section class="card missions" aria-labelledby="missions-behavior-board" data-missions="lab:behavior-board"><div class="flex items-center justify-between gap-3"><h2 id="missions-behavior-board" class="demo-title flex items-center gap-2 !text-[15px]">Missions</h2><p class="text-[13px] muted tabular-nums" aria-live="polite"><span data-testid="missions-done">0</span> of <!-- -->3<!-- --> done</p></div><div class="progress mt-2 !h-1" aria-hidden="true"><span style="transform:scaleX(0);transition:transform 260ms cubic-bezier(.22,1,.36,1)"></span></div><ol class="mt-3 grid gap-2.5"><li class="mission" data-mission="bb-lost" data-passed="false"><span class="mission-status" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="mission-kind mission-kind--break"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bug" aria-hidden="true"><path d="M12 20v-9"></path><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"></path><path d="M14.12 3.88 16 2"></path><path d="M21 21a4 4 0 0 0-3.81-4"></path><path d="M21 5a4 4 0 0 1-3.55 3.97"></path><path d="M22 13h-4"></path><path d="M3 21a4 4 0 0 1 3.81-4"></path><path d="M3 5a4 4 0 0 0 3.55 3.97"></path><path d="M6 13H2"></path><path d="m8 2 1.88 1.88"></path><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"></path></svg>Break it</span><span class="mission-title">1<!-- -->. <!-- -->Gone with one click</span><span class="sr-only">(not yet)</span></p><p class="mt-1 text-[13.5px] leading-relaxed">Clear the text, press undo, and get nothing back.</p><button type="button" class="mission-hint-btn" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>Hint</button></div></li><li class="mission" data-mission="bb-list" data-passed="false"><span class="mission-status" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="mission-kind mission-kind--explore"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-compass" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path></svg>Explore</span><span class="mission-title">2<!-- -->. <!-- -->Two ways to save a list</span><span class="sr-only">(not yet)</span></p><p class="mt-1 text-[13.5px] leading-relaxed">Add a tag and go back, once with the list itself and once with a copy.</p><button type="button" class="mission-hint-btn" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>Hint</button></div></li><li class="mission" data-mission="bb-all" data-passed="false"><span class="mission-status" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="mission-kind mission-kind--fix"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg>Fix it</span><span class="mission-title">3<!-- -->. <!-- -->An editor that forgives</span><span class="sr-only">(not yet)</span></p><p class="mt-1 text-[13.5px] leading-relaxed">Put in all four good parts, and try all four buttons again.</p><button type="button" class="mission-hint-btn" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>Hint</button></div></li></ol></section><!--astro:end--></astro-island><div class="card flex flex-col items-start justify-center gap-3 p-4"><p class="text-[13.5px]">Finished the missions? Mark the lab done to fill in your journey bar.</p><astro-island uid="Z1JT8MX" prefix="r5" component-url="/_astro/MarkStudied.CgUFOZcw.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;lab:behavior-board&quot;],&quot;title&quot;:[0,&quot;Behavior board&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkStudied&quot;,&quot;value&quot;:true}" await-children><button class="btn btn-primary" disabled="" aria-busy="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>Mark as studied</button><!--astro:end--></astro-island></div></div></div></section></div></section><div class="prose mt-10 max-w-[72ch]"><h2>Four patterns, four questions</h2><p>They all stand in the middle, between a click and the note. To find the right one, ask what the problem is.</p><ul><li><strong>Command:</strong> what was done? Can I take it back?</li><li><strong>Memento:</strong> how was it before?</li><li><strong>State:</strong> what is allowed now?</li><li><strong>Chain of responsibility:</strong> who has to look at it first, and who may stop it?</li></ul><h2>The four parts</h2><figure class="code-window not-prose my-5" data-tested-code="examples/csharp/src/StackGuru.Patterns/Board/Pieces.cs"><p class="code-title">Command</p><div class="code-head"><img src="/icons/brands/c-sharp.svg" alt="" width="14" height="14" class="brand"><span class="code-file" title="examples/csharp/src/StackGuru.Patterns/Board/Pieces.cs">Pieces.cs</span><span class="code-lang">C#</span><button type="button" class="code-copy" data-copy-code aria-label="Copy Pieces.cs">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+<span data-copy-label>Copy</span></button></div><pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="csharp"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ClearCommand</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Text</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> text</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> string</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> _before</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ""</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Do</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() { _before </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> text.Value; text.Value </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ""</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Undo</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> text.Value </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> _before;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre><figcaption class="code-foot">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg>
+<span class="[overflow-wrap:anywhere]">Tested by <code>BoardTests.Weak_and_good</code> · <code>examples/csharp/src/StackGuru.Patterns/Board/Pieces.cs</code></span></figcaption></figure><figure class="code-window not-prose my-5" data-tested-code="examples/csharp/src/StackGuru.Patterns/Board/Pieces.cs"><p class="code-title">Memento</p><div class="code-head"><img src="/icons/brands/c-sharp.svg" alt="" width="14" height="14" class="brand"><span class="code-file" title="examples/csharp/src/StackGuru.Patterns/Board/Pieces.cs">Pieces.cs</span><span class="code-lang">C#</span><button type="button" class="code-copy" data-copy-code aria-label="Copy Pieces.cs">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+<span data-copy-label>Copy</span></button></div><pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="csharp"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Draft</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> List</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">> </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">_tags</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"vip"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Tag</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">string</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> tag</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> _tags.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Add</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(tag);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> int</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Tags</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> _tags.Count;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> object</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Save</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> _tags.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ToArray</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();                   </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// a copy, and nobody outside knows what it is</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> object</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SaveLoose</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> _tags;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Restore</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">object</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> saved</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) { </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">var</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> old</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ((</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">IEnumerable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>)saved).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ToArray</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(); _tags.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Clear</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(); _tags.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">AddRange</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(old); }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre><figcaption class="code-foot">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg>
+<span class="[overflow-wrap:anywhere]">Tested by <code>BoardTests.Weak_and_good</code> · <code>examples/csharp/src/StackGuru.Patterns/Board/Pieces.cs</code></span></figcaption></figure><figure class="code-window not-prose my-5" data-tested-code="examples/csharp/src/StackGuru.Patterns/Board/Pieces.cs"><p class="code-title">State</p><div class="code-head"><img src="/icons/brands/c-sharp.svg" alt="" width="14" height="14" class="brand"><span class="code-file" title="examples/csharp/src/StackGuru.Patterns/Board/Pieces.cs">Pieces.cs</span><span class="code-lang">C#</span><button type="button" class="code-copy" data-copy-code aria-label="Copy Pieces.cs">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+<span data-copy-label>Copy</span></button></div><pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="csharp"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> IMode</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Text</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> text</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">string</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> letters</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">); }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Writing</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">IMode</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Text</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> text</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">string</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> letters</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> text.Value </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">+=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> letters; }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ReadOnly</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">IMode</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Text</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> text</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">string</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> letters</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) { } }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Editor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Text</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> text</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> IMode</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Mode</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Writing</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">string</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> letters</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Mode.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(text, letters);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre><figcaption class="code-foot">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg>
+<span class="[overflow-wrap:anywhere]">Tested by <code>BoardTests.Weak_and_good</code> · <code>examples/csharp/src/StackGuru.Patterns/Board/Pieces.cs</code></span></figcaption></figure><figure class="code-window not-prose my-5" data-tested-code="examples/csharp/src/StackGuru.Patterns/Board/Pieces.cs"><p class="code-title">Chain</p><div class="code-head"><img src="/icons/brands/c-sharp.svg" alt="" width="14" height="14" class="brand"><span class="code-file" title="examples/csharp/src/StackGuru.Patterns/Board/Pieces.cs">Pieces.cs</span><span class="code-lang">C#</span><button type="button" class="code-copy" data-copy-code aria-label="Copy Pieces.cs">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+<span data-copy-label>Copy</span></button></div><pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="csharp"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> static</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Filters</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    public</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> static</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> string</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Run</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">string</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> text</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">params</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Func</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">?>[] </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">filters</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        foreach</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">var</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> filter</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> in</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> filters)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">            if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">filter</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(text) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">is</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> not</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { } </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">next</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">return</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> "blocked"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;     </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// this one says: the end</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            text </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> next;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> text;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre><figcaption class="code-foot">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg>
+<span class="[overflow-wrap:anywhere]">Tested by <code>BoardTests.Weak_and_good</code> · <code>examples/csharp/src/StackGuru.Patterns/Board/Pieces.cs</code></span></figcaption></figure><h2>Look closer: command and memento</h2><p>The good Clear command keeps the text from before. So it holds a small memento. This is normal: a command knows what was done, and for the way back it often needs a picture of before.</p><h2>Go further</h2><ol><li>Undo is pressed on a locked note. Should it work? Which of the four parts has to know the answer?</li><li>Add a redo. What do you need, and when must it be thrown away?</li><li>The admin may publish ads. Do you change a check, or the order of the chain?</li></ol><h2>Say it in an interview</h2><p>"For an editor with undo, I would make each change a command, and keep two stacks. Where the way back is hard to compute, the command holds a snapshot. If a note can be locked, I use a state, so that not each method has to ask. And before publishing, the text goes through a chain of checks, where each one can stop it."</p></div><nav class="journey-cards" aria-label="Previous and next step" data-journey-cards><a href="/topics/design-patterns/chain-of-responsibility/" class="card card-link journey-card no-underline"><span class="label flex items-center gap-1.5">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+Previous</span><span class="journey-card-title">Chain of Responsibility</span><span class="text-[13px] muted">Behavioral</span></a><a href="/topics/design-patterns/template-method/" class="card card-link journey-card text-right no-underline"><span class="label flex items-center justify-end gap-1.5">Next
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span class="journey-card-title">Template Method</span><span class="text-[13px] muted">Behavioral</span></a></nav></main><footer class="border-t" style="border-color: var(--border);"><div class="wrap flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between"><p class="flex items-center gap-2 muted">Private study site. Your progress stays in this browser unless the owner signs in to sync it. No analytics. Every explanation is original.</p><p class="muted text-[13px]">Product names and logos are trademarks of their owners.</p></div></footer></div><div id="theme-picker" popover="auto" role="dialog" aria-labelledby="theme-picker-h" class="picker" data-pagefind-ignore=""><div class="picker-bar"><h2 id="theme-picker-h">Pick a theme</h2><label class="picker-switch" data-sheet><input type="checkbox" data-dark-sheet><span>Dark sheet</span></label><label class="picker-switch"><input type="checkbox" data-motion-switch><span>Moving pictures</span></label><label class="picker-switch"><input type="checkbox" data-reading-switch><span>Plain reading font</span></label><button type="button" class="icon-btn" popovertarget="theme-picker" popovertargetaction="hide" aria-label="Close the themes">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></div><ul class="picker-strip" data-strip><li><button type="button" class="picker-tile" data-theme="blueprint" data-pick="blueprint" aria-pressed="false"><span class="picker-name">Blueprint</span><span class="picker-about">Ink on drafting paper, framed in blue.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="hologram" data-pick="hologram" aria-pressed="false"><span class="picker-name">Hologram</span><span class="picker-about">Light drawn in a dark lab.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="daylight" data-pick="daylight" aria-pressed="false"><span class="picker-name">Daylight</span><span class="picker-about">White, round and calm.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="workshop" data-pick="workshop" aria-pressed="false"><span class="picker-name">Workshop</span><span class="picker-about">Steel, stencils and hazard tape.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="hotrod" data-pick="hotrod" aria-pressed="false"><span class="picker-name">Hot rod</span><span class="picker-about">Red paint and gold trim.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="terminal" data-pick="terminal" aria-pressed="false"><span class="picker-name">Terminal</span><span class="picker-about">A green screen.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="desktop" data-pick="desktop" aria-pressed="false"><span class="picker-name">Old desktop</span><span class="picker-about">Grey windows on teal.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="paper" data-pick="paper" aria-pressed="false"><span class="picker-name">Morning paper</span><span class="picker-about">Newsprint and thin rules.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="comic" data-pick="comic" aria-pressed="false"><span class="picker-name">Comic book</span><span class="picker-about">Thick ink and dots.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="night" data-pick="night" aria-pressed="false"><span class="picker-name">Night drive</span><span class="picker-about">Neon at sunset.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="poster" data-pick="poster" aria-pressed="false"><span class="picker-name">Poster</span><span class="picker-about">One typeface, one red.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="arcade" data-pick="arcade" aria-pressed="false"><span class="picker-name">Arcade</span><span class="picker-about">Chunky pixels.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="notebook" data-pick="notebook" aria-pressed="false"><span class="picker-name">Notebook</span><span class="picker-about">Pen on ruled paper.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="mission" data-pick="mission" aria-pressed="false"><span class="picker-name">Mission control</span><span class="picker-about">Instruments in the dark.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="showroom" data-pick="showroom" aria-pressed="false"><span class="picker-name">Showroom</span><span class="picker-about">Quiet, gold and space.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="toybox" data-pick="toybox" aria-pressed="false"><span class="picker-name">Toy box</span><span class="picker-about">Big, round and bouncy.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li></ul></div><script type="module">var e=[{id:`blueprint`,name:`Blueprint`,dark:!1,about:`Ink on drafting paper, framed in blue.`},{id:`hologram`,name:`Hologram`,dark:!0,about:`Light drawn in a dark lab.`},{id:`daylight`,name:`Daylight`,dark:!1,about:`White, round and calm.`},{id:`workshop`,name:`Workshop`,dark:!0,about:`Steel, stencils and hazard tape.`},{id:`hotrod`,name:`Hot rod`,dark:!0,about:`Red paint and gold trim.`},{id:`terminal`,name:`Terminal`,dark:!0,about:`A green screen.`},{id:`desktop`,name:`Old desktop`,dark:!1,about:`Grey windows on teal.`},{id:`paper`,name:`Morning paper`,dark:!1,about:`Newsprint and thin rules.`},{id:`comic`,name:`Comic book`,dark:!1,about:`Thick ink and dots.`},{id:`night`,name:`Night drive`,dark:!0,about:`Neon at sunset.`},{id:`poster`,name:`Poster`,dark:!1,about:`One typeface, one red.`},{id:`arcade`,name:`Arcade`,dark:!0,about:`Chunky pixels.`},{id:`notebook`,name:`Notebook`,dark:!1,about:`Pen on ruled paper.`},{id:`mission`,name:`Mission control`,dark:!0,about:`Instruments in the dark.`},{id:`showroom`,name:`Showroom`,dark:!0,about:`Quiet, gold and space.`},{id:`toybox`,name:`Toy box`,dark:!1,about:`Big, round and bouncy.`}];[...e.map(e=>e.id)];var t=[...e.filter(e=>e.dark).map(e=>e.id),`blueprint-dark`];function n(e){let n=document.documentElement,r=t.includes(e);n.dataset.theme=e.replace(`-dark`,``),n.dataset.look=e,n.classList.toggle(`dark`,r),document.dispatchEvent(new CustomEvent(`sg-theme-change`,{detail:{dark:r,look:e}}))}function r(e){try{localStorage.setItem(`sg-theme`,e)}catch{}matchMedia(`(prefers-reduced-motion: reduce)`).matches||document.documentElement.dataset.motion===`off`||!document.startViewTransition?n(e):document.startViewTransition(()=>n(e))}function i(e,t){let n=document.documentElement;t?n.dataset[e]=t:delete n.dataset[e];try{t?localStorage.setItem(`sg-${e}`,t):localStorage.removeItem(`sg-${e}`)}catch{}}var a=document.documentElement,o=document.getElementById(`theme-picker`),s=o.querySelector(`[data-strip]`),c=[...o.querySelectorAll(`[data-pick]`)],l=o.querySelector(`[data-dark-sheet]`),u=o.querySelector(`[data-motion-switch]`),d=o.querySelector(`[data-reading-switch]`),f=()=>{let e=a.dataset.theme;for(let t of c)t.setAttribute(`aria-pressed`,String(t.dataset.pick===e));o.querySelector(`[data-sheet]`).hidden=e!==`blueprint`,l.checked=a.dataset.look===`blueprint-dark`,u.checked=a.dataset.motion!==`off`,d.checked=a.dataset.font===`plain`};f(),document.addEventListener(`sg-theme-change`,f);for(let e of c)e.addEventListener(`click`,()=>r(e.dataset.pick));l.addEventListener(`change`,()=>r(l.checked?`blueprint-dark`:`blueprint`)),u.addEventListener(`change`,()=>i(`motion`,u.checked?null:`off`)),d.addEventListener(`change`,()=>i(`font`,d.checked?`plain`:null)),o.addEventListener(`toggle`,e=>{if(e.newState!==`open`)return;let t=c.find(e=>e.getAttribute(`aria-pressed`)===`true`);t&&(s.scrollLeft=t.offsetLeft-s.clientWidth/2+t.offsetWidth/2)});</script><p id="read-live" class="sr-only" role="status" aria-live="polite"></p><script type="module" src="/_astro/ReadTracker.astro_astro_type_script_index_0_lang.ClEF9u0F.js"></script><astro-island uid="ZjroxF" prefix="r7" component-url="/_astro/CommandPalette.1zInoXJR.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;CommandPalette&quot;,&quot;value&quot;:true}" await-children><dialog class="cp-dialog" aria-label="Search"></dialog><!--astro:end--></astro-island><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.NltYfAVG.js"></script></body></html>
