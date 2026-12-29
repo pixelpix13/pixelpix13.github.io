@@ -1,0 +1,1311 @@
+<!DOCTYPE html><html lang="en" data-theme="blueprint" data-nav="closed" data-nav-kind="focused"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="description" content="An attack is a chain of steps. The attacker needs all of them, and you need to break only one. But you must be faster than the rest of the chain."><meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>How an attack unfolds, step by step · Stack Guru</title><script>(function(){const LOOKS = ["blueprint","hologram","daylight","workshop","hotrod","terminal","desktop","paper","comic","night","poster","arcade","notebook","mission","showroom","toybox","blueprint-dark"];
+const DARK_LOOKS = ["hologram","workshop","hotrod","terminal","night","arcade","mission","showroom","blueprint-dark"];
+
+      // Before the first paint, so the page never flashes in another look. The same rules are in src/data/themes.ts.
+      (function () {
+        var root = document.documentElement, get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+        var saved = get('sg-theme');
+        var look = LOOKS.indexOf(saved) >= 0 ? saved : saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'blueprint-dark' : 'blueprint';
+        root.dataset.look = look;
+        root.dataset.theme = look.replace('-dark', '');
+        root.classList.toggle('dark', DARK_LOOKS.indexOf(look) >= 0);
+        if (get('sg-motion') === 'off') root.dataset.motion = 'off';
+        if (get('sg-font') === 'plain') root.dataset.font = 'plain';
+        if (root.dataset.navKind === 'browse' && innerWidth >= 1280) root.dataset.nav = 'open';
+      })();
+    })();</script><link rel="stylesheet" href="/_astro/BaseLayout.BGgU5PFo.css"><style>@layer components{.find{border-radius:var(--r-sm);border:1px solid var(--border-strong);background:var(--surface);align-items:center;gap:4px;min-width:0;height:40px;padding:0 4px 0 10px;transition:border-color .14s,box-shadow .14s;display:flex;position:relative}.find:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.find-icon{color:var(--muted);flex:none;display:inline-grid}.find-input{background:0 0;flex:1;min-width:0;height:100%;padding:0 4px;font-size:14px;box-shadow:none!important;border:0!important}.find-input::-webkit-search-cancel-button{cursor:pointer}.find-count{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:4px;font-size:12px}.find-count:empty{display:none}.find-nav{border-left:1px solid var(--border);padding-left:2px;display:inline-flex}.find-btn{border-radius:var(--r-sm);width:30px;height:30px;color:var(--text);cursor:pointer;background:0 0;border:0;place-items:center;display:inline-grid}.find-btn:disabled{color:var(--muted);opacity:.5;cursor:default}@media (hover:hover) and (pointer:fine){.find-btn:hover:not(:disabled){background:var(--surface-2)}}@media (pointer:coarse){.find{height:44px}.find-btn{width:40px;height:40px}}}
+@layer components{.journey{border:1px solid var(--border);background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--highlight);padding:12px 14px 10px}.journey-head{justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;display:flex}.journey-title{min-width:0;color:var(--text);align-items:center;gap:6px;font-weight:550;display:flex}.journey-title .icon{color:var(--accent-text);flex:none}.journey-count{white-space:nowrap;font-variant-numeric:tabular-nums}.journey-rail{align-items:center;gap:3px;margin-top:10px;display:flex}.journey-seg{flex:1 1 0;min-width:0}.journey-seg>a{background:var(--surface-3);height:6px;transition:background-color .18s ease, transform .12s var(--ease-out);border-radius:3px;display:block}.journey-seg.is-planned>a{background:color-mix(in srgb, var(--surface-3) 60%, transparent)}.journey-seg.is-done>a{background:var(--accent)}.journey-seg.is-lab{flex:0 0 12px}.journey-seg.is-lab>a{background:var(--surface);border:1.5px solid var(--muted);border-radius:2px;width:10px;height:10px;margin-inline:auto;transform:rotate(45deg)}.journey-seg.is-lab.is-done>a{background:var(--accent);border-color:var(--accent)}.journey-seg.is-current>a{background:var(--text);height:10px}.journey-seg.is-lab.is-current>a{background:var(--text);border-color:var(--text);width:12px;height:12px}.journey-seg.is-current.is-done>a{background:var(--accent);box-shadow:0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent)}@media (hover:hover) and (pointer:fine){.journey-seg:not(.is-lab)>a:hover{background:var(--muted);transform:scaleY(1.6)}.journey-seg.is-done:not(.is-lab)>a:hover{background:var(--accent-hover)}}.journey-nav{justify-content:space-between;gap:12px;margin-top:6px;display:flex}.journey-link{min-width:0;max-width:48%;min-height:32px;transition:color var(--m-out) ease;align-items:center;gap:6px;font-size:13px;display:inline-flex;color:var(--muted)!important}.journey-link--next{font-weight:550;color:var(--text)!important}@media (hover:hover) and (pointer:fine){.journey-link:hover{color:var(--text)!important}}@media (pointer:coarse){.journey-link{min-height:44px}.journey-seg>a{height:10px}}.journey-cards{gap:12px;margin-top:40px;display:grid}@media (width>=640px){.journey-cards{grid-template-columns:1fr 1fr}}.journey-card{flex-direction:column;gap:4px;display:flex}.journey-card-title{color:var(--text);font-size:16px;font-weight:600;line-height:1.35}.journey-card--lab{border-color:color-mix(in srgb, var(--accent) 40%, var(--border));background:linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface)}@media (width<=639px){.journey-card.text-right{text-align:left}.journey-card .justify-end{justify-content:flex-start}}}
+</style></head><body><p id="db-blocked" class="muted text-center text-[13px]" role="status" hidden>Close other Stack Guru tabs to finish an update.</p><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] btn">Skip to content</a><nav id="side-nav" class="side" aria-label="Main" data-pagefind-ignore=""><div class="side-top"><button type="button" class="side-row" data-nav-toggle aria-expanded="false" aria-controls="side-nav" aria-label="Open the menu">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</button><a href="/" class="side-brand" aria-label="Stack Guru home">Stack Guru</a></div><div class="side-scroll"><a href="/" class="side-row" title="Home">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg>
+<span>Home</span></a><p class="side-label">Learn</p><a href="/tracks/" class="side-row" aria-current="page" title="Tracks">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+<span>Tracks</span></a><div class="side-tree"><a href="/tracks/security-basics/" class="side-sub side-sub--head"><span>Cyber Security from Zero</span></a><a href="/topics/security-basics/what-security-means/" class="side-sub" data-lesson="security-basics/what-security-means"><span>What security means: secret, correct, available</span><span class="marks" data-marks aria-hidden="true"><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i></span></a><a href="/topics/security-basics/law-and-ethics/" class="side-sub" data-lesson="security-basics/law-and-ethics"><span>What is legal, and how to practice safely</span><span class="marks" data-marks aria-hidden="true"><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i></span></a><a href="/topics/security-basics/safe-lab/" class="side-sub" data-lesson="security-basics/safe-lab"><span>Your own practice lab on localhost</span><span class="marks" data-marks aria-hidden="true"><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i></span></a><a href="/topics/security-basics/dns-and-http-security/" class="side-sub" data-lesson="security-basics/dns-and-http-security"><span>DNS and HTTP through the eyes of an attacker</span><span class="marks" data-marks aria-hidden="true"><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i></span></a><a href="/topics/security-basics/encoding-hashing-encryption/" class="side-sub" data-lesson="security-basics/encoding-hashing-encryption"><span>Encoding, hashing and encryption</span><span class="marks" data-marks aria-hidden="true"><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i></span></a><a href="/topics/security-basics/least-privilege-zero-trust/" class="side-sub" data-lesson="security-basics/least-privilege-zero-trust"><span>Least privilege, layers and zero trust</span><span class="marks" data-marks aria-hidden="true"><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i></span></a><a href="/topics/security-basics/how-an-attack-unfolds/" class="side-sub" aria-current="page" data-lesson="security-basics/how-an-attack-unfolds"><span>How an attack unfolds, step by step</span><span class="marks" data-marks aria-hidden="true"><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i></span></a><a href="/topics/security-basics/threat-modeling/" class="side-sub" data-lesson="security-basics/threat-modeling"><span>Threat modeling: find problems before you build</span><span class="marks" data-marks aria-hidden="true"><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i><i class="mark" data-mark="none"></i></span></a></div><a href="/simulations/" class="side-row" title="Simulations">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg>
+<span>Simulations</span></a><a href="/labs/" class="side-row" title="Labs">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</svg>
+<span>Labs</span></a><a href="/playground/sql/" class="side-row" title="SQL playground">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg>
+<span>SQL playground</span></a><p class="side-label">Remember</p><a href="/review/" class="side-row" title="Review">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+</svg>
+<span>Review</span></a><a href="/tracker/" class="side-row" title="Progress">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />
+</svg>
+<span>Progress</span></a><a href="/glossary/" class="side-row" title="Glossary">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+  <path d="m8 13 4-7 4 7" />
+  <path d="M9.1 11h5.7" />
+</svg>
+<span>Glossary</span></a></div><div class="side-foot"><button type="button" class="side-row" popovertarget="theme-picker" title="Themes">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" />
+  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>
+<span>Themes</span></button><a href="/settings/" class="side-row" title="Settings">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+<span>Settings</span></a></div></nav><div class="side-scrim" data-nav-close aria-hidden="true"></div><script type="module" src="/_astro/SideNav.astro_astro_type_script_index_0_lang.DEkPthiU.js"></script><div class="page"><header class="topbar wrap"><button type="button" class="icon-btn topbar-menu" data-nav-toggle aria-expanded="false" aria-controls="side-nav" aria-label="Open the menu">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</button><a href="/" class="topbar-brand">Stack Guru</a><nav aria-label="Breadcrumb" class="crumbs"><a href="/tracks/security-basics/" class="no-underline">Cyber Security from Zero</a><span aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</span><span aria-current="page" class="truncate">How an attack unfolds, step by step</span></nav><button type="button" class="search-trigger" data-open-search aria-label="Search the site" aria-keyshortcuts="Control+K">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<span>Find a lesson or a word</span><kbd data-kbd-mod>Ctrl K</kbd></button><button type="button" class="icon-btn" popovertarget="theme-picker" aria-label="Themes" title="Themes">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" />
+  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>
+</button></header><main id="main" class="wrap flex-1 pt-6 pb-20 sm:pt-8" data-pagefind-body><header class="head"><div class="enter min-w-0"><h1 class="page-title">How an attack unfolds, step by step</h1><p class="lead mt-3 max-w-[62ch]">An attack is a chain of steps. The attacker needs all of them, and you need to break only one. But you must be faster than the rest of the chain.</p><p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] muted"><span class="badge badge-core">core</span><span>7 min read</span><span>Updated 28 Dec 2026</span></p><div class="mt-5 flex flex-wrap items-center gap-2"><astro-island uid="1pYuri" prefix="r5" component-url="/_astro/MarkStudied.CgUFOZcw.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;security-basics/how-an-attack-unfolds&quot;],&quot;title&quot;:[0,&quot;How an attack unfolds, step by step&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;MarkStudied&quot;,&quot;value&quot;:true}" await-children><button class="btn btn-primary" disabled="" aria-busy="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>Mark as studied</button><!--astro:end--></astro-island><astro-island uid="ZDnO1x" prefix="r9" component-url="/_astro/ExplainSimpler.D7PIjQ7_.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;title&quot;:[0,&quot;How an attack unfolds, step by step&quot;]}" ssr client="idle" opts="{&quot;name&quot;:&quot;ExplainSimpler&quot;,&quot;value&quot;:true}"></astro-island><button type="button" class="btn" data-toggle-parts aria-label="Collapse all parts">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m7 20 5-5 5 5" />
+  <path d="m7 4 5 5 5-5" />
+</svg>
+<span data-toggle-label>Collapse all</span></button></div></div><div class="head-scene"><astro-island uid="XEUzE" prefix="r6" component-url="/_astro/ThemeScene.BrlGlEEI.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;ThemeScene&quot;,&quot;value&quot;:true}" await-children><div class="scene" aria-hidden="true"></div><!--astro:end--></astro-island></div></header><nav class="stage-bar" aria-label="Stages of this lesson" data-pagefind-ignore="" style="grid-template-columns: repeat(5, minmax(0, 1fr))"><a href="#part-1" data-ids="part:security-basics/how-an-attack-unfolds#1 part:security-basics/how-an-attack-unfolds#2 part:security-basics/how-an-attack-unfolds#3 part:security-basics/how-an-attack-unfolds#4 part:security-basics/how-an-attack-unfolds#5" data-stage="understand" title="What it is, in plain words"><i class="sm" data-mark="none"></i><span class="min-w-0"><b>Understand</b><small><span data-n>0 of 5</span> proven</small><span class="sr-only" data-mark-label></span></span></a><a href="#play" data-ids="mission:ha-late mission:ha-slow mission:ha-stop part:security-basics/how-an-attack-unfolds#6 part:security-basics/how-an-attack-unfolds#7" data-stage="see" title="How it works, traced and broken"><i class="sm" data-mark="none"></i><span class="min-w-0"><b>See it work</b><small><span data-n>0 of 5</span> proven</small><span class="sr-only" data-mark-label></span></span></a><a href="#part-8" data-ids="part:security-basics/how-an-attack-unfolds#8 predict:security-basics/how-an-attack-unfolds#1 predict:security-basics/how-an-attack-unfolds#2 predict:security-basics/how-an-attack-unfolds#3 exercise:security-basics/how-an-attack-unfolds" data-stage="practise" title="Predict it, then build it"><i class="sm" data-mark="none"></i><span class="min-w-0"><b>Practise</b><small><span data-n>0 of 5</span> proven</small><span class="sr-only" data-mark-label></span></span></a><a href="#part-9" data-ids="part:security-basics/how-an-attack-unfolds#9 part:security-basics/how-an-attack-unfolds#10 part:security-basics/how-an-attack-unfolds#11 part:security-basics/how-an-attack-unfolds#12 selfcheck:security-basics/how-an-attack-unfolds#0 selfcheck:security-basics/how-an-attack-unfolds#1 selfcheck:security-basics/how-an-attack-unfolds#2" data-stage="interview" title="Say it out loud"><i class="sm" data-mark="none"></i><span class="min-w-0"><b>Interview</b><small><span data-n>0 of 7</span> proven</small><span class="sr-only" data-mark-label></span></span></a><a href="#part-14" data-ids="quiz:security-basics/how-an-attack-unfolds#0 quiz:security-basics/how-an-attack-unfolds#1 quiz:security-basics/how-an-attack-unfolds#2 cards:security-basics/how-an-attack-unfolds" data-stage="remember" title="Quiz and flashcards"><i class="sm" data-mark="none"></i><span class="min-w-0"><b>Remember</b><small><span data-n>0 of 4</span> proven</small><span class="sr-only" data-mark-label></span></span></a></nav><div class="my-5"><nav class="journey" aria-label="Learning path" data-journey data-current="security-basics/how-an-attack-unfolds"><div class="journey-head"><p class="journey-title">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" />
+  <circle cx="18" cy="19" r="3" />
+  <circle cx="6" cy="5" r="3" />
+</svg>
+<span class="truncate">Attack and protect your own app</span><span class="muted">·</span><span class="muted truncate">1. Think like an attacker 7 of 9</span></p><p class="journey-count muted"><span data-journey-done>0</span> of 9 done</p></div><ol class="journey-rail"><li class="journey-seg" data-key="security-basics/what-security-means"><a href="/topics/security-basics/what-security-means/" aria-label="1. What security means: secret, correct, available" title="What security means: secret, correct, available" class="no-underline"></a></li><li class="journey-seg" data-key="security-basics/law-and-ethics"><a href="/topics/security-basics/law-and-ethics/" aria-label="2. What is legal, and how to practice safely" title="What is legal, and how to practice safely" class="no-underline"></a></li><li class="journey-seg" data-key="security-basics/safe-lab"><a href="/topics/security-basics/safe-lab/" aria-label="3. Your own practice lab on localhost" title="Your own practice lab on localhost" class="no-underline"></a></li><li class="journey-seg" data-key="security-basics/dns-and-http-security"><a href="/topics/security-basics/dns-and-http-security/" aria-label="4. DNS and HTTP through the eyes of an attacker" title="DNS and HTTP through the eyes of an attacker" class="no-underline"></a></li><li class="journey-seg" data-key="security-basics/encoding-hashing-encryption"><a href="/topics/security-basics/encoding-hashing-encryption/" aria-label="5. Encoding, hashing and encryption" title="Encoding, hashing and encryption" class="no-underline"></a></li><li class="journey-seg" data-key="security-basics/least-privilege-zero-trust"><a href="/topics/security-basics/least-privilege-zero-trust/" aria-label="6. Least privilege, layers and zero trust" title="Least privilege, layers and zero trust" class="no-underline"></a></li><li class="journey-seg is-current" data-key="security-basics/how-an-attack-unfolds"><a href="/topics/security-basics/how-an-attack-unfolds/" aria-label="7. How an attack unfolds, step by step" aria-current="step" title="How an attack unfolds, step by step" class="no-underline"></a></li><li class="journey-seg" data-key="security-basics/threat-modeling"><a href="/topics/security-basics/threat-modeling/" aria-label="8. Threat modeling: find problems before you build" title="Threat modeling: find problems before you build" class="no-underline"></a></li><li class="journey-seg is-lab" data-key="lab:open-shop"><a href="/labs/open-shop/" aria-label="9. The open shop (lab)" title="The open shop" class="no-underline"></a></li></ol><div class="journey-nav"><a href="/topics/security-basics/least-privilege-zero-trust/" class="journey-link no-underline" data-journey-prev>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+<span class="truncate">Least privilege, layers and zero trust</span></a><a href="/topics/security-basics/threat-modeling/" class="journey-link journey-link--next no-underline" data-journey-next><span class="truncate">Threat modeling: find problems before you build</span>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</a></div></nav><script type="module" src="/_astro/JourneyBar.astro_astro_type_script_index_0_lang.C1PUPr7v.js"></script></div><script type="application/json" id="lesson-units">{"topicId":"security-basics/how-an-attack-unfolds","title":"How an attack unfolds, step by step","track":"security-basics","kind":"topic","restricted":false,"units":[{"id":"part:security-basics/how-an-attack-unfolds#story","kind":"part","label":"The story","anchor":"guide-story"},{"id":"part:security-basics/how-an-attack-unfolds#how","kind":"part","label":"How the simulator works","anchor":"guide-how"},{"id":"part:security-basics/how-an-attack-unfolds#play","kind":"part","label":"The simulator","anchor":"play"},{"id":"part:security-basics/how-an-attack-unfolds#missions","kind":"part","label":"Break it, fix it","anchor":"missions"},{"id":"mission:ha-late","kind":"mission","label":"The alarm was right, and too late","anchor":"missions"},{"id":"mission:ha-slow","kind":"mission","label":"The same team, another attacker","anchor":"missions"},{"id":"mission:ha-stop","kind":"mission","label":"Stop the fast one, twice","anchor":"missions"},{"id":"part:security-basics/how-an-attack-unfolds#1","kind":"part","label":"What it is and when you need it","anchor":"part-1"},{"id":"part:security-basics/how-an-attack-unfolds#2","kind":"part","label":"In plain English","anchor":"part-2"},{"id":"part:security-basics/how-an-attack-unfolds#3","kind":"part","label":"Key words","anchor":"part-3"},{"id":"part:security-basics/how-an-attack-unfolds#4","kind":"part","label":"The problem (the painful version)","anchor":"part-4"},{"id":"part:security-basics/how-an-attack-unfolds#5","kind":"part","label":"The solution, step by step","anchor":"part-5"},{"id":"part:security-basics/how-an-attack-unfolds#6","kind":"part","label":"How it really works","anchor":"part-6"},{"id":"part:security-basics/how-an-attack-unfolds#7","kind":"part","label":"Example and hand trace","anchor":"part-7"},{"id":"part:security-basics/how-an-attack-unfolds#8","kind":"part","label":"Try it yourself","anchor":"part-8"},{"id":"part:security-basics/how-an-attack-unfolds#9","kind":"part","label":"Common confusion","anchor":"part-9"},{"id":"part:security-basics/how-an-attack-unfolds#10","kind":"part","label":"Where it shows up in real projects","anchor":"part-10"},{"id":"part:security-basics/how-an-attack-unfolds#11","kind":"part","label":"Pitfalls and interview questions","anchor":"part-11"},{"id":"part:security-basics/how-an-attack-unfolds#12","kind":"part","label":"How to say it in an interview","anchor":"part-12"},{"id":"part:security-basics/how-an-attack-unfolds#13","kind":"part","label":"Practice exercise","anchor":"part-13"},{"id":"part:security-basics/how-an-attack-unfolds#14","kind":"part","label":"Flashcards and quick quiz","anchor":"part-14"},{"id":"part:security-basics/how-an-attack-unfolds#15","kind":"part","label":"Related topics","anchor":"part-15"},{"id":"predict:security-basics/how-an-attack-unfolds#1","kind":"predict","label":"Predict 1","anchor":"predict-1"},{"id":"predict:security-basics/how-an-attack-unfolds#2","kind":"predict","label":"Predict 2","anchor":"predict-2"},{"id":"predict:security-basics/how-an-attack-unfolds#3","kind":"predict","label":"Predict 3","anchor":"predict-3"},{"id":"quiz:security-basics/how-an-attack-unfolds#0","kind":"quiz","label":"Quiz question 1","anchor":"part-14"},{"id":"quiz:security-basics/how-an-attack-unfolds#1","kind":"quiz","label":"Quiz question 2","anchor":"part-14"},{"id":"quiz:security-basics/how-an-attack-unfolds#2","kind":"quiz","label":"Quiz question 3","anchor":"part-14"},{"id":"cards:security-basics/how-an-attack-unfolds","kind":"cards","label":"Flashcards","anchor":"part-14","count":6},{"id":"selfcheck:security-basics/how-an-attack-unfolds#0","kind":"selfcheck","label":"Self-check 1","anchor":"self-check"},{"id":"selfcheck:security-basics/how-an-attack-unfolds#1","kind":"selfcheck","label":"Self-check 2","anchor":"self-check"},{"id":"selfcheck:security-basics/how-an-attack-unfolds#2","kind":"selfcheck","label":"Self-check 3","anchor":"self-check"},{"id":"exercise:security-basics/how-an-attack-unfolds","kind":"exercise","label":"Practice exercise","anchor":"part-13"}]}</script><div class="lesson"><article data-topic="security-basics/how-an-attack-unfolds" class="lesson-main" id="lesson"><section class="playground" id="play" aria-labelledby="play-h" data-playground="security-basics/how-an-attack-unfolds"><div class="playground-head"><h2 id="play-h" class="flex items-center gap-2"><span class="icon-tile icon-tile--sm icon-tile--accent">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg>
+</span>Learn it by playing</h2><p class="text-[13.5px] muted">A short story first, then the same story as a live simulator you can break.</p></div><div class="play-guide" data-play-guide="security-basics/how-an-attack-unfolds"><section class="guide-step" aria-labelledby="guide-story" data-unit="part:security-basics/how-an-attack-unfolds#story"><p class="guide-num"><span>1</span>The story</p><h3 id="guide-story" class="guide-title">The four doors of the museum</h3><div class="guide-prose"><p>A thief wants the golden cup in a museum. First the gate, then the office with the keys, then the hall, then the glass box. Four doors.</p><p>At the second door, an alarm rings at the police. They need twenty minutes. The thief is slow and careful, and they catch him in the hall.</p><p>The next year, four thieves come, and they have trained. They need three minutes for each door. The alarm rings again, on time, and the police find an open glass box.</p><p>So the museum builds an alarm that closes the doors by itself. Where the story breaks: doors that close can also catch a visitor. In a program, you can open them again with one click, if you have planned for it.</p></div><div class="guide-map" role="table" aria-label="How the story maps to the simulator"><div class="guide-map-row guide-map-head" role="row"><span role="columnheader">In the story</span><span aria-hidden="true"></span><span role="columnheader">In the simulator</span></div><div class="guide-map-row" role="row"><span role="cell">The four doors</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">The steps of the attack</span></div><div class="guide-map-row" role="row"><span role="cell">The police</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">Your team, 120 minutes</span></div><div class="guide-map-row" role="row"><span role="cell">The trained thieves</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">AI agents</span></div><div class="guide-map-row" role="row"><span role="cell">Doors that close</span><span class="guide-map-arrow" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span role="cell">A lock without a person</span></div></div></section><section class="guide-step" aria-labelledby="guide-how" data-unit="part:security-basics/how-an-attack-unfolds#how"><p class="guide-num"><span>2</span>How the simulator works</p><h3 id="guide-how" class="guide-title">The controls, and what you will see</h3><div class="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2"><dl class="guide-controls"><div><dt>What do you have?</dt><dd>Nothing, a second factor, an alarm with people, or an alarm that locks by itself.</dd></div><div><dt>Who attacks?</dt><dd>A person with 240 minutes for each step, or agents with 20. The numbers are invented.</dd></div><div><dt>Next line / Back / Run to the end</dt><dd>Moves through the program.</dd></div><div><dt>Reset</dt><dd>Goes back to the start and forgets what you have seen.</dd></div></dl><div class="grid content-start gap-4"><div><p class="label">What it shows</p><ul class="guide-list mt-1.5"><li>Which step is reached, and when.</li><li>When your side acts.</li><li>If the customer list is safe.</li></ul></div><div class="guide-try"><p class="label flex items-center gap-1.5">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+Try this first</p><ol class="guide-list guide-list--num mt-1.5"><li>Attack with nothing in the way.</li><li>Then use the alarm with people, against both.</li></ol></div></div></div></section><section class="guide-step guide-step--sim" aria-labelledby="guide-sim" data-unit="part:security-basics/how-an-attack-unfolds#play"><p class="guide-num"><span>3</span>Play with it</p><h3 id="guide-sim" class="sr-only">Play with it</h3><div class="mt-2"><astro-island uid="wG6W3" prefix="r51" component-url="/_astro/LessonSim.CNrGpAid.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;security-basics/how-an-attack-unfolds&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;LessonSim&quot;,&quot;value&quot;:true}" await-children><div class="not-prose card demo" data-sg-sim="true" data-cs-lab="sec-chain" data-at="0"><div class="demo-head"><p class="demo-title">Four steps, and a clock</p><p class="text-sm muted">An attacker needs four steps to steal the customer list. A person needs 240 minutes for each step, AI agents need 20. These times are invented, so that you can compare.</p></div><div class="grid gap-4"><fieldset class="live-pick"><legend class="text-sm font-semibold">What do you have?</legend><div class="flex flex-wrap gap-2"><label class="filter-chip"><input type="radio" name="sec-chain-defense" checked=""/><span>Nothing</span></label><label class="filter-chip"><input type="radio" name="sec-chain-defense"/><span>A second factor at the login</span></label><label class="filter-chip"><input type="radio" name="sec-chain-defense"/><span>An alarm, people react in 120 minutes</span></label><label class="filter-chip"><input type="radio" name="sec-chain-defense"/><span>An alarm that locks the account itself</span></label></div></fieldset><fieldset class="live-pick"><legend class="text-sm font-semibold">Who attacks?</legend><div class="flex flex-wrap gap-2"><label class="filter-chip"><input type="radio" name="sec-chain-speed" checked=""/><span>A person</span></label><label class="filter-chip"><input type="radio" name="sec-chain-speed"/><span>AI agents</span></label></div></fieldset></div><div class="grid grid-cols-1 gap-4 md:grid-cols-2"><div class="srp-box min-w-0 !p-0"><p class="border-b px-3 py-2 text-sm font-semibold" style="border-color:var(--border)">The program</p><pre class="m-0 overflow-x-auto py-2 font-mono text-[13px] leading-7" tabindex="0" aria-label="The program, the current line is marked"><code><span class="ocp-line" data-state="new" aria-current="step">now = 0</span><span class="ocp-line">for step in STEPS:</span><span class="ocp-line">    now += 240</span><span class="ocp-line">    done.append(step)</span></code></pre></div><div class="srp-box min-w-0 !p-0"><p class="border-b px-3 py-2 text-sm font-semibold" style="border-color:var(--border)">What it prints</p><pre class="m-0 whitespace-pre-wrap px-3 py-2 font-mono text-[13px] leading-7 [overflow-wrap:anywhere]" data-testid="cs-out"><span class="muted">Nothing yet</span></pre></div></div><div class="flex flex-wrap items-center gap-2"><button type="button" class="btn btn-sm pointer-coarse:min-h-11 btn-primary" data-testid="cs-next">Next line</button><button type="button" class="btn btn-sm pointer-coarse:min-h-11 " data-testid="cs-back" disabled="">Back</button><button type="button" class="btn btn-sm pointer-coarse:min-h-11 " data-testid="cs-end">Run to the end</button><button type="button" class="btn btn-sm pointer-coarse:min-h-11 " data-testid="cs-reset" disabled="">Reset</button><span class="text-sm muted tabular-nums">Step <!-- -->1<!-- --> of <!-- -->6</span></div><p class="min-h-[4.5em] sm:min-h-[3em]" aria-live="polite" data-testid="cs-note" style="color:var(--text)">You forgot an admin page on the internet. Its password was in an old data leak. This is how many real attacks begin: with nothing clever.</p><div class="min-w-0 [contain:inline-size]"><div class="op-svg-wrap" tabindex="0" role="group" aria-label="Picture of this step, scrolls sideways on small screens"><svg viewBox="0 0 760 184" role="img" aria-labelledby="sec-chain-t sec-chain-d" class="op-svg"><title id="sec-chain-t">Four steps, and a clock</title><desc id="sec-chain-d">The attack: Steps (find the admin page to, log in to, read a cloud key to, copy the customers to). Your side: Your side (nobody is looking to)</desc><defs><marker id="sec-chain-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--text-2)"></path></marker></defs><text x="16" y="24" font-size="13" font-weight="600" fill="var(--text-2)">The attack</text><text x="416" y="24" font-size="13" font-weight="600" fill="var(--text-2)">Your side</text><g opacity="1"><rect x="16" y="40" width="328" height="128" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="28" y="58" font-size="13" font-weight="600" fill="var(--text)">Steps</text><g><rect x="22" y="67" width="316" height="21" rx="4" fill="var(--surface-2)"></rect><text x="28" y="82" font-size="12" fill="var(--text-2)">find the admin page</text><text x="332" y="82" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)"></text></g><g><rect x="22" y="91" width="316" height="21" rx="4" fill="var(--surface-2)"></rect><text x="28" y="106" font-size="12" fill="var(--text-2)">log in</text><text x="332" y="106" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)"></text></g><g><rect x="22" y="115" width="316" height="21" rx="4" fill="var(--surface-2)"></rect><text x="28" y="130" font-size="12" fill="var(--text-2)">read a cloud key</text><text x="332" y="130" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)"></text></g><g><rect x="22" y="139" width="316" height="21" rx="4" fill="var(--surface-2)"></rect><text x="28" y="154" font-size="12" fill="var(--text-2)">copy the customers</text><text x="332" y="154" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)"></text></g></g><g opacity="1"><rect x="416" y="40" width="328" height="56" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1"></rect><text x="428" y="58" font-size="13" font-weight="600" fill="var(--text)">Your side</text><g><rect x="422" y="67" width="316" height="21" rx="4" fill="var(--surface-2)"></rect><text x="428" y="82" font-size="12" fill="var(--text-2)">nobody is looking</text><text x="732" y="82" font-size="12" text-anchor="end" font-weight="500" fill="var(--text)" font-family="var(--font-mono)"></text></g></g></svg></div></div></div><!--astro:end--></astro-island></div></section><section class="guide-step" aria-labelledby="guide-missions" id="missions" data-unit="part:security-basics/how-an-attack-unfolds#missions"><p class="guide-num"><span>4</span>Break it, fix it</p><h3 id="guide-missions" class="sr-only">Missions</h3><div class="mt-2"><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><astro-island uid="Z1o0zsS" prefix="r52" component-url="/_astro/Missions.CGNFG7uX.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;slot&quot;:[0,&quot;missions&quot;],&quot;topicId&quot;:[0,&quot;security-basics/how-an-attack-unfolds&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;Missions&quot;,&quot;value&quot;:true}" await-children><section class="card missions" aria-labelledby="missions-sec-chain" data-missions="security-basics/how-an-attack-unfolds"><div class="flex items-center justify-between gap-3"><h2 id="missions-sec-chain" class="demo-title flex items-center gap-2 !text-[15px]">Missions</h2><p class="text-[13px] muted tabular-nums" aria-live="polite"><span data-testid="missions-done">0</span> of <!-- -->3<!-- --> done</p></div><div class="progress mt-2 !h-1" aria-hidden="true"><span style="transform:scaleX(0);transition:transform 260ms cubic-bezier(.22,1,.36,1)"></span></div><ol class="mt-3 grid gap-2.5"><li class="mission" data-mission="ha-late" data-passed="false"><span class="mission-status" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="mission-kind mission-kind--break"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bug" aria-hidden="true"><path d="M12 20v-9"></path><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"></path><path d="M14.12 3.88 16 2"></path><path d="M21 21a4 4 0 0 0-3.81-4"></path><path d="M21 5a4 4 0 0 1-3.55 3.97"></path><path d="M22 13h-4"></path><path d="M3 21a4 4 0 0 1 3.81-4"></path><path d="M3 5a4 4 0 0 0 3.55 3.97"></path><path d="M6 13H2"></path><path d="m8 2 1.88 1.88"></path><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"></path></svg>Break it</span><span class="mission-title">1<!-- -->. <!-- -->The alarm was right, and too late</span><span class="sr-only">(not yet)</span></p><p class="mt-1 text-[13.5px] leading-relaxed">Let the attack succeed, although your team has an alarm.</p><button type="button" class="mission-hint-btn" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>Hint</button></div></li><li class="mission" data-mission="ha-slow" data-passed="false"><span class="mission-status" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="mission-kind mission-kind--explore"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-compass" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path></svg>Explore</span><span class="mission-title">2<!-- -->. <!-- -->The same team, another attacker</span><span class="sr-only">(not yet)</span></p><p class="mt-1 text-[13.5px] leading-relaxed">Use the alarm with people against both attackers.</p><button type="button" class="mission-hint-btn" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>Hint</button></div></li><li class="mission" data-mission="ha-stop" data-passed="false"><span class="mission-status" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle></svg></span><div class="min-w-0 flex-1"><p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="mission-kind mission-kind--fix"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg>Fix it</span><span class="mission-title">3<!-- -->. <!-- -->Stop the fast one, twice</span><span class="sr-only">(not yet)</span></p><p class="mt-1 text-[13.5px] leading-relaxed">Stop the agents with two different protections.</p><button type="button" class="mission-hint-btn" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>Hint</button></div></li></ol></section><!--astro:end--></astro-island></div></section></div></section><div class="findbar min-[1240px]:hidden" data-findbar><div class="find flex-1" data-find data-find-root="#lesson" data-find-mode="text" role="search"><span class="find-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 5H3" />
+  <path d="M10 12H3" />
+  <path d="M10 19H3" />
+  <circle cx="17" cy="15" r="3" />
+  <path d="m21 19-1.9-1.9" />
+</svg>
+</span><input type="search" class="find-input" placeholder="Find in this lesson" aria-label="Find in this lesson" autocomplete="off" spellcheck="false" enterkeyhint="search" data-find-input><span class="find-count" aria-live="polite" data-find-count></span><span class="find-nav"><button type="button" class="find-btn" aria-label="Previous match" title="Previous (Shift+Enter)" data-find-prev disabled>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m18 15-6-6-6 6" />
+</svg>
+</button><button type="button" class="find-btn" aria-label="Next match" title="Next (Enter)" data-find-next disabled>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</button></span></div><script type="module">var e=typeof CSS<`u`&&`highlights`in CSS,t=`script, style, noscript, svg, .tip, [data-find-skip], [data-find], .sr-only, template`;function n(e,n){let r=[];if(!n.length)return r;let i=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,{acceptNode:e=>e.parentElement?.closest(t)||!e.nodeValue?.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});for(let e=i.nextNode();e;e=i.nextNode()){let t=e.nodeValue.toLowerCase();for(let i of n){let n=t.indexOf(i);for(;n!==-1;){let a=new Range;a.setStart(e,n),a.setEnd(e,n+i.length),r.push(a),n=t.indexOf(i,n+i.length)}}}return r.sort((e,t)=>e.compareBoundaryPoints(Range.START_TO_START,t))}function r(t){if(!e)return;let n=CSS.highlights;if(!t||!t.ranges.length){n.delete(`sg-find`),n.delete(`sg-find-current`);return}let r=window.Highlight;n.set(`sg-find`,new r(...t.ranges));let i=t.ranges[t.current];i?n.set(`sg-find-current`,new r(i)):n.delete(`sg-find-current`)}function i(e){let t=e.startContainer.parentElement;if(!t)return;for(let e=t.closest(`details`);e;e=e.parentElement?.closest(`details`)??null)e.open||(e.open=!0);let n=e.getBoundingClientRect(),r=document.querySelector(`.topbar`)?.offsetHeight??0,i=document.querySelector(`[data-findbar]`),a=r+(i&&getComputedStyle(i).position===`sticky`&&i.offsetParent?i.offsetHeight:0),o=n.top+scrollY-a-Math.max(80,(innerHeight-a)*.3),s=matchMedia(`(prefers-reduced-motion: reduce)`).matches;scrollTo({top:o,behavior:s?`auto`:`smooth`})}for(let e of document.querySelectorAll(`[data-find]`)){let t=document.querySelector(e.dataset.findRoot),a=e.querySelector(`[data-find-input]`),o=e.querySelector(`[data-find-count]`),s=e.querySelector(`[data-find-prev]`),c=e.querySelector(`[data-find-next]`),l=e.dataset.findMode===`filter`;if(!t)continue;let u=null,d=0,f=l?[...t.querySelectorAll(`[data-filter-item]`)]:[],p=l?[...t.querySelectorAll(`[data-filter-group]`)]:[],m=l?t.querySelector(`[data-filter-empty]`):null,h=new Map(f.map(e=>[e,(e.dataset.filterText??e.textContent??``).toLowerCase()])),g=e=>{u&&u.ranges.length&&(u.current=(u.current+e+u.ranges.length)%u.ranges.length,r(u),i(u.ranges[u.current]),o.textContent=`${u.current+1} of ${u.ranges.length}`)},_=()=>{let e=a.value.trim().toLowerCase(),i=e.split(/\s+/).filter(e=>e.length>=(l?1:2));if(l){let e=0;for(let t of f){let n=!i.length||i.every(e=>h.get(t).includes(e));t.hidden=!n,n&&e++}for(let e of p)e.hidden=!!i.length&&!e.querySelector(`[data-filter-item]:not([hidden])`);m&&(m.hidden=e>0),o.textContent=i.length?`${e} of ${f.length}`:``,u={ranges:n(t,i).filter(e=>!e.startContainer.parentElement?.closest(`[hidden]`)),current:-1},r(u);return}if(!i.length){u=null,r(null),o.textContent=``,s.disabled=c.disabled=!0;return}let d=n(t,e.length>=2&&i.length>1?[e]:i);u={ranges:d,current:-1},s.disabled=c.disabled=d.length===0,o.textContent=d.length?`${d.length} found`:`No match`,r(u)};a.addEventListener(`input`,()=>{clearTimeout(d),d=window.setTimeout(_,l?60:140)}),a.addEventListener(`keydown`,e=>{e.key===`Enter`&&!l&&(e.preventDefault(),clearTimeout(d),u||_(),g(e.shiftKey?-1:1)),e.key===`Escape`&&(a.value=``,_())}),a.addEventListener(`search`,()=>{a.value||_()}),s?.addEventListener(`click`,()=>g(-1)),c?.addEventListener(`click`,()=>g(1)),a.addEventListener(`focus`,()=>{a.value&&_()})}</script><label class="sr-only" for="part-jump">Jump to part</label><select id="part-jump" class="part-jump" data-part-jump><option value="">Parts</option><option value="1">1. What it is and when you need it</option><option value="2">2. In plain English</option><option value="3">3. Key words</option><option value="4">4. The problem (the painful version)</option><option value="5">5. The solution, step by step</option><option value="6">6. How it really works</option><option value="7">7. Example and hand trace</option><option value="8">8. Try it yourself</option><option value="9">9. Common confusion</option><option value="10">10. Where it shows up in real projects</option><option value="11">11. Pitfalls and interview questions</option><option value="12">12. How to say it in an interview</option><option value="13">13. Practice exercise</option><option value="14">14. Flashcards and quick quiz</option><option value="15">15. Related topics</option></select></div><section class="part" data-part="1" id="part-1" aria-labelledby="part-1-h"><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <circle cx="12" cy="12" r="6" />
+  <circle cx="12" cy="12" r="2" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 1<span data-ids="part:security-basics/how-an-attack-unfolds#1"><i class="sm" data-mark="none"></i></span></span><h2 id="part-1-h">What it is and when you need it</h2></span></summary><div class="part-body prose" data-part-body><p class="text-lg"><strong>In one line:</strong> An attack is a chain of steps. The attacker needs all of them, and you need to break only one. But you must be faster than the rest of the chain.</p><p><strong>When you need it:</strong> When you decide where to put your protection. In interviews: &quot;Walk me through a typical attack, and where you would stop it.&quot;</p><astro-island uid="2tMtgS" prefix="r53" component-url="/_astro/RatePart.mjdisU2l.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,1],&quot;title&quot;:[0,&quot;What it is and when you need it&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;RatePart&quot;,&quot;value&quot;:{&quot;rootMargin&quot;:&quot;600px&quot;}}" await-children><div class="rate not-prose" data-mark="none" data-rate="1" role="group" aria-label="Part 1: can you explain it?" data-pagefind-ignore=""><p>Can you explain this part without looking?</p><span class="rate-acts"><button type="button" class="btn btn-sm btn-primary" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Got it</button><button type="button" class="btn btn-sm" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Not yet, show me again</button></span></div><!--astro:end--></astro-island></div></details></section><section class="part" data-part="2" id="part-2" aria-labelledby="part-2-h"><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 2<span data-ids="part:security-basics/how-an-attack-unfolds#2"><i class="sm" data-mark="none"></i></span></span><h2 id="part-2-h">In plain English</h2></span></summary><div class="part-body prose" data-part-body><p>In films, somebody types for ten seconds and says: “I am in.” In real life, an attack is more like a burglary with a plan. The burglar walks through the street and looks. They find a window. They climb in. They look for the key to the safe. Then they carry the money out.</p><p>Each of these is a step, and each one needs the step before. If the window has bars, there is no safe and no money.</p><p>This is good news for you. The attacker needs <strong>all</strong> steps. You need to break only <strong>one</strong>.</p><p>But there is a clock. If you notice the burglar in the living room, you have the time until they leave. If the police need two hours, and the burglar needs one, then your alarm was right and useless.</p><p><strong>An analogy.</strong> The burglary itself. It fits well.</p><p><strong>Where the analogy breaks down.</strong> A burglar is in one house at a time, and gets tired. A program tries thousands of houses in one night. And after a burglary, something is missing. After a data theft, everything is still there.</p><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=(e,t,n)=>{let r=async()=>{await(await e())()},i=typeof t.value==`object`?t.value:void 0,a={rootMargin:i==null?void 0:i.rootMargin},o=new IntersectionObserver(e=>{for(let t of e)if(t.isIntersecting){o.disconnect(),r();break}},a);for(let e of n.children)o.observe(e)};(self.Astro||(self.Astro={})).visible=e,window.dispatchEvent(new Event(`astro:visible`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="Zhmea3" prefix="r25" component-url="/_astro/RatePart.mjdisU2l.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,2],&quot;title&quot;:[0,&quot;In plain English&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;RatePart&quot;,&quot;value&quot;:{&quot;rootMargin&quot;:&quot;600px&quot;}}" await-children><div class="rate not-prose" data-mark="none" data-rate="2" role="group" aria-label="Part 2: can you explain it?" data-pagefind-ignore=""><p>Can you explain this part without looking?</p><span class="rate-acts"><button type="button" class="btn btn-sm btn-primary" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Got it</button><button type="button" class="btn btn-sm" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Not yet, show me again</button></span></div><!--astro:end--></astro-island></div></details></section>
+<section class="part" data-part="3" id="part-3" aria-labelledby="part-3-h"><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 3<span data-ids="part:security-basics/how-an-attack-unfolds#3"><i class="sm" data-mark="none"></i></span></span><h2 id="part-3-h">Key words</h2></span></summary><div class="part-body prose" data-part-body><dl class="not-prose grid gap-3 sm:grid-cols-2" data-keywords><div class="panel" data-keyword="attack-tactic"><dt class="font-semibold">Tactic</dt><dd class="mt-1 text-[15px] leading-relaxed">The goal of one step in an attack, for example to get in, or to copy data. MITRE ATT&amp;CK keeps the best known list.</dd></div><div class="panel" data-keyword="lateral-movement"><dt class="font-semibold">Lateral movement</dt><dd class="mt-1 text-[15px] leading-relaxed">To go from the first computer that was broken into to the next ones in the same network.</dd></div><div class="panel" data-keyword="credential"><dt class="font-semibold">Credential</dt><dd class="mt-1 text-[15px] leading-relaxed">Something that proves who you are to a system: a password, a key, or a token.</dd></div><div class="panel" data-keyword="second-factor"><dt class="font-semibold">Second factor</dt><dd class="mt-1 text-[15px] leading-relaxed">A second proof at the login, of another kind than the password, such as a key on your phone.</dd></div></dl><p class="mt-3 text-sm muted">Every underlined word on this page has a tooltip. Hover over it, or move to it with Tab. All terms are also on the <a href="/glossary/">Glossary</a> page.</p><astro-island uid="ZgxCho" prefix="r26" component-url="/_astro/RatePart.mjdisU2l.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,3],&quot;title&quot;:[0,&quot;Key words&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;RatePart&quot;,&quot;value&quot;:{&quot;rootMargin&quot;:&quot;600px&quot;}}" await-children><div class="rate not-prose" data-mark="none" data-rate="3" role="group" aria-label="Part 3: can you explain it?" data-pagefind-ignore=""><p>Can you explain this part without looking?</p><span class="rate-acts"><button type="button" class="btn btn-sm btn-primary" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Got it</button><button type="button" class="btn btn-sm" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Not yet, show me again</button></span></div><!--astro:end--></astro-island></div></details></section>
+<section class="part" data-part="4" id="part-4" aria-labelledby="part-4-h"><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 20v-9" />
+  <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" />
+  <path d="M14.12 3.88 16 2" />
+  <path d="M21 21a4 4 0 0 0-3.81-4" />
+  <path d="M21 5a4 4 0 0 1-3.55 3.97" />
+  <path d="M22 13h-4" />
+  <path d="M3 21a4 4 0 0 1 3.81-4" />
+  <path d="M3 5a4 4 0 0 0 3.55 3.97" />
+  <path d="M6 13H2" />
+  <path d="m8 2 1.88 1.88" />
+  <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 4<span data-ids="part:security-basics/how-an-attack-unfolds#4"><i class="sm" data-mark="none"></i></span></span><h2 id="part-4-h">The problem (the painful version)</h2></span></summary><div class="part-body prose" data-part-body><p>Mia’s shop has an old admin page. She made it for a test two years ago and forgot it. Its password was in a data leak of another site, because she used it there too.</p><p>Nothing about this is clever. And it is enough:</p><figure class="code-window not-prose my-5" data-tested-code="examples/python/stackguru/security/chain.py"><p class="code-title">Four steps, and the name of each goal</p><div class="code-head"><img src="/icons/brands/python.svg" alt="" width="14" height="14" class="brand"><span class="code-file" title="examples/python/stackguru/security/chain.py">chain.py</span><span class="code-lang">Python</span><button type="button" class="code-copy" data-copy-code aria-label="Copy chain.py">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+<span data-copy-label>Copy</span></button></div><pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">STEPS</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [                                        </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># the goal in MITRE ATT&#x26;CK</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"find a forgotten admin page"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"Reconnaissance"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"log in with a leaked password"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"Initial Access"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"read a cloud key in a file"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"Credential Access"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"copy the customer list"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"Exfiltration"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">MINUTES</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"person"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">240</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"agents"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">20</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}          </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># for each step</span></span></code></pre><figcaption class="code-foot">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg>
+<span class="[overflow-wrap:anywhere]">Tested by <code>test_security.test_simulator</code> · <code>examples/python/stackguru/security/chain.py</code></span></figcaption></figure><p>The names on the right come from <strong>MITRE ATT&amp;CK</strong>, a public collection of what real attackers do. It calls the goal of a step a <span class="term" tabindex="0" data-term="attack-tactic" aria-describedby="tip-attack-tactic-qc9rr5">tactic<span class="tip" role="tooltip" id="tip-attack-tactic-qc9rr5"><strong>Tactic:</strong> The goal of one step in an attack, for example to get in, or to copy data. MITRE ATT&amp;CK keeps the best known list.</span></span>. In December 2026, the list for companies has 15 of them, from “Reconnaissance”, which means to look around, to “Impact”, which means to do harm. Older books say 14: “Defense Evasion” was changed, and there are now two in its place, “Stealth” and “Defense Impairment”.</p><astro-island uid="yO0Sd" prefix="r43" component-url="/_astro/Predict.BffpFK-Q.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;security-basics/how-an-attack-unfolds&quot;],&quot;n&quot;:[0,1],&quot;question&quot;:[0,&quot;An alarm rings when somebody logs in from a new country. Your team needs two hours to react. Is the customer list safe?&quot;],&quot;options&quot;:[1,[[0,&quot;Yes, the alarm rang&quot;],[0,&quot;It depends on how fast the attacker is&quot;],[0,&quot;No, never&quot;]]],&quot;answer&quot;:[0,1]}" ssr client="visible" opts="{&quot;name&quot;:&quot;Predict&quot;,&quot;value&quot;:true}" await-children><div id="predict-1" class="not-prose predict" data-predict="1" data-answered="false"><p class="label flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-question-mark lucide-help-circle lucide-circle-help" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"></path><path d="M12 17h.01"></path></svg>Predict before you read on</p><p class="mt-1.5 font-semibold leading-snug" style="color:var(--text)">An alarm rings when somebody logs in from a new country. Your team needs two hours to react. Is the customer list safe?</p><div class="mt-3 grid gap-2 sm:grid-cols-2" role="group" aria-label="Your prediction"><button type="button" class="btn predict-opt !h-auto min-w-0 justify-start py-2.5 text-left [overflow-wrap:anywhere] font-normal leading-snug  " aria-pressed="false"><span class="predict-mark" aria-hidden="true">A</span><span>Yes, the alarm rang</span></button><button type="button" class="btn predict-opt !h-auto min-w-0 justify-start py-2.5 text-left [overflow-wrap:anywhere] font-normal leading-snug  " aria-pressed="false"><span class="predict-mark" aria-hidden="true">B</span><span>It depends on how fast the attacker is</span></button><button type="button" class="btn predict-opt !h-auto min-w-0 justify-start py-2.5 text-left [overflow-wrap:anywhere] font-normal leading-snug  " aria-pressed="false"><span class="predict-mark" aria-hidden="true">C</span><span>No, never</span></button></div><p class="mt-3 flex items-center gap-1.5 text-[13px] muted"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>The explanation opens after you choose.</p><div class="predict-why" hidden="" role="status"><div class="prose mt-1"><astro-slot><p><strong>It depends on how fast the attacker is.</strong> If each step takes hours, your team wins. If each step takes minutes, they lock an empty house.</p></astro-slot></div></div></div><!--astro:end--></astro-island><astro-island uid="ZrksEB" prefix="r27" component-url="/_astro/RatePart.mjdisU2l.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,4],&quot;title&quot;:[0,&quot;The problem (the painful version)&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;RatePart&quot;,&quot;value&quot;:{&quot;rootMargin&quot;:&quot;600px&quot;}}" await-children><div class="rate not-prose" data-mark="none" data-rate="4" role="group" aria-label="Part 4: can you explain it?" data-pagefind-ignore=""><p>Can you explain this part without looking?</p><span class="rate-acts"><button type="button" class="btn btn-sm btn-primary" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Got it</button><button type="button" class="btn btn-sm" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Not yet, show me again</button></span></div><!--astro:end--></astro-island></div></details></section>
+<section class="part" data-part="5" id="part-5" aria-labelledby="part-5-h"><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 5<span data-ids="part:security-basics/how-an-attack-unfolds#5"><i class="sm" data-mark="none"></i></span></span><h2 id="part-5-h">The solution, step by step</h2></span></summary><div class="part-body prose" data-part-body><p>Put something into the way at each step, and think about time:</p><figure class="code-window not-prose my-5" data-tested-code="examples/python/stackguru/security/chain.py"><p class="code-title">The chain, a second factor, and a clock</p><div class="code-head"><img src="/icons/brands/python.svg" alt="" width="14" height="14" class="brand"><span class="code-file" title="examples/python/stackguru/security/chain.py">chain.py</span><span class="code-lang">Python</span><button type="button" class="code-copy" data-copy-code aria-label="Copy chain.py">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+<span data-copy-label>Copy</span></button></div><pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">def</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> attack</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(speed, second_factor</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">False</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, reaction</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">None</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">):</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    """reaction: minutes from the alarm to the lock. The alarm rings at the login."""</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    now, locked_at </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">None</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> step, _ </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">in</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> STEPS</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        now </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">+=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> MINUTES</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[speed]</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> locked_at </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">is</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> not</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> None</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> and</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> locked_at </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&#x3C;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> now:</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">            return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> step, locked_at</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> step.startswith(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"log in"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">):</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">            if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> second_factor:</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">                return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> step, now</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">            if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> reaction </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">is</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> not</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> None</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">                locked_at </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> now </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">+</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> reaction</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> None</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, now</span></span></code></pre><figcaption class="code-foot">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg>
+<span class="[overflow-wrap:anywhere]">Tested by <code>test_security.test_simulator</code> · <code>examples/python/stackguru/security/chain.py</code></span></figcaption></figure><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What breaks it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Find a forgotten page</td>
+<td>A list of everything that you have on the internet. Delete what is old.</td>
+</tr>
+<tr>
+<td>Log in with a stolen password</td>
+<td>A <span class="term" tabindex="0" data-term="second-factor" aria-describedby="tip-second-factor-7dpn86">second factor<span class="tip" role="tooltip" id="tip-second-factor-7dpn86"><strong>Second factor:</strong> A second proof at the login, of another kind than the password, such as a key on your phone.</span></span></td>
+</tr>
+<tr>
+<td>Read a cloud key in a file</td>
+<td>No keys in files. Small rights.</td>
+</tr>
+<tr>
+<td>Copy the customer list</td>
+<td>A limit, an alarm, and a lock that works without a person</td>
+</tr>
+</tbody>
+</table><figure class="mermaid-wrap" data-mermaid-figure><pre class="mermaid" data-src="flowchart LR
+A[Find a page] --> B[Log in]
+B --> C[Read a key]
+C --> D[Copy the data]
+F[Second factor] -. stops .-> B
+R[Small rights] -. stop .-> C
+L[Automatic lock] -. stops .-> D" aria-hidden="true">flowchart LR
+A[Find a page] --&gt; B[Log in]
+B --&gt; C[Read a key]
+C --&gt; D[Copy the data]
+F[Second factor] -. stops .-&gt; B
+R[Small rights] -. stop .-&gt; C
+L[Automatic lock] -. stops .-&gt; D</pre><figcaption class="mt-2 text-sm muted">Break one link, and the rest does not happen</figcaption></figure><script type="module" src="/_astro/Mermaid.astro_astro_type_script_index_0_lang.ddDTaVWO.js"></script><p>You do not have to choose one. Each layer can fail, and then the next one is there.</p><astro-island uid="ZzcwUc" prefix="r28" component-url="/_astro/RatePart.mjdisU2l.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,5],&quot;title&quot;:[0,&quot;The solution, step by step&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;RatePart&quot;,&quot;value&quot;:{&quot;rootMargin&quot;:&quot;600px&quot;}}" await-children><div class="rate not-prose" data-mark="none" data-rate="5" role="group" aria-label="Part 5: can you explain it?" data-pagefind-ignore=""><p>Can you explain this part without looking?</p><span class="rate-acts"><button type="button" class="btn btn-sm btn-primary" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Got it</button><button type="button" class="btn btn-sm" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Not yet, show me again</button></span></div><!--astro:end--></astro-island></div></details></section>
+<section class="part" data-part="6" id="part-6" aria-labelledby="part-6-h"><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 10.27 7 3.34" />
+  <path d="m11 13.73-4 6.93" />
+  <path d="M12 22v-2" />
+  <path d="M12 2v2" />
+  <path d="M14 12h8" />
+  <path d="m17 20.66-1-1.73" />
+  <path d="m17 3.34-1 1.73" />
+  <path d="M2 12h2" />
+  <path d="m20.66 17-1.73-1" />
+  <path d="m20.66 7-1.73 1" />
+  <path d="m3.34 17 1.73-1" />
+  <path d="m3.34 7 1.73 1" />
+  <circle cx="12" cy="12" r="2" />
+  <circle cx="12" cy="12" r="8" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 6<span data-ids="part:security-basics/how-an-attack-unfolds#6"><i class="sm" data-mark="none"></i></span></span><h2 id="part-6-h">How it really works</h2></span></summary><div class="part-body prose" data-part-body><p><strong>The clock got faster.</strong> On 13 November 2026, the FBI published a warning about attackers who use a tool with AI agents. It says that in some cases they had far-reaching rights in less than three hours. The ways in were old ones: missing checks, weak admin passwords, keys that were left in the code of a web page. So the first answer to fast attackers is still the old homework, done completely.</p><p><strong>What this means for you.</strong> Three things that work without a person: a second factor, a limit for tries, and an automatic lock when something is clearly wrong. People then look at it and decide.</p><p><strong>A lock has a price.</strong> It will lock out a real admin who is on holiday. So lock one account or one key, not the whole shop, and have a way to open it again. And an attacker could use your lock to annoy your users, by typing wrong passwords for them.</p><p><strong>Not every attack walks through all steps.</strong> Some criminals buy a finished way in from others. Some stay quiet for months. ATT&amp;CK is no fixed order. It is a map, so that teams can say: “We see this step well, and this one not at all.”</p><p><strong>Before, during, after.</strong> NIST has a framework that many companies use. It has six words: govern, identify, protect, detect, respond, recover. Most people only think of “protect”. The best question for your own app is: “If somebody was in here last night, how would I know?”</p><p><strong>When it has happened:</strong> lock the way in, change the keys, and <strong>keep the logs</strong>. If you quickly set up everything new, you also delete the traces, and the attacker comes back the same way.</p><astro-island uid="ZQXbvm" prefix="r29" component-url="/_astro/RatePart.mjdisU2l.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,6],&quot;title&quot;:[0,&quot;How it really works&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;RatePart&quot;,&quot;value&quot;:{&quot;rootMargin&quot;:&quot;600px&quot;}}" await-children><div class="rate not-prose" data-mark="none" data-rate="6" role="group" aria-label="Part 6: can you explain it?" data-pagefind-ignore=""><p>Can you explain this part without looking?</p><span class="rate-acts"><button type="button" class="btn btn-sm btn-primary" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Got it</button><button type="button" class="btn btn-sm" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Not yet, show me again</button></span></div><!--astro:end--></astro-island></div></details></section>
+<section class="part" data-part="7" id="part-7" aria-labelledby="part-7-h"><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m16 18 6-6-6-6" />
+  <path d="m8 6-6 6 6 6" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 7<span data-ids="part:security-basics/how-an-attack-unfolds#7"><i class="sm" data-mark="none"></i></span></span><h2 id="part-7-h">Example and hand trace</h2></span></summary><div class="part-body prose" data-part-body><p>AI agents attack: 20 minutes for each step. The team needs 120 minutes.</p><astro-island uid="ZJUYTt" prefix="r37" component-url="/_astro/TraceStepper.B1u5jG__.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;title&quot;:[0,&quot;The clock runs&quot;],&quot;steps&quot;:[1,[[0,{&quot;code&quot;:[0,&quot;minute 20&quot;],&quot;note&quot;:[0,&quot;The forgotten page is found.&quot;],&quot;vars&quot;:[0,{&quot;step&quot;:[0,&quot;1&quot;],&quot;locked_at&quot;:[0,&quot;-&quot;]}]}],[0,{&quot;code&quot;:[0,&quot;minute 40: login ok&quot;],&quot;note&quot;:[0,&quot;The alarm rings. Locked at 40 + 120.&quot;],&quot;vars&quot;:[0,{&quot;step&quot;:[0,&quot;2&quot;],&quot;locked_at&quot;:[0,&quot;160&quot;]}]}],[0,{&quot;code&quot;:[0,&quot;minute 60&quot;],&quot;note&quot;:[0,&quot;A cloud key lies in a file.&quot;],&quot;vars&quot;:[0,{&quot;step&quot;:[0,&quot;3&quot;],&quot;locked_at&quot;:[0,&quot;160&quot;]}]}],[0,{&quot;code&quot;:[0,&quot;minute 80&quot;],&quot;note&quot;:[0,&quot;The customer list is copied.&quot;],&quot;vars&quot;:[0,{&quot;step&quot;:[0,&quot;4&quot;],&quot;locked_at&quot;:[0,&quot;160&quot;]}]}],[0,{&quot;code&quot;:[0,&quot;minute 160&quot;],&quot;note&quot;:[0,&quot;The account is locked. Nobody is there any more.&quot;],&quot;vars&quot;:[0,{&quot;step&quot;:[0,&quot;done&quot;],&quot;locked_at&quot;:[0,&quot;160&quot;]}]}]]]}" ssr client="visible" opts="{&quot;name&quot;:&quot;TraceStepper&quot;,&quot;value&quot;:true}" await-children><div class="not-prose card demo" data-trace="true"><div class="demo-head"><p class="demo-title">The clock runs</p><div class="flex gap-1.5"><button class="btn text-sm" disabled="" aria-label="Back to the first step">⏮</button><button class="btn text-sm" disabled="" data-testid="trace-prev">◀ Back</button><button class="btn btn-primary text-sm" data-testid="trace-next">Next ▶</button></div></div><div class="flex items-center gap-3"><p class="shrink-0 text-sm muted tabular-nums">Step <!-- -->1<!-- --> of <!-- -->5</p><div class="h-1 flex-1 overflow-hidden rounded-full" style="background:var(--surface-2)" aria-hidden="true"><div class="h-full origin-left rounded-full transition-transform duration-300" style="background:var(--color-brand-500);transform:scaleX(0.2);transition-timing-function:var(--ease-out)"></div></div></div><pre class="overflow-x-auto rounded-md p-3 font-mono text-sm leading-6" tabindex="0" aria-label="Code for this step" style="background:var(--surface-2)"><code class="reveal block">minute 20</code></pre><p class="reveal" aria-live="polite">The forgotten page is found.</p><div class="panel py-2"><table class="w-full text-sm"><thead><tr class="muted"><th class="py-1 text-left font-semibold" scope="col">Name</th><th class="py-1 text-left font-semibold" scope="col">Value now</th></tr></thead><tbody><tr class="border-t" style="border-color:var(--border)"><td class="py-1.5 pr-3 font-mono">step</td><td class="py-1.5 font-mono"><span class="">1</span></td></tr><tr class="border-t" style="border-color:var(--border)"><td class="py-1.5 pr-3 font-mono">locked_at</td><td class="py-1.5 font-mono"><span class="">-</span></td></tr></tbody></table></div></div><!--astro:end--></astro-island><astro-island uid="3QAz3" prefix="r30" component-url="/_astro/RatePart.mjdisU2l.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,7],&quot;title&quot;:[0,&quot;Example and hand trace&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;RatePart&quot;,&quot;value&quot;:{&quot;rootMargin&quot;:&quot;600px&quot;}}" await-children><div class="rate not-prose" data-mark="none" data-rate="7" role="group" aria-label="Part 7: can you explain it?" data-pagefind-ignore=""><p>Can you explain this part without looking?</p><span class="rate-acts"><button type="button" class="btn btn-sm btn-primary" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Got it</button><button type="button" class="btn btn-sm" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Not yet, show me again</button></span></div><!--astro:end--></astro-island></div></details></section>
+<section class="part" data-part="8" id="part-8" aria-labelledby="part-8-h"><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 8<span data-ids="part:security-basics/how-an-attack-unfolds#8"><i class="sm" data-mark="none"></i></span></span><h2 id="part-8-h">Try it yourself</h2></span></summary><div class="part-body prose" data-part-body><p>Go back to the <a href="#play">simulator</a>.</p><ol>
+<li>Attack without any protection, first as a person and then with agents.</li>
+<li>Turn on the second factor. At which step does it end, and does the speed matter?</li>
+<li>Use the alarm with people, against both attackers. What is different?</li>
+<li>Before you press: will the automatic lock be fast enough against the agents?</li>
+</ol><astro-island uid="26BOxS" prefix="r31" component-url="/_astro/RatePart.mjdisU2l.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,8],&quot;title&quot;:[0,&quot;Try it yourself&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;RatePart&quot;,&quot;value&quot;:{&quot;rootMargin&quot;:&quot;600px&quot;}}" await-children><div class="rate not-prose" data-mark="none" data-rate="8" role="group" aria-label="Part 8: can you explain it?" data-pagefind-ignore=""><p>Can you explain this part without looking?</p><span class="rate-acts"><button type="button" class="btn btn-sm btn-primary" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Got it</button><button type="button" class="btn btn-sm" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Not yet, show me again</button></span></div><!--astro:end--></astro-island></div></details></section>
+<section class="part" data-part="9" id="part-9" aria-labelledby="part-9-h"><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 3h5v5" />
+  <path d="M8 3H3v5" />
+  <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+  <path d="m15 9 6-6" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 9<span data-ids="part:security-basics/how-an-attack-unfolds#9"><i class="sm" data-mark="none"></i></span></span><h2 id="part-9-h">Common confusion</h2></span></summary><div class="part-body prose" data-part-body><div class="card not-prose my-4 !p-0 overflow-hidden" data-confusion><div class="flex items-center gap-3 border-b px-5 py-3.5" style="border-color: var(--border)"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 3h5v5" />
+  <path d="M8 3H3v5" />
+  <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+  <path d="m15 9 6-6" />
+</svg>
+</span><p class="font-semibold" style="color: var(--text)">Tactic <span class="muted font-normal">vs</span> Technique</p></div><div class="overflow-x-auto" tabindex="0" role="region" aria-label="Tactic compared with Technique"><table class="confusion-table w-full text-sm"><thead><tr><th scope="col">Question</th><th scope="col">Tactic</th><th scope="col">Technique</th></tr></thead><tbody><tr><th scope="row">Answers</th><td>Why does the attacker do this?</td><td>How do they do it?</td></tr><tr><th scope="row">Example</th><td>Get in</td><td>Log in with a stolen password</td></tr><tr><th scope="row">In ATT&amp;CK</th><td>15 for companies</td><td>Hundreds</td></tr></tbody></table></div></div><div class="card not-prose my-4 !p-0 overflow-hidden" data-confusion><div class="flex items-center gap-3 border-b px-5 py-3.5" style="border-color: var(--border)"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 3h5v5" />
+  <path d="M8 3H3v5" />
+  <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+  <path d="m15 9 6-6" />
+</svg>
+</span><p class="font-semibold" style="color: var(--text)">Prevent <span class="muted font-normal">vs</span> Detect</p></div><div class="overflow-x-auto" tabindex="0" role="region" aria-label="Prevent compared with Detect"><table class="confusion-table w-full text-sm"><thead><tr><th scope="col">Question</th><th scope="col">Prevent</th><th scope="col">Detect</th></tr></thead><tbody><tr><th scope="row">Works</th><td>Before it happens</td><td>While it happens</td></tr><tr><th scope="row">Example</th><td>A second factor</td><td>An alarm for a strange login</td></tr><tr><th scope="row">Alone it is</th><td>Never complete</td><td>Useless if nobody acts</td></tr></tbody></table></div></div><div class="card not-prose my-4 !p-0 overflow-hidden" data-confusion><div class="flex items-center gap-3 border-b px-5 py-3.5" style="border-color: var(--border)"><span class="icon-tile icon-tile--sm icon-tile--plain">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 3h5v5" />
+  <path d="M8 3H3v5" />
+  <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+  <path d="m15 9 6-6" />
+</svg>
+</span><p class="font-semibold" style="color: var(--text)">Guess one user <span class="muted font-normal">vs</span> Password spraying</p></div><div class="overflow-x-auto" tabindex="0" role="region" aria-label="Guess one user compared with Password spraying"><table class="confusion-table w-full text-sm"><thead><tr><th scope="col">Question</th><th scope="col">Guess one user</th><th scope="col">Password spraying</th></tr></thead><tbody><tr><th scope="row">Tries</th><td>Many passwords for one user</td><td>One password for many users</td></tr><tr><th scope="row">A limit for each user</th><td>Stops it</td><td>Does not see it</td></tr><tr><th scope="row">You find it by</th><td>Counting for each user</td><td>Counting for each address, and in total</td></tr></tbody></table></div></div><astro-island uid="LjB2g" prefix="r32" component-url="/_astro/RatePart.mjdisU2l.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,9],&quot;title&quot;:[0,&quot;Common confusion&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;RatePart&quot;,&quot;value&quot;:{&quot;rootMargin&quot;:&quot;600px&quot;}}" await-children><div class="rate not-prose" data-mark="none" data-rate="9" role="group" aria-label="Part 9: can you explain it?" data-pagefind-ignore=""><p>Can you explain this part without looking?</p><span class="rate-acts"><button type="button" class="btn btn-sm btn-primary" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Got it</button><button type="button" class="btn btn-sm" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Not yet, show me again</button></span></div><!--astro:end--></astro-island></div></details></section>
+<section class="part" data-part="10" id="part-10" aria-labelledby="part-10-h"><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 12h.01" />
+  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+  <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+  <rect width="20" height="14" x="2" y="6" rx="2" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 10<span data-ids="part:security-basics/how-an-attack-unfolds#10"><i class="sm" data-mark="none"></i></span></span><h2 id="part-10-h">Where it shows up in real projects</h2></span></summary><div class="part-body prose" data-part-body><ul>
+<li><strong>Security teams</strong> put their alarms on the ATT&amp;CK map and see where they are blind.</li>
+<li><strong>Microsoft Entra ID, Google and Okta</strong> can lock a login or ask for a second factor when it looks strange.</li>
+<li><strong>CISA</strong>, the US agency for cyber security, keeps a public list of weaknesses that are really used by attackers. Repair those first.</li>
+<li><strong>After big incidents</strong>, good companies publish a report with a timeline. Read some of them. They are the best lessons, and most of them begin with something small.</li>
+</ul><astro-island uid="Z1Y5qdv" prefix="r33" component-url="/_astro/RatePart.mjdisU2l.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,10],&quot;title&quot;:[0,&quot;Where it shows up in real projects&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;RatePart&quot;,&quot;value&quot;:{&quot;rootMargin&quot;:&quot;600px&quot;}}" await-children><div class="rate not-prose" data-mark="none" data-rate="10" role="group" aria-label="Part 10: can you explain it?" data-pagefind-ignore=""><p>Can you explain this part without looking?</p><span class="rate-acts"><button type="button" class="btn btn-sm btn-primary" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Got it</button><button type="button" class="btn btn-sm" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Not yet, show me again</button></span></div><!--astro:end--></astro-island></div></details></section>
+<section class="part" data-part="11" id="part-11" aria-labelledby="part-11-h"><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 11<span data-ids="part:security-basics/how-an-attack-unfolds#11"><i class="sm" data-mark="none"></i></span></span><h2 id="part-11-h">Pitfalls and interview questions</h2></span></summary><div class="part-body prose" data-part-body><p><strong>Pitfalls</strong></p><ul>
+<li>To buy one strong wall, and to have no idea what happens behind it.</li>
+<li>An alarm that rings 200 times a day. After a week, nobody looks.</li>
+<li>To count failed logins only for each user.</li>
+<li>To repair in panic and to delete the traces.</li>
+</ul><p><strong>What does it print?</strong></p><figure class="code-window not-prose my-5" data-tested-code="examples/python/stackguru/security/chain.py"><p class="code-title">Puzzle 1. Thirty small mistakes</p><div class="code-head"><img src="/icons/brands/python.svg" alt="" width="14" height="14" class="brand"><span class="code-file" title="examples/python/stackguru/security/chain.py">chain.py</span><span class="code-lang">Python</span><button type="button" class="code-copy" data-copy-code aria-label="Copy chain.py">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+<span data-copy-label>Copy</span></button></div><pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">def</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> puzzle_spray</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">():</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    tries </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"5.5.5.5"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">f</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"user</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">{</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">n</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">}</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> n </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">in</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> range</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">30</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]    </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># one wrong password for each user</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    by_user </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Counter(user </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> _, user </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">in</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> tries)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    by_address </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Counter(address </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> address, _ </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">in</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> tries)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">sum</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(count </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">>=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 5</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> count </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">in</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> c.values()) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> c </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">in</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (by_user, by_address)]</span></span></code></pre><figcaption class="code-foot">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg>
+<span class="[overflow-wrap:anywhere]">Tested by <code>test_security.test_puzzle_spray</code> · <code>examples/python/stackguru/security/chain.py</code></span></figcaption></figure><astro-island uid="2hRqw8" prefix="r44" component-url="/_astro/Predict.BffpFK-Q.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;security-basics/how-an-attack-unfolds&quot;],&quot;n&quot;:[0,2],&quot;question&quot;:[0,&quot;One address tries one password for 30 users. The alarm rings at 5 failures. How many alarms by user, and by address?&quot;],&quot;options&quot;:[1,[[0,&quot;30 and 1&quot;],[0,&quot;0 and 1&quot;],[0,&quot;0 and 0&quot;]]],&quot;answer&quot;:[0,1]}" ssr client="visible" opts="{&quot;name&quot;:&quot;Predict&quot;,&quot;value&quot;:true}" await-children><div id="predict-2" class="not-prose predict" data-predict="2" data-answered="false"><p class="label flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-question-mark lucide-help-circle lucide-circle-help" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"></path><path d="M12 17h.01"></path></svg>Predict before you read on</p><p class="mt-1.5 font-semibold leading-snug" style="color:var(--text)">One address tries one password for 30 users. The alarm rings at 5 failures. How many alarms by user, and by address?</p><div class="mt-3 grid gap-2 sm:grid-cols-2" role="group" aria-label="Your prediction"><button type="button" class="btn predict-opt !h-auto min-w-0 justify-start py-2.5 text-left [overflow-wrap:anywhere] font-normal leading-snug  " aria-pressed="false"><span class="predict-mark" aria-hidden="true">A</span><span>30 and 1</span></button><button type="button" class="btn predict-opt !h-auto min-w-0 justify-start py-2.5 text-left [overflow-wrap:anywhere] font-normal leading-snug  " aria-pressed="false"><span class="predict-mark" aria-hidden="true">B</span><span>0 and 1</span></button><button type="button" class="btn predict-opt !h-auto min-w-0 justify-start py-2.5 text-left [overflow-wrap:anywhere] font-normal leading-snug  " aria-pressed="false"><span class="predict-mark" aria-hidden="true">C</span><span>0 and 0</span></button></div><p class="mt-3 flex items-center gap-1.5 text-[13px] muted"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>The explanation opens after you choose.</p><div class="predict-why" hidden="" role="status"><div class="prose mt-1"><astro-slot><p><strong>0 and 1.</strong> Each user has only one failure, and nobody gets nervous. Counted by address, there are 30. Attackers can also use many addresses, so look at the total as well.</p></astro-slot></div></div></div><!--astro:end--></astro-island><figure class="code-window not-prose my-5" data-tested-code="examples/python/stackguru/security/chain.py"><p class="code-title">Puzzle 2. The log in the wrong order</p><div class="code-head"><img src="/icons/brands/python.svg" alt="" width="14" height="14" class="brand"><span class="code-file" title="examples/python/stackguru/security/chain.py">chain.py</span><span class="code-lang">Python</span><button type="button" class="code-copy" data-copy-code aria-label="Copy chain.py">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+<span data-copy-label>Copy</span></button></div><pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">def</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> puzzle_clock</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">():</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    log </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"9:50 login failed"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"10:05 login ok"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"9:58 login failed"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [line.split()[</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> line </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">in</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> sorted</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(log)]</span></span></code></pre><figcaption class="code-foot">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg>
+<span class="[overflow-wrap:anywhere]">Tested by <code>test_security.test_puzzle_clock</code> · <code>examples/python/stackguru/security/chain.py</code></span></figcaption></figure><astro-island uid="ZS7k3y" prefix="r45" component-url="/_astro/Predict.BffpFK-Q.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;security-basics/how-an-attack-unfolds&quot;],&quot;n&quot;:[0,3],&quot;question&quot;:[0,&quot;The lines are sorted as text. Which time comes first?&quot;],&quot;options&quot;:[1,[[0,&quot;9:50&quot;],[0,&quot;10:05&quot;],[0,&quot;9:58&quot;]]],&quot;answer&quot;:[0,1]}" ssr client="visible" opts="{&quot;name&quot;:&quot;Predict&quot;,&quot;value&quot;:true}" await-children><div id="predict-3" class="not-prose predict" data-predict="3" data-answered="false"><p class="label flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-question-mark lucide-help-circle lucide-circle-help" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"></path><path d="M12 17h.01"></path></svg>Predict before you read on</p><p class="mt-1.5 font-semibold leading-snug" style="color:var(--text)">The lines are sorted as text. Which time comes first?</p><div class="mt-3 grid gap-2 sm:grid-cols-2" role="group" aria-label="Your prediction"><button type="button" class="btn predict-opt !h-auto min-w-0 justify-start py-2.5 text-left [overflow-wrap:anywhere] font-normal leading-snug  " aria-pressed="false"><span class="predict-mark" aria-hidden="true">A</span><span>9:50</span></button><button type="button" class="btn predict-opt !h-auto min-w-0 justify-start py-2.5 text-left [overflow-wrap:anywhere] font-normal leading-snug  " aria-pressed="false"><span class="predict-mark" aria-hidden="true">B</span><span>10:05</span></button><button type="button" class="btn predict-opt !h-auto min-w-0 justify-start py-2.5 text-left [overflow-wrap:anywhere] font-normal leading-snug  " aria-pressed="false"><span class="predict-mark" aria-hidden="true">C</span><span>9:58</span></button></div><p class="mt-3 flex items-center gap-1.5 text-[13px] muted"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>The explanation opens after you choose.</p><div class="predict-why" hidden="" role="status"><div class="prose mt-1"><astro-slot><p><strong>10:05.</strong> As text, “1” comes before “9”. Now it looks as if the good login came before the failures. Write times in logs like 2026-12-28T09:50:00Z, then the order is right.</p></astro-slot></div></div></div><!--astro:end--></astro-island><p><strong>Interview questions, with the follow-up you should expect</strong></p><p><strong>Q: Walk me through a typical attack.</strong>
+Somebody looks for open pages, gets in with a stolen password or an old weakness, looks for more rights and keys, moves to other systems, and then copies or locks the data.
+<em>Follow-up: where would you stop it?</em> At the login with a second factor, then with small rights, and with an automatic lock when something is clearly wrong.</p><p><strong>Q: What is MITRE ATT&amp;CK?</strong>
+A public map of what real attackers do. Tactics are the goals, techniques are the ways. I use it to find gaps in what we can see.</p><p><strong>Q: What do you do when you notice an attack in your app?</strong>
+I call the people who are responsible, lock the account or key that is used, keep the logs, and change the secrets. Then we look for how it began.</p><astro-island uid="Z1PXY9J" prefix="r34" component-url="/_astro/RatePart.mjdisU2l.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,11],&quot;title&quot;:[0,&quot;Pitfalls and interview questions&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;RatePart&quot;,&quot;value&quot;:{&quot;rootMargin&quot;:&quot;600px&quot;}}" await-children><div class="rate not-prose" data-mark="none" data-rate="11" role="group" aria-label="Part 11: can you explain it?" data-pagefind-ignore=""><p>Can you explain this part without looking?</p><span class="rate-acts"><button type="button" class="btn btn-sm btn-primary" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Got it</button><button type="button" class="btn btn-sm" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Not yet, show me again</button></span></div><!--astro:end--></astro-island></div></details></section>
+<section class="part" data-part="12" id="part-12" aria-labelledby="part-12-h"><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 19v3" />
+  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+  <rect x="9" y="2" width="6" height="13" rx="3" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 12<span data-ids="part:security-basics/how-an-attack-unfolds#12"><i class="sm" data-mark="none"></i></span></span><h2 id="part-12-h">How to say it in an interview</h2></span></summary><div class="part-body prose" data-part-body><p><strong>30-second answer</strong></p><blockquote>
+<p>An attack is a chain: look around, get in, find more rights, take the data. The attacker needs all steps, and I need to break one. A second factor stops a stolen password. An alarm only helps if somebody, or something, acts before the last step. Today that often has to be automatic.</p>
+</blockquote><p><strong>2-minute answer</strong></p><blockquote>
+<p>Most attacks begin with something simple, such as a leaked password or a forgotten page. MITRE ATT&amp;CK calls the goals of the steps tactics.</p>
+<p>Each step needs the one before. So I put protection at several steps: a list of what is on the internet, a second factor, small rights, limits, and an alarm.</p>
+<p>Time matters. If my team reacts in two hours and the attack takes 80 minutes, the alarm is useless. In November 2026, the FBI warned about attackers with AI agents who sometimes needed less than three hours.</p>
+<p>So the first reaction should be automatic, small, and easy to undo: lock one account, not the whole system.</p>
+<p>Afterwards, I keep the logs and look for the way in.</p>
+</blockquote><astro-island uid="TLr42" prefix="r38" component-url="/_astro/SpeakTimer.B-Ie0Ls3.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="visible" opts="{&quot;name&quot;:&quot;SpeakTimer&quot;,&quot;value&quot;:true}" await-children><div class="not-prose my-3 flex flex-wrap items-center gap-2"><button class="btn">Start 30-second timer</button><button class="btn">Start 2-minute timer</button></div><!--astro:end--></astro-island><p><strong>Explain it back</strong> (out loud, in your own words)</p><ol>
+<li>Why did the alarm help against the person and not against the agents?</li>
+<li>Why does a limit for each user not see password spraying?</li>
+<li>What should you not do in a panic?</li>
+</ol><astro-island uid="FG5RO" prefix="r39" component-url="/_astro/SelfCheck.D-DbjElQ.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;security-basics/how-an-attack-unfolds&quot;],&quot;items&quot;:[1,[[0,&quot;I can tell a typical attack in four or five steps.&quot;],[0,&quot;I can name a protection for each step.&quot;],[0,&quot;I know why time matters, and what should be automatic.&quot;]]]}" ssr client="visible" opts="{&quot;name&quot;:&quot;SelfCheck&quot;,&quot;value&quot;:true}" await-children><ul id="self-check" class="not-prose space-y-2" data-selfcheck="true"><li><label class="flex items-start gap-2"><input type="checkbox" class="mt-1.5"/><span>I can tell a typical attack in four or five steps.</span></label></li><li><label class="flex items-start gap-2"><input type="checkbox" class="mt-1.5"/><span>I can name a protection for each step.</span></label></li><li><label class="flex items-start gap-2"><input type="checkbox" class="mt-1.5"/><span>I know why time matters, and what should be automatic.</span></label></li></ul><!--astro:end--></astro-island><astro-island uid="Z2dTe62" prefix="r35" component-url="/_astro/RatePart.mjdisU2l.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;n&quot;:[0,12],&quot;title&quot;:[0,&quot;How to say it in an interview&quot;]}" ssr client="visible" opts="{&quot;name&quot;:&quot;RatePart&quot;,&quot;value&quot;:{&quot;rootMargin&quot;:&quot;600px&quot;}}" await-children><div class="rate not-prose" data-mark="none" data-rate="12" role="group" aria-label="Part 12: can you explain it?" data-pagefind-ignore=""><p>Can you explain this part without looking?</p><span class="rate-acts"><button type="button" class="btn btn-sm btn-primary" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Got it</button><button type="button" class="btn btn-sm" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Not yet, show me again</button></span></div><!--astro:end--></astro-island></div></details></section>
+<section class="part" data-part="13" id="part-13" aria-labelledby="part-13-h"><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" />
+  <path d="m2.5 21.5 1.4-1.4" />
+  <path d="m20.1 3.9 1.4-1.4" />
+  <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" />
+  <path d="m9.6 14.4 4.8-4.8" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 13</span><h2 id="part-13-h">Practice exercise</h2></span></summary><div class="part-body prose" data-part-body><div data-exercise><p>Write two small detectors for a login log. The first one finds password spraying. The second one finds a good login after many bad ones, which often means that somebody has guessed the password.</p><div class="not-prose my-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]"><div class="panel flex items-start gap-3"><span class="muted mt-0.5">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />
+</svg>
+</span><div class="min-w-0"><p class="label">Folder</p><code class="text-[13px] [overflow-wrap:anywhere]" style="color: var(--text)">exercises/python/src/guard/detect.py</code></div></div><div class="panel flex items-start gap-3"><span class="muted mt-0.5">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m7 11 2-2-2-2" />
+  <path d="M11 13h4" />
+  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+</svg>
+</span><div class="min-w-0 flex-1"><p class="label">Run the tests (they fail until you finish)</p><code class="text-[13px] [overflow-wrap:anywhere]" style="color: var(--text)">python -m pytest exercises/python/tests/test_detect.py</code></div><button type="button" class="btn btn-sm shrink-0" data-copy="python -m pytest exercises/python/tests/test_detect.py" aria-label="Copy the test command">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+<span data-copy-label>Copy</span></button></div></div><p class="muted">Try for at least 15 minutes before opening a hint. Open them in order.</p><div class="hint-list not-prose my-3"><details data-hint="1"><summary><span class="hint-n" aria-hidden="true">1</span><span><span class="sr-only">Hint 1: </span>A question</span><span class="ml-auto muted" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg>
+</span></summary><p>The first function groups by address, the second one by address and user together. What do you count in each group?</p></details><details data-hint="2"><summary><span class="hint-n" aria-hidden="true">2</span><span><span class="sr-only">Hint 2: </span>The concept</span><span class="ml-auto muted" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg>
+</span></summary><p>A set counts different users. For the window, let it begin at each failure once, and look only at the failures up to `window` minutes later.</p></details><details data-hint="3"><summary><span class="hint-n" aria-hidden="true">3</span><span><span class="sr-only">Hint 3: </span>The shape of the answer</span><span class="ml-auto muted" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg>
+</span></summary><p>For the second function, sort the log first: by minute, and in the same minute the failures before the good ones. Then go through it line by line, with one counter for each pair. A good login looks at the counter, and then sets it to 0.</p></details><details data-hint="4"><summary><span class="hint-n" aria-hidden="true">4</span><span><span class="sr-only">Hint 4: </span>A tiny example on a different problem</span><span class="ml-auto muted" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg>
+</span></summary><p>To sort letters by date, with bills before postcards on the same day: `key=lambda x: (x.day, x.kind == &quot;postcard&quot;)`. False comes before True.</p></details></div><h3>Think about</h3><ul><li>An office with 200 people has one address. What happens on Monday morning?</li><li>What should your program do when it finds an address: lock it, or tell somebody?</li></ul><script>(function(){let e=(e,t)=>{let n=async()=>{await(await e())()},r=typeof t.value==`object`?t.value:void 0,i={timeout:r==null?void 0:r.timeout};`requestIdleCallback`in window?window.requestIdleCallback(n,i):setTimeout(n,i.timeout||200)};(self.Astro||(self.Astro={})).idle=e,window.dispatchEvent(new Event(`astro:idle`))})();</script><astro-island uid="ZUJiEc" prefix="r36" component-url="/_astro/ExerciseSolved.rRW6YH_w.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;ExerciseSolved&quot;,&quot;value&quot;:true}" await-children><div class="panel not-prose my-4 flex flex-wrap items-center gap-3" data-solved-panel="true" data-pagefind-ignore=""><p class="min-w-0 flex-1 text-[14px]" style="color:var(--text-2)">Passed all the tests on your own machine? Tick it so the tracker knows. The site cannot see your editor.</p><button type="button" class="btn btn-primary pointer-coarse:min-h-11" disabled="" aria-label="I solved it"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>I solved it</button></div><!--astro:end--></astro-island></div></div></details></section><section class="part" data-part="14" id="part-14" aria-labelledby="part-14-h"><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 14</span><h2 id="part-14-h">Flashcards and quick quiz</h2></span></summary><div class="part-body prose" data-part-body><astro-island uid="Z2gCcMr" prefix="r7" component-url="/_astro/Flashcards.BA7kpnFw.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;security-basics/how-an-attack-unfolds&quot;],&quot;topicTitle&quot;:[0,&quot;How an attack unfolds, step by step&quot;],&quot;cards&quot;:[1,[[0,{&quot;q&quot;:[0,&quot;What is a tactic in MITRE ATT&amp;CK?&quot;],&quot;a&quot;:[0,&quot;The goal of one step, such as to get in or to copy data. How it is done is called a technique.&quot;]}],[0,{&quot;q&quot;:[0,&quot;How do many attacks begin?&quot;],&quot;a&quot;:[0,&quot;With something simple: a stolen password, a trick mail, or a forgotten page without updates.&quot;]}],[0,{&quot;q&quot;:[0,&quot;Why does one broken step help so much?&quot;],&quot;a&quot;:[0,&quot;The later steps need the earlier ones. If one fails, the chain ends, or the attacker must begin again.&quot;]}],[0,{&quot;q&quot;:[0,&quot;Why is an alarm alone not enough?&quot;],&quot;a&quot;:[0,&quot;Somebody has to act before the last step. Against fast attackers, a person can be too late.&quot;]}],[0,{&quot;q&quot;:[0,&quot;What is password spraying?&quot;],&quot;a&quot;:[0,&quot;To try one common password for many users. A limit for each user does not see it.&quot;]}],[0,{&quot;q&quot;:[0,&quot;What do you do first when you find an attack?&quot;],&quot;a&quot;:[0,&quot;Lock the way in, and keep the logs. Do not delete the traces.&quot;]}]]]}" ssr client="visible" opts="{&quot;name&quot;:&quot;Flashcards&quot;,&quot;value&quot;:true}" await-children><div data-flashcards="true" data-ready="false" class="not-prose"><div class="mb-3 flex flex-wrap items-center gap-2"><button class="btn btn-primary" data-testid="add-to-queue">Add all 6 to my review queue</button><span class="text-sm muted">Intervals: <!-- -->1, 3, 7, 21, 60<!-- --> days. A wrong answer resets to 1 day.</span></div><div class="card" aria-live="polite"><p class="text-sm muted">Card <!-- -->1<!-- --> of <!-- -->6</p><p class="reveal mt-2 text-lg font-semibold">What is a tactic in MITRE ATT&amp;CK?</p><div class="mt-3 flex flex-wrap gap-2"><button class="btn btn-primary" data-testid="card-show">Show answer</button><button class="btn">Skip</button></div></div></div><!--astro:end--></astro-island><h3>Quick quiz</h3><astro-island uid="2brrsU" prefix="r8" component-url="/_astro/Quiz.yta_MYsX.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{&quot;topicId&quot;:[0,&quot;security-basics/how-an-attack-unfolds&quot;],&quot;questions&quot;:[1,[[0,{&quot;q&quot;:[0,&quot;An attacker has a right password. What stops them best?&quot;],&quot;options&quot;:[1,[[0,&quot;A longer password&quot;],[0,&quot;A second factor&quot;],[0,&quot;A faster server&quot;]]],&quot;answer&quot;:[0,1],&quot;why&quot;:[0,&quot;The password is already known. A second proof of another kind breaks the chain here.&quot;]}],[0,{&quot;q&quot;:[0,&quot;Your team needs two hours to react, and the attack takes 80 minutes. What helps?&quot;],&quot;options&quot;:[1,[[0,&quot;A louder alarm&quot;],[0,&quot;A lock that works without a person&quot;],[0,&quot;More logs&quot;]]],&quot;answer&quot;:[0,1],&quot;why&quot;:[0,&quot;The team can look at it afterwards. The lock must be faster than the attack.&quot;]}],[0,{&quot;q&quot;:[0,&quot;30 users have one failed login each, all from one address. What is it?&quot;],&quot;options&quot;:[1,[[0,&quot;Nothing, one mistake per user&quot;],[0,&quot;Password spraying&quot;],[0,&quot;A broken server&quot;]]],&quot;answer&quot;:[0,1],&quot;why&quot;:[0,&quot;Count for each address too, not only for each user.&quot;]}]]]}" ssr client="visible" opts="{&quot;name&quot;:&quot;Quiz&quot;,&quot;value&quot;:true}" await-children><div class="not-prose space-y-4" data-quiz="true"><fieldset class="card min-w-0" data-quiz-question="0"><legend class="px-1 font-semibold [overflow-wrap:anywhere]">1<!-- -->. <!-- -->An attacker has a right password. What stops them best?</legend><div class="mt-2 grid gap-2"><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">A longer password</button><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">A second factor</button><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">A faster server</button></div></fieldset><fieldset class="card min-w-0" data-quiz-question="1"><legend class="px-1 font-semibold [overflow-wrap:anywhere]">2<!-- -->. <!-- -->Your team needs two hours to react, and the attack takes 80 minutes. What helps?</legend><div class="mt-2 grid gap-2"><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">A louder alarm</button><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">A lock that works without a person</button><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">More logs</button></div></fieldset><fieldset class="card min-w-0" data-quiz-question="2"><legend class="px-1 font-semibold [overflow-wrap:anywhere]">3<!-- -->. <!-- -->30 users have one failed login each, all from one address. What is it?</legend><div class="mt-2 grid gap-2"><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">Nothing, one mistake per user</button><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">Password spraying</button><button class="btn w-full justify-start text-left font-normal !h-auto py-2.5 leading-snug" aria-pressed="false">A broken server</button></div></fieldset></div><!--astro:end--></astro-island></div></details></section><section class="part" data-part="15" id="part-15" aria-labelledby="part-15-h"><details open><summary><span class="part-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />
+  <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />
+  <path d="m9 15 6-6" />
+</svg>
+</span><span class="part-title flex min-w-0 flex-col"><span class="part-num" aria-hidden="true">Part 15</span><h2 id="part-15-h">Related topics</h2></span></summary><div class="part-body prose" data-part-body><ul class="not-prose grid gap-2 sm:grid-cols-2"><li><a href="/topics/security-basics/least-privilege-zero-trust/" class="card card-link flex items-center gap-3 !px-4 !py-3">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+<span class="flex-1 font-medium" style="color: var(--text)">Least privilege</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li><a href="/topics/security-basics/threat-modeling/" class="card card-link flex items-center gap-3 !px-4 !py-3">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+<span class="flex-1 font-medium" style="color: var(--text)">Threat modeling</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li><a href="/topics/security-basics/what-security-means/" class="card card-link flex items-center gap-3 !px-4 !py-3">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+<span class="flex-1 font-medium" style="color: var(--text)">What security means</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li><li><a href="/topics/system-design/rate-limiter/" class="card card-link flex items-center gap-3 !px-4 !py-3">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+<span class="flex-1 font-medium" style="color: var(--text)">Rate limiter</span><span class="arrow-go">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span></a></li></ul><h3>Sources used to check facts</h3><ul class="text-sm"><li><a href="https://attack.mitre.org/tactics/enterprise/">https://attack.mitre.org/tactics/enterprise/</a></li><li><a href="https://www.ic3.gov/CSA/2026/261113.pdf">https://www.ic3.gov/CSA/2026/261113.pdf</a></li><li><a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf">https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf</a></li></ul></div></details></section><nav class="journey-cards" aria-label="Previous and next step" data-journey-cards><a href="/topics/security-basics/least-privilege-zero-trust/" class="card card-link journey-card no-underline"><span class="label flex items-center gap-1.5">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+Previous</span><span class="journey-card-title">Least privilege, layers and zero trust</span><span class="text-[13px] muted">1. Think like an attacker</span></a><a href="/topics/security-basics/threat-modeling/" class="card card-link journey-card text-right no-underline"><span class="label flex items-center justify-end gap-1.5">Next
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</span><span class="journey-card-title">Threat modeling: find problems before you build</span><span class="text-[13px] muted">1. Think like an attacker</span></a></nav></article><aside class="lesson-rail" aria-label="This lesson"><div class="sticky top-[calc(var(--nav-h)+20px)]"><div class="rail" data-toc><p data-ids="part:security-basics/how-an-attack-unfolds#1 part:security-basics/how-an-attack-unfolds#2 part:security-basics/how-an-attack-unfolds#3 part:security-basics/how-an-attack-unfolds#4 part:security-basics/how-an-attack-unfolds#5 mission:ha-late mission:ha-slow mission:ha-stop part:security-basics/how-an-attack-unfolds#6 part:security-basics/how-an-attack-unfolds#7 part:security-basics/how-an-attack-unfolds#8 predict:security-basics/how-an-attack-unfolds#1 predict:security-basics/how-an-attack-unfolds#2 predict:security-basics/how-an-attack-unfolds#3 exercise:security-basics/how-an-attack-unfolds part:security-basics/how-an-attack-unfolds#9 part:security-basics/how-an-attack-unfolds#10 part:security-basics/how-an-attack-unfolds#11 part:security-basics/how-an-attack-unfolds#12 selfcheck:security-basics/how-an-attack-unfolds#0 selfcheck:security-basics/how-an-attack-unfolds#1 selfcheck:security-basics/how-an-attack-unfolds#2 quiz:security-basics/how-an-attack-unfolds#0 quiz:security-basics/how-an-attack-unfolds#1 quiz:security-basics/how-an-attack-unfolds#2 cards:security-basics/how-an-attack-unfolds"><span class="rail-count" data-n>0 of 26</span><span class="block text-[14px] muted">sections proven</span></p><div><div class="find" data-find data-find-root="#lesson" data-find-mode="text" role="search"><span class="find-icon" aria-hidden="true">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 5H3" />
+  <path d="M10 12H3" />
+  <path d="M10 19H3" />
+  <circle cx="17" cy="15" r="3" />
+  <path d="m21 19-1.9-1.9" />
+</svg>
+</span><input type="search" class="find-input" placeholder="Find in lesson" aria-label="Find in this lesson (side panel)" autocomplete="off" spellcheck="false" enterkeyhint="search" data-find-input><span class="find-count" aria-live="polite" data-find-count></span><span class="find-nav"><button type="button" class="find-btn" aria-label="Previous match" title="Previous (Shift+Enter)" data-find-prev disabled>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m18 15-6-6-6 6" />
+</svg>
+</button><button type="button" class="find-btn" aria-label="Next match" title="Next (Enter)" data-find-next disabled>
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</button></span></div></div><nav class="rail-list" aria-label="On this page" tabindex="0"><div><h3>Understand</h3><ul><li><a href="#part-1" data-ids="part:security-basics/how-an-attack-unfolds#1" data-toc-link="1"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">What it is and when you need it</span><span class="sr-only" data-mark-label></span></a></li><li><a href="#part-2" data-ids="part:security-basics/how-an-attack-unfolds#2" data-toc-link="2"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">In plain English</span><span class="sr-only" data-mark-label></span></a></li><li><a href="#part-3" data-ids="part:security-basics/how-an-attack-unfolds#3" data-toc-link="3"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">Key words</span><span class="sr-only" data-mark-label></span></a></li><li><a href="#part-4" data-ids="part:security-basics/how-an-attack-unfolds#4" data-toc-link="4"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">The problem (the painful version)</span><span class="sr-only" data-mark-label></span></a></li><li><a href="#part-5" data-ids="part:security-basics/how-an-attack-unfolds#5" data-toc-link="5"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">The solution, step by step</span><span class="sr-only" data-mark-label></span></a></li></ul></div><div><h3>See it work</h3><ul><li><a href="#missions" data-ids="mission:ha-late mission:ha-slow mission:ha-stop"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">Missions</span><span class="text-[13px] tabular-nums muted" data-n>0 of 3</span><span class="sr-only" data-mark-label></span></a></li><li><a href="#part-6" data-ids="part:security-basics/how-an-attack-unfolds#6" data-toc-link="6"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">How it really works</span><span class="sr-only" data-mark-label></span></a></li><li><a href="#part-7" data-ids="part:security-basics/how-an-attack-unfolds#7" data-toc-link="7"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">Example and hand trace</span><span class="sr-only" data-mark-label></span></a></li></ul></div><div><h3>Practise</h3><ul><li><a href="#part-8" data-ids="part:security-basics/how-an-attack-unfolds#8" data-toc-link="8"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">Try it yourself</span><span class="sr-only" data-mark-label></span></a></li><li><a href="#predict-1" data-ids="predict:security-basics/how-an-attack-unfolds#1 predict:security-basics/how-an-attack-unfolds#2 predict:security-basics/how-an-attack-unfolds#3"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">Predictions</span><span class="text-[13px] tabular-nums muted" data-n>0 of 3</span><span class="sr-only" data-mark-label></span></a></li><li><a href="#part-13" data-ids="exercise:security-basics/how-an-attack-unfolds"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">Exercise</span><span class="sr-only" data-mark-label></span></a></li></ul></div><div><h3>Interview</h3><ul><li><a href="#part-9" data-ids="part:security-basics/how-an-attack-unfolds#9" data-toc-link="9"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">Common confusion</span><span class="sr-only" data-mark-label></span></a></li><li><a href="#part-10" data-ids="part:security-basics/how-an-attack-unfolds#10" data-toc-link="10"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">Where it shows up in real projects</span><span class="sr-only" data-mark-label></span></a></li><li><a href="#part-11" data-ids="part:security-basics/how-an-attack-unfolds#11" data-toc-link="11"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">Pitfalls and interview questions</span><span class="sr-only" data-mark-label></span></a></li><li><a href="#part-12" data-ids="part:security-basics/how-an-attack-unfolds#12" data-toc-link="12"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">How to say it in an interview</span><span class="sr-only" data-mark-label></span></a></li><li><a href="#self-check" data-ids="selfcheck:security-basics/how-an-attack-unfolds#0 selfcheck:security-basics/how-an-attack-unfolds#1 selfcheck:security-basics/how-an-attack-unfolds#2"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">Explain it back</span><span class="text-[13px] tabular-nums muted" data-n>0 of 3</span><span class="sr-only" data-mark-label></span></a></li></ul></div><div><h3>Remember</h3><ul><li><a href="#part-14" data-ids="quiz:security-basics/how-an-attack-unfolds#0 quiz:security-basics/how-an-attack-unfolds#1 quiz:security-basics/how-an-attack-unfolds#2"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">Quick quiz</span><span class="text-[13px] tabular-nums muted" data-n>0 of 3</span><span class="sr-only" data-mark-label></span></a></li><li><a href="#part-14" data-ids="cards:security-basics/how-an-attack-unfolds"><i class="sm" data-mark="none"></i><span class="min-w-0 flex-1">Flashcards</span><span class="sr-only" data-mark-label></span></a></li></ul></div></nav></div></div></aside></div><script type="module" src="/_astro/_...slug_.astro_astro_type_script_index_0_lang.DKc6KVPg.js"></script></main><footer class="border-t" style="border-color: var(--border);"><div class="wrap flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between"><p class="flex items-center gap-2 muted">Private study site. Your progress stays in this browser unless the owner signs in to sync it. No analytics. Every explanation is original.</p><p class="muted text-[13px]">Product names and logos are trademarks of their owners.</p></div></footer></div><div id="theme-picker" popover="auto" role="dialog" aria-labelledby="theme-picker-h" class="picker" data-pagefind-ignore=""><div class="picker-bar"><h2 id="theme-picker-h">Pick a theme</h2><label class="picker-switch" data-sheet><input type="checkbox" data-dark-sheet><span>Dark sheet</span></label><label class="picker-switch"><input type="checkbox" data-motion-switch><span>Moving pictures</span></label><label class="picker-switch"><input type="checkbox" data-reading-switch><span>Plain reading font</span></label><button type="button" class="icon-btn" popovertarget="theme-picker" popovertargetaction="hide" aria-label="Close the themes">
+<svg class="icon " aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></div><ul class="picker-strip" data-strip><li><button type="button" class="picker-tile" data-theme="blueprint" data-pick="blueprint" aria-pressed="false"><span class="picker-name">Blueprint</span><span class="picker-about">Ink on drafting paper, framed in blue.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="hologram" data-pick="hologram" aria-pressed="false"><span class="picker-name">Hologram</span><span class="picker-about">Light drawn in a dark lab.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="daylight" data-pick="daylight" aria-pressed="false"><span class="picker-name">Daylight</span><span class="picker-about">White, round and calm.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="workshop" data-pick="workshop" aria-pressed="false"><span class="picker-name">Workshop</span><span class="picker-about">Steel, stencils and hazard tape.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="hotrod" data-pick="hotrod" aria-pressed="false"><span class="picker-name">Hot rod</span><span class="picker-about">Red paint and gold trim.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="terminal" data-pick="terminal" aria-pressed="false"><span class="picker-name">Terminal</span><span class="picker-about">A green screen.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="desktop" data-pick="desktop" aria-pressed="false"><span class="picker-name">Old desktop</span><span class="picker-about">Grey windows on teal.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="paper" data-pick="paper" aria-pressed="false"><span class="picker-name">Morning paper</span><span class="picker-about">Newsprint and thin rules.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="comic" data-pick="comic" aria-pressed="false"><span class="picker-name">Comic book</span><span class="picker-about">Thick ink and dots.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="night" data-pick="night" aria-pressed="false"><span class="picker-name">Night drive</span><span class="picker-about">Neon at sunset.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="poster" data-pick="poster" aria-pressed="false"><span class="picker-name">Poster</span><span class="picker-about">One typeface, one red.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="arcade" data-pick="arcade" aria-pressed="false"><span class="picker-name">Arcade</span><span class="picker-about">Chunky pixels.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="notebook" data-pick="notebook" aria-pressed="false"><span class="picker-name">Notebook</span><span class="picker-about">Pen on ruled paper.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="mission" data-pick="mission" aria-pressed="false"><span class="picker-name">Mission control</span><span class="picker-about">Instruments in the dark.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="showroom" data-pick="showroom" aria-pressed="false"><span class="picker-name">Showroom</span><span class="picker-about">Quiet, gold and space.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li><li><button type="button" class="picker-tile" data-theme="toybox" data-pick="toybox" aria-pressed="false"><span class="picker-name">Toy box</span><span class="picker-about">Big, round and bouncy.</span><span class="picker-dots" aria-hidden="true"><i></i><i></i><i></i></span></button></li></ul></div><script type="module">var e=[{id:`blueprint`,name:`Blueprint`,dark:!1,about:`Ink on drafting paper, framed in blue.`},{id:`hologram`,name:`Hologram`,dark:!0,about:`Light drawn in a dark lab.`},{id:`daylight`,name:`Daylight`,dark:!1,about:`White, round and calm.`},{id:`workshop`,name:`Workshop`,dark:!0,about:`Steel, stencils and hazard tape.`},{id:`hotrod`,name:`Hot rod`,dark:!0,about:`Red paint and gold trim.`},{id:`terminal`,name:`Terminal`,dark:!0,about:`A green screen.`},{id:`desktop`,name:`Old desktop`,dark:!1,about:`Grey windows on teal.`},{id:`paper`,name:`Morning paper`,dark:!1,about:`Newsprint and thin rules.`},{id:`comic`,name:`Comic book`,dark:!1,about:`Thick ink and dots.`},{id:`night`,name:`Night drive`,dark:!0,about:`Neon at sunset.`},{id:`poster`,name:`Poster`,dark:!1,about:`One typeface, one red.`},{id:`arcade`,name:`Arcade`,dark:!0,about:`Chunky pixels.`},{id:`notebook`,name:`Notebook`,dark:!1,about:`Pen on ruled paper.`},{id:`mission`,name:`Mission control`,dark:!0,about:`Instruments in the dark.`},{id:`showroom`,name:`Showroom`,dark:!0,about:`Quiet, gold and space.`},{id:`toybox`,name:`Toy box`,dark:!1,about:`Big, round and bouncy.`}];[...e.map(e=>e.id)];var t=[...e.filter(e=>e.dark).map(e=>e.id),`blueprint-dark`];function n(e){let n=document.documentElement,r=t.includes(e);n.dataset.theme=e.replace(`-dark`,``),n.dataset.look=e,n.classList.toggle(`dark`,r),document.dispatchEvent(new CustomEvent(`sg-theme-change`,{detail:{dark:r,look:e}}))}function r(e){try{localStorage.setItem(`sg-theme`,e)}catch{}matchMedia(`(prefers-reduced-motion: reduce)`).matches||document.documentElement.dataset.motion===`off`||!document.startViewTransition?n(e):document.startViewTransition(()=>n(e))}function i(e,t){let n=document.documentElement;t?n.dataset[e]=t:delete n.dataset[e];try{t?localStorage.setItem(`sg-${e}`,t):localStorage.removeItem(`sg-${e}`)}catch{}}var a=document.documentElement,o=document.getElementById(`theme-picker`),s=o.querySelector(`[data-strip]`),c=[...o.querySelectorAll(`[data-pick]`)],l=o.querySelector(`[data-dark-sheet]`),u=o.querySelector(`[data-motion-switch]`),d=o.querySelector(`[data-reading-switch]`),f=()=>{let e=a.dataset.theme;for(let t of c)t.setAttribute(`aria-pressed`,String(t.dataset.pick===e));o.querySelector(`[data-sheet]`).hidden=e!==`blueprint`,l.checked=a.dataset.look===`blueprint-dark`,u.checked=a.dataset.motion!==`off`,d.checked=a.dataset.font===`plain`};f(),document.addEventListener(`sg-theme-change`,f);for(let e of c)e.addEventListener(`click`,()=>r(e.dataset.pick));l.addEventListener(`change`,()=>r(l.checked?`blueprint-dark`:`blueprint`)),u.addEventListener(`change`,()=>i(`motion`,u.checked?null:`off`)),d.addEventListener(`change`,()=>i(`font`,d.checked?`plain`:null)),o.addEventListener(`toggle`,e=>{if(e.newState!==`open`)return;let t=c.find(e=>e.getAttribute(`aria-pressed`)===`true`);t&&(s.scrollLeft=t.offsetLeft-s.clientWidth/2+t.offsetWidth/2)});</script><p id="read-live" class="sr-only" role="status" aria-live="polite"></p><script type="module" src="/_astro/ReadTracker.astro_astro_type_script_index_0_lang.ClEF9u0F.js"></script><astro-island uid="ZjroxF" prefix="r47" component-url="/_astro/CommandPalette.1zInoXJR.js" component-export="default" renderer-url="/_astro/client.Dsv2bP_8.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;CommandPalette&quot;,&quot;value&quot;:true}" await-children><dialog class="cp-dialog" aria-label="Search"></dialog><!--astro:end--></astro-island><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.NltYfAVG.js"></script></body></html>
